@@ -686,6 +686,8 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .reise-seite .rp-boxen .kaufbox.empfehlung h3 { font-size: 21px; }
 /* Fahrplan: zwei Spalten statt langer Liste, vor der Abfahrt und unterwegs (blau wie die Reise im Kalender) */
 .rp-zeitleiste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+/* Unterwegs gibt es nur noch die Spalte „Unterwegs und danach“ */
+.rp-zeitleiste.eine { grid-template-columns: minmax(0, 1fr); }
 .rp-spalte { padding: 20px 22px 4px; border: 1px solid var(--linie); border-radius: 12px; }
 .rp-spalte.unterwegs { background: var(--land-hell); border-color: transparent; }
 .rp-spalte h3 { font-size: 14.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
@@ -796,6 +798,19 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .bestell-posten b { display: block; font-size: 17px; line-height: 1.25; color: var(--navy); }
 .bestell-posten small { display: block; font-size: 15px; color: var(--muted); }
 .bestell-ohne { font-size: 15px; color: var(--muted); }
+.bestell-inhalt .plan-offen { margin-bottom: 18px; }
+/* Nach der Anmeldung über den Link aus der Mail (_kx): Hinweis unten mit „Nicht du?“, bis zum Schließen oder Seitenwechsel */
+.mail-anmeldung { position: fixed; right: 24px; bottom: 24px; z-index: 30; display: grid; grid-template-columns: 36px minmax(0, 1fr) 32px; gap: 12px; align-items: start; width: min(560px, calc(100vw - 48px)); padding: 16px 10px 16px 18px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--linie), 0 24px 48px -24px rgba(22, 35, 46, .55); }
+.ma-ikon { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--gruen); color: #fff; }
+.ma-ikon svg { width: 18px; height: 18px; }
+.mail-anmeldung p { font-size: 16px; line-height: 1.45; color: var(--text-2); }
+.mail-anmeldung p + p { margin-top: 6px; }
+.mail-anmeldung p b { color: var(--navy); }
+.mail-anmeldung a { color: var(--blau-tief); text-decoration: underline; text-underline-offset: 2px; }
+.mail-anmeldung .demo-notiz { margin-top: 10px; padding: 8px 12px; font-size: 14px; color: var(--muted); }
+.ma-zu { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.ma-zu:hover { background: var(--flaeche); color: var(--navy); }
+.ma-zu svg { width: 14px; height: 14px; }
 
 /* Kaufboxen */
 .empfehlungen { display: grid; gap: 18px; }
@@ -1135,6 +1150,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .bestell-posten li { grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; }
   .bestell-posten .mini { width: 48px; height: 48px; grid-row: span 2; }
   .bestell-posten li > :last-child { justify-self: start; }
+  .mail-anmeldung { left: 12px; right: 12px; bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + 10px); width: auto; padding: 14px 6px 14px 14px; }
   .blase { width: 30px; height: 30px; }
   .app { padding: 18px 16px 96px; }
   .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: calc(var(--tabbar) + env(safe-area-inset-bottom)); padding: 6px 2px env(safe-area-inset-bottom); background: rgba(255, 255, 255, .96); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--linie); }
@@ -1393,6 +1409,9 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   <div class="demo-gruppe" role="group" aria-label="Name im Link"><span>Name</span>
     <button type="button" data-demo-name="Lena">Lena</button>
     <button type="button" data-demo-name="">ohne</button>
+  </div>
+  <div class="demo-gruppe" role="group" aria-label="Link aus einer Mail von Klaviyo"><span>Klaviyo</span>
+    <button type="button" data-demo-mail>Link aus Mail 1</button>
   </div>
 </div>
 
@@ -1847,7 +1866,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
     <div class="vorteil-leiste">
       <span class="vl-ikon"><svg aria-hidden="true"><use href="#i-etikett"/></svg></span>
       <p><b>Dauerhaft 10&nbsp;% auf Zubehör</b><span class="lang"> für dich als HiLo-Kunde. Der Code <span class="vl-code" data-code>HILO10</span> steckt schon in jedem Kassenlink.</span></p>
-      <a class="vl-link" href="#rp-fehlt">Was dir noch fehlt<svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
+      <a class="vl-link" href="#rp-fehlt" data-plan-vl>Was dir noch fehlt<svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
     </div>
     <header class="topleiste frei-top">
       <img class="frei-logo" src="bilder/logo.webp" alt="HiLo sports" width="107" height="68">
@@ -1896,7 +1915,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
     <h1 id="bestell-titel">Meine Bestellungen</h1>
     <p class="bestell-wer" data-bestell-wer></p>
     <div data-bestellungen></div>
-    <p class="demo-notiz">Test-Hub: Wir haben keinen Zugriff auf HiLos Shopify, deshalb siehst du Beispiel-Bestellungen. Im Shop meldest du dich mit HiLos Kundenkonto an (Mail und Einmal-Code), die Bestellungen kommen dann aus Shopify.</p>
+    <p class="demo-notiz">Test-Hub: Wir haben keinen Zugriff auf HiLos Shopify, deshalb siehst du Beispiel-Bestellungen. Im Shop meldest du dich mit HiLos Kundenkonto an (Mail und Einmal-Code), die Bestellungen kommen dann aus Shopify. Kommst du über einen Link aus HiLos Mails, bist du gleich angemeldet.</p>
   </div>
 </section>
 
@@ -2550,7 +2569,7 @@ function reiseEmpfehlungen(k) {
 }
 
 const FAHRZEUG_IKON = { auto: "i-auto", wohnmobil: "i-wohnmobil", wohnwagen: "i-wohnwagen" };
-/* Schritte mit Datum; vergangene fallen weg, der erste (heute) bleibt immer. kurz und ikon für den Kalender.
+/* Schritte mit Datum; vergangene fallen weg, vor der Abfahrt bleibt der erste (heute) immer. kurz und ikon für den Kalender.
    Die Touren kommen früh: 21 Tage vor der Abfahrt, bei kurzfristigen Reisen gleich nach dem Plan (an einem Tag ohne andere Mail),
    solange das vor der Packliste liegt. Set und Sattel unterscheiden sich 7 Tage vorher (Probe anlegen oder Sattel prüfen), beim
    Check, bei der Ankunft und danach */
@@ -2574,8 +2593,10 @@ function fahrplan(k) {
     { tag: plusTage(k.abfahrt, 1), kurz: "Ankunft", ikon: "i-pin", titel: `Angekommen${k.ort ? " in " + k.ort : ""}`, text: set ? "Vor der ersten Fahrt die Motor-Hülle abnehmen. Unter 16 °C kann die Akku-Hülle laut HiLo auch beim Fahren dranbleiben." : "Steht dein Rad draußen, hält der Sattelbezug den Sattel laut HiLo beim Parken trocken.", touren: true, mail: { id: "ankunft", kurz: k.ort ? `Willkommen in ${k.ort}` : "Willkommen am Ziel", wann: "1 Tag nach der Abfahrt" } },
     { tag: plusTage(k.abfahrt, k.tage + 1), kurz: "Zuhause", ikon: "i-haus", titel: "Wieder zuhause", text: set ? "Akku-Hülle bei 30 °C in der Waschmaschine waschen. Alle drei Hüllen eignen sich auch zum Überwintern gegen Staub." : "Zuhause geht's weiter: Touren in deiner Nähe findest du im HiLo Guide.", link: set ? null : ["#sattel-touren", "Touren in deiner Nähe"], mail: { id: "zuhause", kurz: set ? "Pflege und deine Meinung zur Reise" : "Wie war's? Und Touren in deiner Nähe", wann: "1 Tag nach der Rückkehr" } }
   ].filter(Boolean);
-  /* nach Datum: bei kurzfristigen Reisen kann der Touren-Tag hinter die Erinnerung rutschen */
-  return schritte.filter((s, i) => i === 0 || tageBis(s.tag) > 0).sort((a, b) => a.tag - b.tag);
+  /* Unterwegs ohne das Bestellen, ab heute (am Abfahrtstag die Abfahrt). Nach Datum: bei kurzfristigen Reisen kann der Touren-Tag
+     hinter die Erinnerung rutschen */
+  const aufReise = istUnterwegs(k);
+  return schritte.filter((s, i) => (aufReise ? i > 0 && tageBis(s.tag) >= 0 : i === 0 || tageBis(s.tag) > 0)).sort((a, b) => a.tag - b.tag);
 }
 
 /* Kalender: Wochen von heute bis nach der Rückkehr, die Reise als Band, an jedem Schritt sein Symbol */
@@ -2610,13 +2631,16 @@ function reiseLink(k) {
   p.set("produkt", k.produkt);
   return `${location.pathname}?${p}`;
 }
-/* status: "ok", "vorbei" (Abfahrt heute oder schon vorbei) oder "fehlt" (kein gültiger Plan im Link).
+/* status: "ok" (bis zur Rückkehr), "vorbei" (nach der Rückkehr) oder "fehlt" (kein gültiger Plan im Link). Unterwegs bleibt der Plan
+   offen (seit 26.11.): Am Tag nach der Abfahrt führt die Mail „Willkommen am Ziel“ zu den Touren im Plan.
    produkt: aus welchem Guide der Plan kommt, sattel oder transport (ältere Links ohne Angabe: transport) */
+const rueckkehrTag = k => plusTage(k.abfahrt, k.tage);
+const istUnterwegs = k => tageBis(k.abfahrt) < 1;
 function reiseAusLink() {
   const p = new URLSearchParams(location.search);
   const k = { land: p.get("land") || "", ort: (p.get("ort") || "").replace(/[<>]/g, "").trim().slice(0, 80), abfahrt: datumAusLink(p.get("abfahrt")), tage: Number(p.get("tage")), fahrzeug: p.get("fahrzeug") || "", bikes: Number(p.get("bikes")), produkt: p.get("produkt") === "sattel" ? "sattel" : "transport" };
   if (!Object.hasOwn(LAENDER, k.land) || !k.abfahrt || ![7, 14, 21].includes(k.tage) || !Object.hasOwn(FAHRZEUG_NAME, k.fahrzeug) || ![1, 2, 3].includes(k.bikes)) return { status: "fehlt" };
-  return { status: tageBis(k.abfahrt) < 1 ? "vorbei" : "ok", k };
+  return { status: tageBis(rueckkehrTag(k)) < 0 ? "vorbei" : "ok", k };
 }
 
 /* Rucksack passend zur Reise [Vorschlag]: von Oktober bis April der wasserdichte Urban 25, von Mai bis September der leichte Allrounder 14 */
@@ -2676,11 +2700,12 @@ function planStartZeigen(k) {
 }
 
 /* Die Plan-Seite als E-Bike-Reiseplan im Look des Reiselands: oben Flagge, Ziel, das Reiseticket (Strecke, Daten, Tage bis zur
-   Abfahrt) und das Bild des Landes. Dann vier Kacheln und die Abschnitte, die Touren zuerst */
+   Abfahrt) und das Bild des Landes. Dann vier Kacheln und die Abschnitte, die Touren zuerst. Unterwegs (ab dem Abfahrtstag bis zur
+   Rückkehr) zeigt das Ticket den Reisetag, oben steht der Weg zu den Touren, und was fehlt, gilt für die nächste Reise */
 function planZeigen(k) {
   const seite = $("#reiseplan"), land = LAENDER[k.land], ziel = zielName(k), imZiel = land.art === "info" ? "am Ziel" : imLand(land);
   const landName = land.name.replace(/^die /, ""), wohin = k.ort || (k.land === "anders" ? "Dein Reiseziel" : landName), set = k.produkt === "transport";
-  const tage = tageBis(k.abfahrt), typen = reiseEmpfehlungen(k), bestellBis = plusTage(k.abfahrt, -7), plan = fahrplan(k);
+  const tage = tageBis(k.abfahrt), aufReise = istUnterwegs(k), typen = reiseEmpfehlungen(k), bestellBis = plusTage(k.abfahrt, -7), plan = fahrplan(k);
   const bikes = `${k.bikes} E-Bike${k.bikes > 1 ? "s" : ""}`;
   const mails = plan.filter(s => s.mail), kurzTag = d => d.toLocaleDateString("de-DE", { day: "numeric", month: "short" });
   const bestellText = tageBis(bestellBis) > 0 ? `Bestell am besten bis ${datumKurz(bestellBis)}, dann ist alles rechtzeitig da.` : "Bestell am besten heute, dann ist alles rechtzeitig da.";
@@ -2705,6 +2730,7 @@ function planZeigen(k) {
   zurueck.setAttribute("aria-label", zurueckText);
   $("span", zurueck).textContent = zurueckText;
   $("[data-plan-mini]", seite).src = set ? PRODUKTE.transport.bild(ZUSTAND.farbe) : PRODUKTE.sattel.bild(ZUSTAND.modell);
+  $("[data-plan-vl]", seite).innerHTML = `${aufReise ? "Für die nächste Reise" : "Was dir noch fehlt"}${ikon("i-weiter")}`;
   $("[data-plan-leer]", seite).hidden = true;
   $("[data-plan]", seite).hidden = false;
   const bild = reiseBild(k.land, "ziel");
@@ -2723,18 +2749,20 @@ function planZeigen(k) {
             <div><dt>Unterwegs mit</dt><dd>${FAHRZEUG_NAME[k.fahrzeug]}</dd></div>
           </dl>
         </div>
-        <p class="rp-abriss"><b class="zahl">${tage}</b><span>${tage === 1 ? "Tag" : "Tage"} bis zur Abfahrt</span></p>
+        <p class="rp-abriss">${aufReise ? `<b class="zahl">${1 - tage}.</b><span>Tag deiner Reise</span>` : `<b class="zahl">${tage}</b><span>${tage === 1 ? "Tag" : "Tage"} bis zur Abfahrt</span>`}</p>
       </div>
-      <p class="rp-jetzt">${ikon(plan[0].ikon)}<span><b>Als Nächstes, heute:</b> ${esc(plan[0].titel)}, ${tageBis(bestellBis) > 0 ? `am besten bis ${datumKurz(bestellBis)}` : "am besten heute"}.</span></p>
-      <div class="rp-held-knoepfe"><a class="knopf kauf" href="#rp-fehlt">Was dir noch fehlt</a><a class="rp-neu" href="#${k.produkt}-reise">Neu planen</a></div>
+      <p class="rp-jetzt">${aufReise
+        ? `${ikon("i-route")}<span><b>${tageBis(rueckkehrTag(k)) === 0 ? "Gute Heimfahrt!" : "Gute Reise!"}</b> ${k.ort ? `Deine Touren rund um ${esc(k.ort)} warten hier im Plan.` : "Touren für die Tage am Ziel findest du hier im Plan."}</span>`
+        : `${ikon(plan[0].ikon)}<span><b>Als Nächstes, heute:</b> ${esc(plan[0].titel)}, ${tageBis(bestellBis) > 0 ? `am besten bis ${datumKurz(bestellBis)}` : "am besten heute"}.</span>`}</p>
+      <div class="rp-held-knoepfe">${aufReise ? `<a class="knopf" href="#rp-touren">Zu deinen Touren</a>` : `<a class="knopf kauf" href="#rp-fehlt">Was dir noch fehlt</a>`}<a class="rp-neu" href="#${k.produkt}-reise">Neu planen</a></div>
       <div class="rp-gestartet" data-plan-start hidden></div>
     </div>
     <figure class="rp-bild"><img src="${bild.src}" alt="${esc(bild.alt)}" width="1000" height="750"></figure>`;
   $("[data-plan-blick]", seite).innerHTML = [
     kachel("#rp-touren", "", "i-route", "Touren am Ziel", k.ort ? "Rundtour und 5 Touren" : "Touren finden", k.ort ? `rund um ${esc(k.ort)}` : "Urlaubsort eingeben"),
     kachel("#rp-regeln", land.art, land.art === "pflicht" ? "i-warnung" : "i-info", land.art === "info" ? "Dein Reiseland" : imLand(land).replace(/^i/, "I"), land.art === "pflicht" ? "Warntafel ist Pflicht" : land.art === "gut" ? "Keine Warntafel nötig" : "Regeln prüfen", "Was dort gilt"),
-    kachel("#rp-fehlt", "", "i-korb", "Das fehlt dir noch", `${typen.length} ${typen.length === 1 ? "Produkt" : "Produkte"}`, tageBis(bestellBis) > 0 ? `Bestell bis ${kurzTag(bestellBis)}` : "Bestell am besten heute"),
-    kachel("#rp-fahrplan", "", "i-kalender", "Dein Fahrplan", `${plan.length} Schritte`, `${mails.length} Mails erinnern dich`)
+    kachel("#rp-fehlt", "", "i-korb", aufReise ? "Für die nächste Reise" : "Das fehlt dir noch", `${typen.length} ${typen.length === 1 ? "Produkt" : "Produkte"}`, aufReise ? `Dauerhaft ${VORTEIL.prozent}\u00a0% für dich` : tageBis(bestellBis) > 0 ? `Bestell bis ${kurzTag(bestellBis)}` : "Bestell am besten heute"),
+    kachel("#rp-fahrplan", "", "i-kalender", "Dein Fahrplan", `${plan.length} ${plan.length === 1 ? "Schritt" : "Schritte"}`, mails.length === 1 ? "1 Mail erinnert dich" : `${mails.length} Mails erinnern dich`)
   ].join("");
   $("[data-plan-touren]", seite).innerHTML = `${kopf(1, "rp-touren-titel", k.ort ? `Deine Touren rund um ${esc(k.ort)}` : "Touren am Ziel", k.ort ? "Sofort eine Rundtour ab deinem Urlaubsort, nach etwa einer halben Minute fünf echte Touren aus Tourenportalen. Jede mit Länge und Höhenmetern, so planst du die Tage mit dem E-Bike." : "Gib deinen Urlaubsort ein, dann findest du hier Touren für die Tage am Ziel.")}
     <div data-finder="plan" data-anlass="reise"${k.ort ? ` class="still"` : ""}></div>`;
@@ -2754,13 +2782,13 @@ function planZeigen(k) {
         <p class="quelle">Aus HiLos Ratgebern <a href="https://hilosports.de/blogs/fahrrad-wissen-und-ratgeber/fahrrad-sicher-transportieren" target="_blank" rel="noopener">Fahrrad sicher transportieren</a> und <a href="https://hilosports.de/blogs/radtouren-ratgeber/radtour-bodensee" target="_blank" rel="noopener">Radtour Bodensee</a>.</p>
       </div>
     </div>`;
-  $("[data-plan-fehlt]", seite).innerHTML = `${kopf(3, "rp-fehlt-titel", "Das fehlt dir noch", `${bestellText} Als HiLo-Kunde zahlst du immer 10&nbsp;% weniger.`, `<button type="button" class="knopf kauf" data-alle>${typen.length === 2 ? "Beide in die Auswahl" : "In die Auswahl"}</button>`)}
+  $("[data-plan-fehlt]", seite).innerHTML = `${kopf(3, "rp-fehlt-titel", aufReise ? "Für die nächste Reise" : "Das fehlt dir noch", `${aufReise ? "" : bestellText + " "}Als HiLo-Kunde zahlst du immer 10&nbsp;% weniger.`, `<button type="button" class="knopf kauf" data-alle>${typen.length === 2 ? "Beide in die Auswahl" : "In die Auswahl"}</button>`)}
     <div class="empfehlungen rp-boxen" data-plan-boxen></div>`;
   $("[data-plan-boxen]", seite).replaceChildren(...typen.map(t => kaufbox(empfehlung(t, k))));
   const vorher = plan.filter(s => s.tag < k.abfahrt), unterwegs = plan.filter(s => s.tag >= k.abfahrt);
-  $("[data-plan-fahrplan]", seite).innerHTML = `${kopf(4, "rp-fahrplan-titel", "Dein Fahrplan bis nach der Reise", `Jeder Schritt mit Datum. Zu ${mails.length} Schritten kommt eine Mail, die dich erinnert.`, `<button type="button" class="knopf hell klein" data-mail-zeigen="${mails[0].mail.id}">${ikon("i-mail")}Alle ${mails.length} Mails ansehen</button>`)}
-    <div class="rp-zeitleiste">
-      <div class="rp-spalte"><h3>Vor der Abfahrt</h3><ol class="rp-schritte">${vorher.map(schritt).join("")}</ol></div>
+  $("[data-plan-fahrplan]", seite).innerHTML = `${kopf(4, "rp-fahrplan-titel", "Dein Fahrplan bis nach der Reise", `Jeder Schritt mit Datum. Zu ${mails.length === 1 ? "einem Schritt" : `${mails.length} Schritten`} kommt eine Mail, die dich erinnert.`, `<button type="button" class="knopf hell klein" data-mail-zeigen="${mails[0].mail.id}">${ikon("i-mail")}${mails.length === 1 ? "Mail ansehen" : `Alle ${mails.length} Mails ansehen`}</button>`)}
+    <div class="rp-zeitleiste${vorher.length ? "" : " eine"}">
+      ${vorher.length ? `<div class="rp-spalte"><h3>Vor der Abfahrt</h3><ol class="rp-schritte">${vorher.map(schritt).join("")}</ol></div>` : ""}
       <div class="rp-spalte unterwegs"><h3>Unterwegs und danach</h3><ol class="rp-schritte">${unterwegs.map(schritt).join("")}</ol></div>
     </div>
     <details class="rp-kalender"><summary>Alles im Kalender ansehen${ikon("i-runter")}</summary>${kalender(k, plan)}</details>`;
@@ -2797,7 +2825,7 @@ function reiseSeiteZeigen() {
     $("[data-plan-leer]", seite).hidden = false;
     $("[data-plan-leer-knopf]", seite).href = `#${r.k ? r.k.produkt : "transport"}-reise`;
     $("[data-plan-leer-text]", seite).textContent = r.status === "vorbei"
-      ? `${tageBis(r.k.abfahrt) === 0 ? "Deine Abfahrt ist heute. Gute Reise!" : `Deine Abfahrt war am ${datumKurz(r.k.abfahrt)}.`} Für die nächste Reise erstellst du hier einen neuen Plan.`
+      ? `Willkommen zurück! Deine Reise ging bis ${datumKurz(rueckkehrTag(r.k))}. Für die nächste Reise erstellst du hier einen neuen Plan.`
       : "Fünf kurze Fragen, dann steht dein Plan: Touren am Ziel, was im Reiseland gilt, was dir noch fehlt und dein Fahrplan.";
     return true;
   }
@@ -2805,11 +2833,13 @@ function reiseSeiteZeigen() {
   planTourenStarten(planJetzt);
   return true;
 }
+/* Ziel und Termin in einer Zeile: vor der Abfahrt mit dem Tag der Abfahrt, unterwegs mit dem Tag der Rückkehr */
+const planWann = k => `${zielName(k)}, ${istUnterwegs(k) ? `unterwegs bis ${datumKurz(rueckkehrTag(k))}` : `Abfahrt ${datumKurz(k.abfahrt)}`}`;
 /* Überall im Guide der Weg zum Reise-Plan: Teaser im Überblick, Karte in der Seitenleiste, Knopf in der Kopfzeile und Hinweise in den
    Kapiteln. Steht ein Plan im Link, führen alle direkt zu ihm, sonst zur Umfrage im jeweiligen Guide */
 function planHinweisSetzen() {
   const r = reiseAusLink(), k = r.status === "ok" ? r.k : null;
-  const wann = k ? `${zielName(k)}, Abfahrt ${datumKurz(k.abfahrt)}` : "", zuPlan = p => (k ? "#reiseplan" : `#${p}-reise`);
+  const wann = k ? planWann(k) : "", zuPlan = p => (k ? "#reiseplan" : `#${p}-reise`);
   $$("[data-plan-offen]").forEach(a => { a.hidden = !k; $("[data-plan-offen-text]", a).textContent = wann; });
   $$("[data-plan-teaser]").forEach(t => {
     const knopf = $("[data-pt-knopf]", t);
@@ -3247,15 +3277,17 @@ function reiseSeiteBauen() {
    seiner Bestellung starten, dann öffnet der Hub das Produkt der letzten Bestellung, das einen Guide hat.
    Im Shop [Vorschlag]: Der Hub ist eine Seite im Theme. „Code anfordern“ führt auf Shopifys Anmeldung der neuen Kundenkonten
    (account.hilosports.de) mit vorausgefüllter Mail (login_hint), danach liefert Liquid die Bestellungen. Im Test-Hub wird der Code nur
-   auf 6 Ziffern geprüft und es gibt Beispiel-Bestellungen. Gespeichert wird nur die Anmeldung im Browser ---------- */
+   auf 6 Ziffern geprüft und es gibt Beispiel-Bestellungen. Gespeichert wird nur die Anmeldung im Browser. Aus einer Mail von Klaviyo
+   meldet schon der Link an, siehe ausMailAnmelden ---------- */
 const KONTO_SPEICHER = "hilo-guide-konto";
 function kontoLesen() {
-  try { const k = JSON.parse(localStorage.getItem(KONTO_SPEICHER) || "null"); return k && typeof k.mail === "string" ? { mail: k.mail } : null; }
+  try { const k = JSON.parse(localStorage.getItem(KONTO_SPEICHER) || "null"); return k && typeof k.mail === "string" ? { mail: k.mail, ausMail: k.ausMail === true } : null; }
   catch { return null; }
 }
 let KONTO = kontoLesen();
-function kontoSetzen(mail) {
-  KONTO = { mail };
+/* ausMail: angemeldet über den Link aus einer Mail (ausMailAnmelden), nicht mit dem Code */
+function kontoSetzen(mail, ausMail = false) {
+  KONTO = { mail, ausMail };
   try { localStorage.setItem(KONTO_SPEICHER, JSON.stringify(KONTO)); } catch { /* ohne Speicher gilt die Anmeldung bis zum Neuladen */ }
 }
 function kontoAbmelden() {
@@ -3287,6 +3319,39 @@ function letzterGuide() {
   return null;
 }
 const datumMitJahr = d => d.toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
+
+/* ---------- Anmelden über den Link aus der Mail (Niklas am 26.11.: den Login-Schritt sparen, schon erstellte Pläne mit öffnen).
+   Klaviyo hängt an jeden Link in seinen Mails den verschlüsselten Wert _kx für den Empfänger. Im Shop [Vorschlag] schickt der Hub
+   ihn an unseren Server, der sucht bei Klaviyo das Profil (Get Profiles mit dem Filter _kx) und gibt Bestellungen und die Reise aus
+   dem Profil zurück (reise_*, siehe klaviyoDaten). Die E-Mail steht nie im Link. _kx verschwindet danach aus der Adresse, damit ein
+   geteilter Link niemanden anmeldet [prüfen: erst, wenn Klaviyo.js ihn gelesen hat]. Eine weitergeleitete Mail meldet den Empfänger
+   an, deshalb der Hinweis mit „Nicht du?“ und im Guide nur Produkte, keine Adresse. Im Test-Hub meldet jeder Wert die
+   Beispiel-Kundin an, mit den Beispiel-Bestellungen und einer Beispiel-Reise zum Set (Riva del Garda wie die Beispiel-Touren) ---------- */
+const BEISPIEL_MAIL = "lena@example.com";
+const beispielReise = () => ({ land: "it", ort: "Riva del Garda", abfahrt: plusTage(heute(), 23), tage: 14, fahrzeug: "auto", bikes: 2, produkt: "transport" });
+let ausMailFrisch = false;
+function ausMailAnmelden() {
+  const p = new URLSearchParams(location.search);
+  if (!p.has("_kx")) return;
+  p.delete("_kx");
+  history.replaceState(null, "", `${location.pathname}${p.toString() ? "?" + p : ""}${location.hash}`);
+  kontoSetzen(BEISPIEL_MAIL, true);
+  if (reiseAusLink().status === "fehlt") history.replaceState(null, "", reiseLink(beispielReise()) + location.hash);
+  ausMailFrisch = true;
+}
+function ausMailHinweis() {
+  if (!ausMailFrisch) return;
+  const h = document.createElement("div");
+  h.className = "mail-anmeldung";
+  h.setAttribute("role", "status");
+  h.innerHTML = `<span class="ma-ikon">${ikon("i-haken")}</span><div><p><b>${ZUSTAND.name ? `Hallo ${esc(ZUSTAND.name)}, du bist angemeldet.` : "Du bist angemeldet."}</b> Über den Link aus deiner Mail, ganz ohne Code. <a href="#bestellungen">Deine Bestellungen</a> und <a href="#reiseplan">dein Reise-Plan</a> sind schon da.</p><p><button type="button" class="inline-link" data-nicht-ich>Nicht du? Abmelden</button></p><p class="demo-notiz">Test-Hub: Im Shop prüft unser Server den Wert _kx aus dem Link bei Klaviyo, die E-Mail steht nie im Link. Hier meldet jeder Wert die Beispiel-Kundin an.</p></div><button type="button" class="ma-zu" aria-label="Hinweis schließen">${ikon("i-x")}</button>`;
+  h.addEventListener("click", e => {
+    if (e.target.closest("[data-nicht-ich]")) { kontoAbmelden(); location.replace(`${location.pathname}#start`); }
+    else if (e.target.closest(".ma-zu")) h.remove();
+  });
+  window.addEventListener("hashchange", () => h.remove(), { once: true });
+  document.body.append(h);
+}
 
 /* Anmelden wie im Kundenkonto von HiLo: E-Mail, dann der 6-stellige Code aus der Mail. fertig() läuft nach der Anmeldung */
 function anmeldenBauen(ziel, { titel, text, fertig, kopf: mitKopf = true, label = "" }) {
@@ -3342,8 +3407,9 @@ function kontoZeigen() {
     anmeldenBauen($("[data-sk-form]", karte), { kopf: false, label: "E-Mail deiner Bestellung", fertig: () => location.assign(po ? guideLink(po) : "#bestellungen") });
     return;
   }
-  karte.innerHTML = `<div class="sk-text"><h2>Willkommen zurück</h2><p>Angemeldet als <b>${esc(KONTO.mail)}</b>.${po ? ` Deine letzte Bestellung: ${esc(PRODUKTE[po.produkt].name)}.` : ""}</p></div>
-    <div class="sk-form"><div class="sk-knoepfe">${po ? `<a class="knopf" href="${esc(guideLink(po))}">Weiter zu deinem Guide</a><a class="knopf kauf" href="${esc(guideLink(po, "reise"))}">Reise-Plan erstellen</a>` : ""}<a class="knopf hell" href="#bestellungen">Meine Bestellungen</a><button type="button" class="inline-link" data-abmelden>Abmelden</button></div></div>`;
+  const plan = reiseAusLink().status === "ok" ? `<a class="knopf kauf" href="#reiseplan">Deinen Reise-Plan öffnen</a>` : po ? `<a class="knopf kauf" href="${esc(guideLink(po, "reise"))}">Reise-Plan erstellen</a>` : "";
+  karte.innerHTML = `<div class="sk-text"><h2>Willkommen zurück</h2><p>Angemeldet als <b>${esc(KONTO.mail)}</b>${KONTO.ausMail ? " über den Link aus deiner Mail" : ""}.${po ? ` Deine letzte Bestellung: ${esc(PRODUKTE[po.produkt].name)}.` : ""}</p></div>
+    <div class="sk-form"><div class="sk-knoepfe">${po ? `<a class="knopf" href="${esc(guideLink(po))}">Weiter zu deinem Guide</a>` : ""}${plan}<a class="knopf hell" href="#bestellungen">Meine Bestellungen</a><button type="button" class="inline-link" data-abmelden>Abmelden</button></div></div>`;
 }
 
 /* Seite Meine Bestellungen */
@@ -3358,12 +3424,15 @@ function bestellungenZeigen() {
     anmeldenBauen(karte, { titel: "Anmelden", text: "Mit deiner E-Mail und dem Code aus der Mail, wie im Kundenkonto von HiLo.", fertig: () => { kontoZeigen(); bestellungenZeigen(); } });
     return;
   }
-  wer.innerHTML = `Angemeldet als <b>${esc(KONTO.mail)}</b> · <button type="button" class="inline-link" data-abmelden>Abmelden</button>`;
+  wer.innerHTML = `Angemeldet als <b>${esc(KONTO.mail)}</b>${KONTO.ausMail ? " über den Link aus deiner Mail" : ""} · <button type="button" class="inline-link" data-abmelden>Abmelden</button>`;
   const zeile = po => {
     const p = PRODUKTE[po.produkt], variante = p.varianten[po.variante][2] || "";
     return `<li><span class="mini"><img src="${p.bild(po.variante)}" alt=""></span><span><b>${esc(p.name)}</b>${variante ? `<small>${esc(variante)}</small>` : ""}</span>${GUIDE[po.produkt] ? `<a class="knopf klein" href="${esc(guideLink(po))}">Zum Guide</a>` : `<span class="bestell-ohne">Noch ohne Guide</span>`}</li>`;
   };
-  feld.innerHTML = `<ol class="bestellungen">${beispielBestellungen().map((b, i) => `<li class="bestellung"><p class="bestell-datum"><b>Bestellung vom ${datumMitJahr(b.bestellt)}</b><small>zugestellt am ${datumMitJahr(b.zugestellt)}</small>${i === 0 ? `<span class="bestell-marke">Letzte Bestellung</span>` : ""}</p><ul class="bestell-posten">${b.posten.map(zeile).join("")}</ul></li>`).join("")}</ol>`;
+  /* Die Reise aus dem Profil steht über den Bestellungen (im Shop von Klaviyo, siehe ausMailAnmelden) */
+  const r = reiseAusLink();
+  const reise = r.status === "ok" ? `<a class="plan-offen" href="#reiseplan"><span class="erinnern-ikon">${ikon("i-koffer")}</span><span><small>Dein Reise-Plan</small><b>${esc(planWann(r.k))}</b></span><span class="knopf">Plan öffnen</span></a>` : "";
+  feld.innerHTML = `${reise}<ol class="bestellungen">${beispielBestellungen().map((b, i) => `<li class="bestellung"><p class="bestell-datum"><b>Bestellung vom ${datumMitJahr(b.bestellt)}</b><small>zugestellt am ${datumMitJahr(b.zugestellt)}</small>${i === 0 ? `<span class="bestell-marke">Letzte Bestellung</span>` : ""}</p><ul class="bestell-posten">${b.posten.map(zeile).join("")}</ul></li>`).join("")}</ol>`;
 }
 
 function kontoBauen() {
@@ -3988,6 +4057,12 @@ function demoBauen() {
   $(".demo-leiste").addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b) return;
+    if ("demoMail" in b.dataset) {
+      /* Wie der Klick in Mail 1 („Danke! Dein Guide zu deinem Set“, Ziel Überblick): vorher abgemeldet, im Link Farbe, Vorname und _kx */
+      kontoAbmelden();
+      location.replace(`${location.pathname}?${new URLSearchParams({ farbe: ZUSTAND.farbe, name: "Lena", _kx: "beispiel" })}#transport`);
+      return;
+    }
     const p = new URLSearchParams(location.search);
     const setze = (k, v) => (v ? p.set(k, v) : p.delete(k));
     if ("demoModell" in b.dataset) setze("modell", b.dataset.demoModell);
@@ -3999,6 +4074,7 @@ function demoBauen() {
 }
 
 /* ---------- Start ---------- */
+ausMailAnmelden();
 allgemeinFuellen();
 setupFuellen();
 wissenBauen();
@@ -4029,6 +4105,7 @@ $("#auswahl-liste").addEventListener("click", e => {
 });
 window.addEventListener("hashchange", () => seiteWechseln(false));
 seiteWechseln(true);
+ausMailHinweis();
 </script>
 </body>
 </html>
