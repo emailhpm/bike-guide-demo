@@ -25,7 +25,7 @@
   --flaeche: #f3f6f9; --grau: #eef2f5;
   --linie: #e1e7ec; --linie-hell: #edf1f4; --feld-linie: #c9d4dd;
   --text: #16232e; --text-2: #3b4a56; --muted: #556573; --leise: #8494a1;
-  --gruen: #3caf00; --gruen-hell: #e8f5e1; --gruen-tief: #2e7a0a; --rot: #c8102e;
+  --gruen: #3caf00; --rot: #c8102e;
   --radius: 4px;
   --tabbar: 64px;
   --schrift: "Archivo Narrow", "Arial Narrow", Arial, sans-serif;
@@ -454,6 +454,8 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .pin { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--blau); color: #fff; font-weight: 700; font-size: 15px; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
 .pin.du { background: var(--navy); width: 34px; height: 34px; font-size: 12px; }
 .pin.aktiv { background: var(--rot); transform: scale(1.15); }
+.pin.highlight { background: var(--navy); }
+.pin.highlight svg { width: 16px; height: 16px; }
 .runde { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 18px; align-items: center; padding: 16px 18px; border-top: 1px solid var(--linie); }
 .runde:empty { display: none; }
 .runde > p:only-child { grid-column: 1 / -1; }
@@ -490,6 +492,10 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .tour-start { font-size: 15px; color: var(--muted); }
 .tour p { color: var(--text-2); }
 .tour .untergrund { margin-top: 4px; font-size: 15px; color: var(--muted); }
+/* Je Tour ein Highlight aus der Quelle (Niklas am 04.12.), auf der Karte als Stern, sobald die Tour gewählt ist */
+.tour-highlight { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; align-items: start; margin-top: 8px; }
+.tour-highlight svg { width: 18px; height: 18px; margin-top: 3px; color: var(--blau); }
+.tour-highlight b { display: block; color: var(--navy); }
 .tour-quelle { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-weight: 700; color: var(--blau-tief); text-decoration: underline; text-underline-offset: 2px; }
 .tour-quelle svg { width: 13px; height: 13px; }
 .touren-fuss { margin-top: 12px; font-size: 14.5px; color: var(--muted); }
@@ -668,20 +674,8 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .rp-neu:hover { color: var(--navy); }
 .rp-bild { margin: 0; }
 .rp-bild img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 20px; object-fit: cover; box-shadow: 0 28px 50px -32px rgba(22, 35, 46, .55); }
-/* Nach dem Start: Bestätigung im Kopf, im Test-Hub mit den Daten, die an Klaviyo gingen */
-.rp-gestartet { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px 14px; align-items: start; margin-top: 20px; padding: 16px 18px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--gruen); }
-.rp-g-ikon { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--gruen); color: #fff; }
-.rp-g-ikon svg { width: 22px; height: 22px; }
-.rp-gestartet b { display: block; font-size: 18px; color: var(--navy); }
-.rp-gestartet p { margin-top: 2px; font-size: 16px; color: var(--text-2); }
-.rp-gestartet .text-link { margin-top: 6px; font-size: 15.5px; }
-.rp-klaviyo { grid-column: 1 / -1; border-top: 1px solid var(--linie-hell); }
-.rp-klaviyo summary { justify-content: flex-start; gap: 6px; width: fit-content; padding: 10px 0 2px; font-size: 15px; color: var(--muted); }
-.rp-klaviyo[open] summary svg { transform: rotate(180deg); }
-.rp-klaviyo pre { max-height: 300px; margin-top: 8px; padding: 12px 14px; border-radius: 10px; background: var(--navy); color: #dbe7f1; font-size: 13px; line-height: 1.45; white-space: pre-wrap; overflow: auto; }
-.rp-klaviyo p { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
-/* Auf einen Blick: vier Kacheln, halb im Kopf. Jede springt zu ihrem Abschnitt */
-.rp-blick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: -64px; }
+/* Auf einen Blick: drei Kacheln, halb im Kopf. Jede springt zu ihrem Abschnitt */
+.rp-blick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: -64px; }
 .rp-kachel { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px 18px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--linie), 0 8px 20px rgba(22, 35, 46, .08); transition: box-shadow .15s; }
 .rp-kachel:hover { box-shadow: 0 0 0 1.5px var(--land), 0 8px 20px rgba(22, 35, 46, .08); }
 .rp-k-ikon { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--land-hell); color: var(--land); }
@@ -704,29 +698,11 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .reise-seite .rp-boxen .kaufbox.empfehlung { grid-template-columns: 150px minmax(0, 1fr); gap: 20px; }
 .reise-seite .rp-boxen .kb-bild { aspect-ratio: 1; }
 .reise-seite .rp-boxen .kaufbox.empfehlung h3 { font-size: 21px; }
-/* Fahrplan: zwei Spalten statt langer Liste, vor der Abfahrt und unterwegs (blau wie die Reise im Kalender) */
-.rp-zeitleiste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
-/* Unterwegs gibt es nur noch die Spalte „Unterwegs und danach“ */
-.rp-zeitleiste.eine { grid-template-columns: minmax(0, 1fr); }
-.rp-spalte { padding: 20px 22px 4px; border: 1px solid var(--linie); border-radius: 12px; }
-.rp-spalte.unterwegs { background: var(--land-hell); border-color: transparent; }
-.rp-spalte h3 { font-size: 14.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
-.rp-schritte { list-style: none; margin-top: 14px; }
-.rp-schritt { position: relative; display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 16px; padding-bottom: 20px; }
-.rp-schritt::before { content: ""; position: absolute; left: 26px; top: 76px; bottom: 6px; border-left: 2px dashed var(--feld-linie); }
-.rp-schritt:last-child::before { display: none; }
-.rp-schritt .fp-blatt { align-self: start; }
-.rp-schritt .fp-blatt b { font-size: 25px; }
-.rp-schritt.abfahrt .fp-monat { background: var(--land); }
-.rp-wann { display: flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 700; color: var(--blau-tief); }
-.rp-wann svg { width: 18px; height: 18px; }
-.rp-schritt h4 { margin-top: 2px; font-size: 18.5px; line-height: 1.25; color: var(--navy); }
-.rp-schritt p:not(.rp-wann) { margin-top: 3px; font-size: 16px; color: var(--text-2); }
-.rp-schritt .text-link { margin-top: 6px; margin-right: 16px; font-size: 15.5px; }
-.rp-kalender { margin-top: 16px; border-top: 0; }
-.rp-kalender summary { justify-content: flex-start; width: fit-content; padding: 8px 0; font-size: 16.5px; color: var(--blau-tief); }
-.rp-kalender[open] summary svg { transform: rotate(180deg); }
-.rp-kalender .kalender { margin-top: 6px; }
+/* Anleitung zum Produkt (seit 04.12. statt des Fahrplans, der nur noch per Mail kommt): dieselben Hüllen, Schritte und derselbe
+   Check wie im Guide, der Check auf heller Fläche wie der Rucksack */
+.rp-check { margin-top: 28px; padding: 22px 24px 16px; border-radius: 14px; background: var(--flaeche); }
+.rp-check h3 { font-size: 22px; }
+.rp-check .check label:hover { background: #fff; }
 /* Rucksack für die Touren: passend zur Reise, mit Begründung und Wechsel zum anderen Modell */
 .rp-rucksack { margin-top: 28px; padding: 22px; border-radius: 14px; background: var(--flaeche); }
 .rp-rucksack:empty { display: none; }
@@ -760,37 +736,8 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .reise-hinweis .rh-marke { margin-top: 0; font-size: 15px; color: #fff; }
 .reise-hinweis .rh-ueberall { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(22, 35, 46, .12); font-size: 16px; color: var(--text-2); }
 .reise-hinweis .quelle { font-size: 14.5px; color: var(--muted); }
-/* Fahrplan im Kalender (aufklappbar): Wochen mit Mo bis So, die Reise als Band, Symbole an den Tagen */
-.kalender { border: 1px solid var(--linie); border-radius: 12px; overflow: hidden; }
-.kal-kopf, .kal-tage { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
-.kal-kopf span { padding: 8px 10px; background: var(--flaeche); font-size: 14px; font-weight: 700; color: var(--muted); }
-.kal-tag { position: relative; min-height: 78px; padding: 6px 8px; border-top: 1px solid var(--linie-hell); border-left: 1px solid var(--linie-hell); }
-.kal-tag:nth-child(7n + 1) { border-left: 0; }
-.kal-zahl { display: flex; align-items: baseline; gap: 4px; font-size: 15px; font-weight: 700; color: var(--navy); }
-.kal-zahl small { font-size: 12.5px; font-weight: 600; color: var(--muted); }
-.kal-tag.vorbei .kal-zahl { color: #b4bfc8; }
-.kal-tag.heute .kal-zahl { width: fit-content; padding: 0 7px; border-radius: 999px; background: var(--navy); color: #fff; }
-.kal-tag.heute .kal-zahl small { color: rgba(255, 255, 255, .75); }
-.kal-tag.reise { background: #e3f0fa; }
-.kal-tag.reise::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--blau); }
-.kal-tag.reise-start::after { left: 8px; border-radius: 2px 0 0 2px; }
-.kal-tag.reise-ende::after { right: 8px; border-radius: 0 2px 2px 0; }
-.kal-ereignis { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin-top: 6px; }
-.kal-ereignis svg { width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: var(--navy); color: #fff; }
-.kal-tag.reise .kal-ereignis svg { background: var(--blau); }
-.kal-ereignis em { font-size: 13px; font-style: normal; font-weight: 700; line-height: 1.2; color: var(--navy); }
-/* Kalenderblatt: Monat oben im Band, groß der Tag */
-.fp-blatt { display: grid; justify-items: center; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px var(--linie); text-align: center; }
-.fp-monat { width: 100%; padding: 3px 0; background: var(--navy); color: #fff; font-size: 13px; font-weight: 700; }
-.fp-blatt b { padding-top: 4px; font-size: 30px; line-height: 1; color: var(--navy); }
-.fp-wtag { padding: 2px 0 7px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .plan-kontakt { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
 .plan-kontakt .wa-karte { margin-top: 0; }
-.fp-mail { display: flex; align-items: flex-start; gap: 8px; width: fit-content; max-width: 100%; margin-top: 10px; padding: 5px 12px 5px 10px; border: 0; border-radius: 8px; background: var(--blau-hell); font-size: 14.5px; font-weight: 600; line-height: 1.35; color: var(--blau-tief); text-align: left; cursor: pointer; transition: background .15s; }
-.fp-mail:hover { background: var(--blau-linie); }
-.fp-mail svg { flex: none; width: 16px; height: 16px; margin-top: 2px; }
-.fp-ansehen { margin-left: 6px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
-.fp-ansehen svg { display: inline-block; width: 12px; height: 12px; margin: 0 0 -1px 3px; }
 .plan-mail { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px 18px; align-items: center; padding: 20px; border-radius: 12px; background: var(--blau-hell); }
 .plan-mail .erinnern-ikon { background: #fff; color: var(--blau-tief); }
 .plan-mail h2 { font-size: 21px; }
@@ -801,8 +748,8 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .mail-danke { grid-column: 2; font-weight: 700; color: var(--navy); }
 .demo-notiz { padding: 12px 16px; border: 1.5px dashed var(--feld-linie); border-radius: 10px; font-size: 15px; color: var(--muted); }
 
-/* Meine Bestellungen (seit 04.12. mit Sendungsverfolgung): in der Liste je Bestellung Stand, Produkte und Betrag, je Bestellung eine
-   eigene Ansicht mit Verlauf, Artikeln und Hilfe. Die Marke zum Stand: grau wird gepackt, blau unterwegs, grün zugestellt */
+/* Meine Bestellungen (Start-Version seit 04.12.: nur, was Shopify liefert): in der Liste je Bestellung Versandstatus, Produkte und
+   Betrag, je Bestellung eine eigene Ansicht mit Sendung, Artikeln und Hilfe. Die Marke: grau noch nicht versendet, blau versendet */
 .bestell-inhalt { max-width: 900px; padding-top: 36px; padding-bottom: 56px; }
 .bestell-inhalt > * + * { margin-top: 18px; }
 .bestell-inhalt .konto-karte { max-width: none; margin-left: 0; margin-right: 0; }
@@ -815,7 +762,6 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .bestell-datum small { font-size: 15px; color: var(--muted); }
 .bestell-status { flex: none; padding: 3px 12px; border-radius: 999px; background: var(--grau); font-size: 14.5px; font-weight: 700; color: var(--navy); white-space: nowrap; }
 .bestell-status.unterwegs { background: var(--blau-hell); color: var(--blau-tief); }
-.bestell-status.da { background: var(--gruen-hell); color: var(--gruen-tief); }
 .bestell-stand { margin-top: 6px; font-size: 16px; color: var(--text-2); }
 .bestell-posten { list-style: none; margin-top: 10px; }
 .bestell-posten li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--linie-hell); }
@@ -826,12 +772,12 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .bestell-fuss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-top: 12px; border-top: 1px solid var(--linie-hell); }
 .bestell-fuss > span { font-size: 16px; color: var(--text-2); }
 .bestell-inhalt .plan-offen { margin-bottom: 18px; }
-/* Eine Bestellung: Kopf mit Stand, dann Sendung (4 Schritte wie Shopifys Bestellstatus), Artikel mit Betrag, Hilfe */
+/* Eine Bestellung: Kopf mit Versandstatus, dann die Sendung (Bestellt und Versendet), Artikel mit Betrag, Hilfe */
 .bestell-detail .zurueck { margin-left: -8px; }
 .bestell-detail .knopf svg { width: 16px; height: 16px; }
 .bd-kopf { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 18px; }
 .bd-kopf p { margin-top: 6px; color: var(--muted); }
-.sendung-schritte { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 18px; }
+.sendung-schritte { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; }
 .sendung-schritte li { position: relative; padding-right: 14px; }
 .sendung-schritte li:not(:last-child)::after { content: ""; position: absolute; top: 15px; left: 40px; right: 8px; height: 2px; border-radius: 2px; background: var(--linie); }
 .sendung-schritte li.fertig:not(.jetzt)::after { background: var(--blau); }
@@ -839,7 +785,6 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .sendung-punkt svg { width: 16px; height: 16px; }
 .fertig .sendung-punkt { background: var(--blau); box-shadow: none; }
 .jetzt .sendung-punkt { box-shadow: 0 0 0 5px var(--blau-hell); }
-.unbekannt .sendung-punkt { box-shadow: inset 0 0 0 2px var(--linie); }
 .sendung-schritte b { display: block; margin-top: 10px; font-size: 17px; line-height: 1.25; color: var(--navy); }
 .sendung-schritte li:not(.fertig) b { color: var(--muted); }
 .sendung-schritte small { display: block; font-size: 15px; color: var(--muted); }
@@ -1027,7 +972,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .mehr-kachel .wa-logo { width: 46px; height: 46px; }
 .mehr-kachel .wa-logo svg { width: 26px; height: 26px; }
 
-/* Mail-Vorschau zum Reise-Plan: so kämen die Mails aus dem Fahrplan mit diesem Plan aus Klaviyo */
+/* Mail-Vorschau zum Reise-Plan, nur im Test-Hub über die Demo-Leiste: so kämen die Reise-Mails mit diesem Plan aus Klaviyo */
 .dialog.mail-vorschau { width: min(760px, calc(100vw - 32px)); }
 .mv-oben { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid var(--linie-hell); }
 .mv-reiter { display: flex; gap: 6px; padding: 14px 22px 12px; overflow-x: auto; scrollbar-width: none; }
@@ -1101,7 +1046,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .mv-touren li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 12px; border-radius: 10px; background: #fff; }
 .mv-touren .mv-nr { justify-self: center; background: var(--blau); }
 .mv-strecke { display: block; width: 64px; height: 64px; }
-.mv-touren small { font-size: 14.5px; color: var(--muted); }
+.mv-touren small { display: block; font-size: 14.5px; color: var(--muted); }
 /* Zum Schluss: eine echte Kundenstimme oder HiLos vier Vorteile wie auf hilosports.de */
 .mv-stimme { position: relative; margin: 28px 0 0; padding: 16px 20px 14px 54px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--linie); text-align: left; }
 .mv-stimme::before { content: "„"; position: absolute; left: 16px; top: -10px; font-size: 64px; font-weight: 700; line-height: 1; color: var(--blau); }
@@ -1319,8 +1264,8 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .rp-abriss span { font-size: 13px; }
   .rp-regeln-raster { grid-template-columns: minmax(0, 1fr); }
   .rp-ebike { padding: 18px 16px; }
-  .rp-blick { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: -56px; }
-  .rp-kachel { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px; }
+  .rp-blick { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: -56px; }
+  .rp-kachel { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 14px; }
   .rp-k-ikon { width: 36px; height: 36px; }
   .rp-k-ikon svg { width: 19px; height: 19px; }
   .rp-kachel b { font-size: 16.5px; }
@@ -1336,19 +1281,10 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .reise-seite .rp-boxen { grid-template-columns: minmax(0, 1fr); }
   .reise-seite .rp-boxen .kaufbox.empfehlung { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .reise-seite .rp-boxen .kb-bild { aspect-ratio: 4 / 3; }
-  .rp-zeitleiste { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .rp-spalte { padding: 16px 14px 2px; }
-  .rp-schritt { grid-template-columns: 50px minmax(0, 1fr); gap: 12px; }
-  .rp-schritt::before { left: 24px; }
+  .rp-check { margin-top: 22px; padding: 16px 14px 12px; }
   .rp-rucksack { margin-top: 22px; padding: 16px 14px; }
   .rp-rucksack-kopf h3 { font-size: 20px; }
   .rp-leer { padding-top: 48px; padding-bottom: 48px; }
-  .kal-tag { min-height: 56px; padding: 4px; }
-  .kal-kopf span { padding: 6px 4px; text-align: center; }
-  .kal-zahl { font-size: 14px; }
-  .kal-zahl small { display: none; }
-  .kal-ereignis em { display: none; }
-  .kal-ereignis svg { width: 24px; height: 24px; }
   .kaufbox { grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 14px; }
   .kaufbox.empfehlung { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px; }
   .kaufbox.empfehlung .kb-bild { aspect-ratio: 4 / 3; }
@@ -1444,6 +1380,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   <symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M10.2 9.3l4.6 2.7-4.6 2.7z" fill="currentColor"/></g></symbol>
   <symbol id="i-liste" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5l1.5 1.5 2.5-3M4 12.5l1.5 1.5 2.5-3M4 18.5l1.5 1.5 2.5-3M11 7h9M11 13h9M11 19h9"/></g></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+  <symbol id="i-stern" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></g></symbol>
   <symbol id="i-warnung" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8l9 15.7H3z"/><path d="M12 9.5v4.5"/><path d="M12 17h.01" stroke-width="2.4"/></g></symbol>
   <symbol id="i-welt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z"/></g></symbol>
   <symbol id="i-handy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></g></symbol>
@@ -1461,7 +1398,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   <symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></g></symbol>
 </svg>
 
-<!-- Demo-Leiste: nur im Test-Hub. Im Shop kommen Modell, Farbe, Lieferdatum und Name aus dem Link der Mail oder der QR-Karte -->
+<!-- Demo-Leiste: nur im Test-Hub. Im Shop kommen Modell, Farbe, Lieferdatum und Name aus dem Link der Mail oder der QR-Karte. Auf dem Reise-Plan zeigt sie die Mails dazu -->
 <div class="demo-leiste" role="region" aria-label="Demo-Steuerung">
   <p class="demo-titel"><b>Test-Hub</b><span>Preise und Varianten vom 24.11.2026</span></p>
   <div class="demo-gruppe" role="group" aria-label="Modell des Sattels"><span>Sattel</span>
@@ -1479,6 +1416,9 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   </div>
   <div class="demo-gruppe" role="group" aria-label="Link aus einer Mail von Klaviyo"><span>Klaviyo</span>
     <button type="button" data-demo-mail>Link aus Mail 1</button>
+  </div>
+  <div class="demo-gruppe" role="group" aria-label="Mails zum Reise-Plan" data-demo-plan hidden><span>Reise-Plan</span>
+    <button type="button" data-demo-plan-mails>Mails ansehen</button>
   </div>
 </div>
 
@@ -1581,7 +1521,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
           <div class="held-bild"><img src="bilder/sattel-trekking.webp" alt="KOMFORO Fahrradsattel" data-bild-sattel></div>
         </header>
         <section class="plan-teaser" aria-labelledby="sattel-plan-teaser" data-plan-teaser="sattel">
-          <div class="pt-text"><p class="oberzeile">Dein E-Bike-Reiseplan</p><h2 id="sattel-plan-teaser">Wohin geht die nächste Reise?</h2><p>Wähl dein Reiseland. In einer Minute steht dein Plan: Touren am Ziel, was dort gilt, was dir für die Reise noch fehlt und was bis zur Abfahrt zu tun ist.</p></div>
+          <div class="pt-text"><p class="oberzeile">Dein E-Bike-Reiseplan</p><h2 id="sattel-plan-teaser">Wohin geht die nächste Reise?</h2><p>Wähl dein Reiseland. In einer Minute steht dein Plan: Touren am Ziel, was dort gilt und was dir für die Reise noch fehlt.</p></div>
           <div class="pt-bilder" aria-hidden="true"><img src="bilder/reise/it-touren.webp" alt=""><img src="bilder/reise/at-ziel.webp" alt=""><img src="bilder/reise/fr-touren.webp" alt=""></div>
           <div class="pt-laender" data-plan-laender></div>
           <div class="pt-fuss"><a class="knopf" href="#sattel-reise" data-pt-knopf>Reise-Plan erstellen</a><small data-pt-stand></small></div>
@@ -1679,7 +1619,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <!-- 2 Unterwegs: Reise-Plan, dieselbe Umfrage wie beim Set. Für Sattel-Kunden fehlt auf der Reise zuerst der Schutz für die Fahrt -->
       <section class="ansicht" id="sattel-reise" data-saeule="sattel-unterwegs">
         <nav class="saeule-nav" aria-label="Unterwegs"><span class="saeule-name"><b>2</b>Unterwegs</span><a href="#sattel-reise" data-ansicht="sattel-reise">Reise-Plan</a><a href="#sattel-touren" data-ansicht="sattel-touren">Touren in deiner Nähe</a></nav>
-        <header class="ansicht-kopf"><h1>Dein E-Bike-Reiseplan</h1><p>Fünf kurze Fragen zu deiner Reise. Danach bekommst du deinen Plan als eigene Seite: Touren am Ziel, was im Reiseland gilt, was dir noch fehlt und deinen Fahrplan bis nach der Reise.</p></header>
+        <header class="ansicht-kopf"><h1>Dein E-Bike-Reiseplan</h1><p>Fünf kurze Fragen zu deiner Reise. Danach bekommst du deinen Plan als eigene Seite: Touren am Ziel, was im Reiseland gilt, was dir noch fehlt und HiLos Anleitung zu deinem Sattel.</p></header>
         <a class="plan-offen" href="#reiseplan" data-plan-offen hidden><span class="erinnern-ikon"><svg aria-hidden="true"><use href="#i-koffer"/></svg></span><span><small>Dein Reise-Plan ist fertig</small><b data-plan-offen-text></b></span><span class="knopf">Plan öffnen</span></a>
         <div data-umfrage="sattel"></div>
         <div class="weiter"><a href="#sattel-touren">Weiter: Touren in deiner Nähe<svg aria-hidden="true"><use href="#i-weiter"/></svg></a></div>
@@ -1775,7 +1715,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
           <div class="held-bild"><img src="bilder/transport-set-blau.webp" alt="E-Bike Transportschutz-Set" data-bild-set></div>
         </header>
         <section class="plan-teaser" aria-labelledby="transport-plan-teaser" data-plan-teaser="transport">
-          <div class="pt-text"><p class="oberzeile">Dein E-Bike-Reiseplan</p><h2 id="transport-plan-teaser">Wohin geht die nächste Reise?</h2><p>Wähl dein Reiseland. In einer Minute steht dein Plan: Touren am Ziel, was dort gilt, was dir für die Reise noch fehlt und was bis zur Abfahrt zu tun ist.</p></div>
+          <div class="pt-text"><p class="oberzeile">Dein E-Bike-Reiseplan</p><h2 id="transport-plan-teaser">Wohin geht die nächste Reise?</h2><p>Wähl dein Reiseland. In einer Minute steht dein Plan: Touren am Ziel, was dort gilt und was dir für die Reise noch fehlt.</p></div>
           <div class="pt-bilder" aria-hidden="true"><img src="bilder/reise/it-touren.webp" alt=""><img src="bilder/reise/at-ziel.webp" alt=""><img src="bilder/reise/fr-touren.webp" alt=""></div>
           <div class="pt-laender" data-plan-laender></div>
           <div class="pt-fuss"><a class="knopf" href="#transport-reise" data-pt-knopf>Reise-Plan erstellen</a><small data-pt-stand></small></div>
@@ -1898,7 +1838,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <!-- 2 Unterwegs: Reise-Plan (Gegenstück zum Sleep Plan, die Schritte sind im Shop die Mails des Klaviyo-Flows) -->
       <section class="ansicht" id="transport-reise" data-saeule="transport-reise">
         <nav class="saeule-nav" aria-label="Unterwegs"><span class="saeule-name"><b>2</b>Unterwegs</span><a href="#transport-reise" data-ansicht="transport-reise">Reise-Plan</a><a href="#transport-touren" data-ansicht="transport-touren">Touren finden</a></nav>
-        <header class="ansicht-kopf"><h1>Dein E-Bike-Reiseplan</h1><p>Fünf kurze Fragen zu deiner Reise. Danach bekommst du deinen Plan als eigene Seite: Touren am Ziel, was im Reiseland gilt, was dir noch fehlt und deinen Fahrplan bis nach der Reise.</p></header>
+        <header class="ansicht-kopf"><h1>Dein E-Bike-Reiseplan</h1><p>Fünf kurze Fragen zu deiner Reise. Danach bekommst du deinen Plan als eigene Seite: Touren am Ziel, was im Reiseland gilt, was dir noch fehlt und HiLos Anleitung zu deinem Set.</p></header>
         <a class="plan-offen" href="#reiseplan" data-plan-offen hidden><span class="erinnern-ikon"><svg aria-hidden="true"><use href="#i-koffer"/></svg></span><span><small>Dein Reise-Plan ist fertig</small><b data-plan-offen-text></b></span><span class="knopf">Plan öffnen</span></a>
         <div data-umfrage="transport"></div>
         <div class="weiter"><a href="#transport-touren">Weiter: Touren finden<svg aria-hidden="true"><use href="#i-weiter"/></svg></a></div>
@@ -1973,7 +1913,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       </section>
       <section class="rp-abschnitt" id="rp-regeln" aria-labelledby="rp-regeln-titel" data-plan-regeln></section>
       <section class="rp-abschnitt" id="rp-fehlt" aria-labelledby="rp-fehlt-titel" data-plan-fehlt></section>
-      <section class="rp-abschnitt" id="rp-fahrplan" aria-labelledby="rp-fahrplan-titel" data-plan-fahrplan></section>
+      <section class="rp-abschnitt" id="rp-anleitung" aria-labelledby="rp-anleitung-titel" data-plan-anleitung></section>
       <section class="rp-abschnitt rp-kontakt" id="rp-kontakt" aria-label="Erinnerung und Fragen" data-plan-kontakt></section>
     </div>
   </div>
@@ -1996,7 +1936,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
     <h1 id="bestell-titel">Meine Bestellungen</h1>
     <p class="bestell-wer" data-bestell-wer></p>
     <div data-bestellungen></div>
-    <p class="demo-notiz">Test-Hub: Wir haben keinen Zugriff auf HiLos Shopify, deshalb siehst du Beispiel-Bestellungen. Im Shop meldest du dich mit HiLos Kundenkonto an (Mail und Einmal-Code), die Bestellungen kommen dann aus Shopify. Kommst du über einen Link aus HiLos Mails, bist du gleich angemeldet. Den Stand der Sendung zeigt der Hub bei DHL und GLS bis „Zugestellt“, bei DPD bis „Versendet“ und dann den Link zu DPD.</p>
+    <p class="demo-notiz">Test-Hub: Wir haben keinen Zugriff auf HiLos Shopify, deshalb siehst du Beispiel-Bestellungen. Im Shop meldest du dich mit HiLos Kundenkonto an (Mail und Einmal-Code), die Bestellungen kommen dann aus Shopify. Kommst du über einen Link aus HiLos Mails, ist deine Mail schon eingetragen und du bestätigst sie hier einmal mit dem Code. Der Hub zeigt den Versandstatus aus Shopify, wo das Paket gerade ist, zeigen der Versanddienst und bei DHL und GLS HiLos Kundenkonto.</p>
   </div>
 </section>
 
@@ -2029,7 +1969,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 <dialog class="dialog mail-vorschau" id="mail-dialog" aria-labelledby="mail-dialog-titel">
   <div class="mv-oben">
     <div class="dialog-kopf"><span class="dialog-symbol"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><h2 id="mail-dialog-titel">Die Mails zu deinem Reise-Plan</h2><button class="dialog-zu" type="button" data-dialog-zu aria-label="Schließen"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
-    <div class="mv-reiter" role="group" aria-label="Mails im Fahrplan" data-mv-reiter></div>
+    <div class="mv-reiter" role="group" aria-label="Mails zum Reise-Plan" data-mv-reiter></div>
   </div>
   <div class="dialog-inhalt" data-mv-inhalt></div>
 </dialog>
@@ -2275,6 +2215,22 @@ const BEISPIEL_TOUREN = {
     ] } },
   reise: { ort: "Riva del Garda", lat: 45.8853, lon: 10.841, daten: {"einleitung": "Rund um Riva del Garda findest du kurze Touren mit vergleichsweise wenigen Höhenmetern. Für die Runden am Ledrosee, in Dro und in Arco startest du etwas außerhalb des Urlaubsorts.", "touren": [{"name": "Rund um den Monte Brione", "start": "Tourist-Info Riva del Garda", "km": 12.9, "hoehenmeter": 23, "rundtour": true, "untergrund": "", "beschreibung": "Die flache Runde führt auf Radwegen und Nebenstraßen um den Monte Brione und entlang des Gardasees.", "quelle_name": "Garda Trentino", "quelle_url": "https://www.gardatrentino.it/en/activity/around-monte-brione_8471", "start_lat": 45.88405, "start_lon": 10.84449, "strecke": [[45.88405, 10.84449], [45.88417, 10.84453], [45.88436, 10.8446], [45.8845, 10.84466], [45.88489, 10.8448], [45.88525, 10.845], [45.88554, 10.84511], [45.88566, 10.84516], [45.88577, 10.84525], [45.88585, 10.84532], [45.88586, 10.84547], [45.8859, 10.84567], [45.88589, 10.84587], [45.88585, 10.84601], [45.88568, 10.84668], [45.88562, 10.84692], [45.88559, 10.84702], [45.88551, 10.8473], [45.88536, 10.84786], [45.88527, 10.84824], [45.88523, 10.84834], [45.88485, 10.84811], [45.8841, 10.84767], [45.88408, 10.84766], [45.88402, 10.84768], [45.88393, 10.84776], [45.88366, 10.84832], [45.88342, 10.84846], [45.8832, 10.84807], [45.883, 10.84776], [45.88258, 10.84718], [45.88238, 10.84682], [45.88228, 10.84652], [45.88217, 10.84648], [45.88196, 10.84646], [45.88187, 10.8465], [45.88184, 10.84654], [45.88179, 10.84684], [45.88179, 10.84708], [45.88183, 10.84726], [45.88182, 10.84751], [45.88174, 10.84773], [45.88175, 10.84784], [45.88178, 10.84803], [45.88171, 10.84826], [45.88174, 10.84848], [45.88176, 10.8486], [45.88174, 10.84874], [45.88171, 10.84901], [45.88169, 10.84939], [45.88165, 10.8495], [45.88162, 10.84964], [45.8816, 10.84975], [45.88145, 10.84998], [45.88138, 10.85012], [45.88124, 10.8503], [45.88119, 10.85032], [45.881, 10.85007], [45.88082, 10.84979], [45.88075, 10.84977], [45.88067, 10.84979], [45.8805, 10.85004], [45.8802, 10.85055], [45.88006, 10.85124], [45.88004, 10.85154], [45.87988, 10.85191], [45.87964, 10.85248], [45.87943, 10.85288], [45.87949, 10.85301], [45.87971, 10.85336], [45.87981, 10.85347], [45.87983, 10.85352], [45.87955, 10.85418], [45.87936, 10.85457], [45.87922, 10.85476], [45.87911, 10.85485], [45.87902, 10.85491], [45.8788, 10.85529], [45.87883, 10.85632], [45.87881, 10.85644], [45.8787, 10.85652], [45.87864, 10.85672], [45.87873, 10.85719], [45.87873, 10.85737], [45.87849, 10.85746], [45.87841, 10.85757], [45.87839, 10.85767], [45.87839, 10.85776], [45.87842, 10.85782], [45.87854, 10.85797], [45.87886, 10.8583], [45.87899, 10.85842], [45.87947, 10.85895], [45.87956, 10.85899], [45.87967, 10.85911], [45.88011, 10.85968], [45.88032, 10.86001], [45.88074, 10.86075], [45.88111, 10.8613], [45.88162, 10.86188], [45.88186, 10.86218], [45.88222, 10.86253], [45.88257, 10.86272], [45.88261, 10.8628], [45.88265, 10.86282], [45.88282, 10.86282], [45.88302, 10.86282], [45.88321, 10.86274], [45.88353, 10.86255], [45.88368, 10.86254], [45.88395, 10.86256], [45.88416, 10.86267], [45.88466, 10.86295], [45.88501, 10.86314], [45.88511, 10.86318], [45.88584, 10.86342], [45.88623, 10.86377], [45.88651, 10.86394], [45.88689, 10.86409], [45.88724, 10.86409], [45.88745, 10.86389], [45.88757, 10.86365], [45.88785, 10.8627], [45.88803, 10.86213], [45.88834, 10.86132], [45.8885, 10.86091], [45.88872, 10.86021], [45.88875, 10.86012], [45.88881, 10.8601], [45.88886, 10.86004], [45.88953, 10.86066], [45.89019, 10.86128], [45.88997, 10.86222], [45.89012, 10.86237], [45.89019, 10.86246], [45.89033, 10.86267], [45.89039, 10.8628], [45.89045, 10.86297], [45.89052, 10.8631], [45.89092, 10.86367], [45.89119, 10.86419], [45.89128, 10.86428], [45.89169, 10.86463], [45.89186, 10.86472], [45.89202, 10.86477], [45.89209, 10.86478], [45.89222, 10.86491], [45.89253, 10.86527], [45.89266, 10.86558], [45.89283, 10.86601], [45.89288, 10.86615], [45.89295, 10.86638], [45.89299, 10.86645], [45.89319, 10.8667], [45.89324, 10.86681], [45.89331, 10.86694], [45.89334, 10.86696], [45.89339, 10.86702], [45.89346, 10.86716], [45.8935, 10.86728], [45.89364, 10.86783], [45.89373, 10.86808], [45.8938, 10.86826], [45.89408, 10.86865], [45.89438, 10.86903], [45.89453, 10.86921], [45.89473, 10.8695], [45.89494, 10.86991], [45.89522, 10.87045], [45.89528, 10.87052], [45.89535, 10.87056], [45.89549, 10.87057], [45.89553, 10.87056], [45.89578, 10.87021], [45.89634, 10.8699], [45.89672, 10.87017], [45.89681, 10.8704], [45.8969, 10.87108], [45.89701, 10.87159], [45.89696, 10.8718], [45.89694, 10.87204], [45.89708, 10.87258], [45.89726, 10.87368], [45.89742, 10.87474], [45.89754, 10.87568], [45.89754, 10.87615], [45.89759, 10.87656], [45.89765, 10.87668], [45.89782, 10.87699], [45.89805, 10.87693], [45.89821, 10.87693], [45.89804, 10.87805], [45.89781, 10.87872], [45.89761, 10.87925], [45.89745, 10.87959], [45.89714, 10.8801], [45.89691, 10.88052], [45.89692, 10.8806], [45.89727, 10.88059], [45.8974, 10.88068], [45.89639, 10.88106], [45.89623, 10.88112], [45.89569, 10.88131], [45.8951, 10.88156], [45.8945, 10.88194], [45.89407, 10.88225], [45.89353, 10.88258], [45.89261, 10.88285], [45.89181, 10.88299], [45.89101, 10.88312], [45.89018, 10.88326], [45.88935, 10.88339], [45.8885, 10.8835], [45.88793, 10.88349], [45.88696, 10.88339], [45.88639, 10.88326], [45.88579, 10.88306], [45.88523, 10.88283], [45.88473, 10.88256], [45.88458, 10.88246], [45.88443, 10.88221], [45.8843, 10.88183], [45.88421, 10.88147], [45.8842, 10.88129], [45.88417, 10.88119], [45.88388, 10.88108], [45.88351, 10.88107], [45.88282, 10.88094], [45.88223, 10.88077], [45.88203, 10.88068], [45.88199, 10.88067], [45.88191, 10.88068], [45.88187, 10.88072], [45.88181, 10.88078], [45.88167, 10.88138], [45.88162, 10.88145], [45.88139, 10.88136], [45.88099, 10.88128], [45.88022, 10.88069], [45.87988, 10.88021], [45.8794, 10.87929], [45.87928, 10.879], [45.87899, 10.87849], [45.87848, 10.8778], [45.87781, 10.87697], [45.87713, 10.87615], [45.87665, 10.87554], [45.87657, 10.87519], [45.87653, 10.87502], [45.87649, 10.87487], [45.87641, 10.87469], [45.87635, 10.8746], [45.87626, 10.87453], [45.87614, 10.87454], [45.87601, 10.87461], [45.87579, 10.87434], [45.87535, 10.87371], [45.87517, 10.87353], [45.87491, 10.87313], [45.87465, 10.87257], [45.87448, 10.87204], [45.8743, 10.87136], [45.87413, 10.87061], [45.87395, 10.86958], [45.8738, 10.86861], [45.87366, 10.86778], [45.87362, 10.86736], [45.87364, 10.86734], [45.8737, 10.86753], [45.87372, 10.86735], [45.87375, 10.86733], [45.87392, 10.8671], [45.87405, 10.86702], [45.87431, 10.86694], [45.87449, 10.86708], [45.87458, 10.86714], [45.87471, 10.8671], [45.87489, 10.86704], [45.875, 10.86704], [45.8751, 10.86709], [45.87514, 10.86708], [45.87539, 10.8671], [45.87549, 10.86705], [45.87564, 10.86689], [45.87605, 10.86644], [45.87658, 10.86581], [45.877, 10.86502], [45.87712, 10.86468], [45.87708, 10.86412], [45.87692, 10.86354], [45.87677, 10.86295], [45.87665, 10.86185], [45.8766, 10.86123], [45.87658, 10.86067], [45.87645, 10.85996], [45.87631, 10.8593], [45.87631, 10.85904], [45.87636, 10.85874], [45.87641, 10.85859], [45.87658, 10.85819], [45.87678, 10.85762], [45.87704, 10.85724], [45.87714, 10.8572], [45.87719, 10.85721], [45.87721, 10.85722], [45.8773, 10.85727], [45.87749, 10.85739], [45.87767, 10.85749], [45.87782, 10.85754], [45.87808, 10.85748], [45.87843, 10.8574], [45.87871, 10.85728], [45.87871, 10.85704], [45.87861, 10.85657], [45.8788, 10.85645], [45.87883, 10.85632], [45.87867, 10.85561], [45.87892, 10.85498], [45.87907, 10.85488], [45.87916, 10.85481], [45.87929, 10.85466], [45.87955, 10.85418], [45.87983, 10.85352], [45.87981, 10.85347], [45.87971, 10.85336], [45.87943, 10.85293], [45.87959, 10.85257], [45.87972, 10.85228], [45.87993, 10.85177], [45.88006, 10.85147], [45.88008, 10.85112], [45.88023, 10.85046], [45.88058, 10.8499], [45.8807, 10.84977], [45.88079, 10.84978], [45.88086, 10.84982], [45.88117, 10.8503], [45.88122, 10.85034], [45.88136, 10.85016], [45.88139, 10.85007], [45.88158, 10.8498], [45.88161, 10.84969], [45.88163, 10.84954], [45.88168, 10.84943], [45.88171, 10.8493], [45.88171, 10.84882], [45.88174, 10.84874], [45.88176, 10.8486], [45.88174, 10.84848], [45.88174, 10.84817], [45.88178, 10.84803], [45.88175, 10.84784], [45.88174, 10.84773], [45.88182, 10.84751], [45.88183, 10.84726], [45.88179, 10.84708], [45.88181, 10.84664], [45.88185, 10.84651], [45.88189, 10.84648], [45.88203, 10.84646], [45.88224, 10.84649], [45.88231, 10.84657], [45.88249, 10.84706], [45.88276, 10.84741], [45.88301, 10.84777], [45.8832, 10.84807], [45.88342, 10.84846], [45.88366, 10.84832], [45.88393, 10.84776], [45.88405, 10.84767], [45.88408, 10.84766], [45.8841, 10.84767], [45.88485, 10.84811], [45.88524, 10.84834], [45.88531, 10.84808], [45.88545, 10.84752], [45.88554, 10.84719], [45.88559, 10.84702], [45.88562, 10.84692], [45.88568, 10.84668], [45.88585, 10.84601], [45.88595, 10.84569], [45.886, 10.84553], [45.88608, 10.84512], [45.88606, 10.84503], [45.88602, 10.84499], [45.88596, 10.84501], [45.88591, 10.84507], [45.88584, 10.84517], [45.88576, 10.84517], [45.88558, 10.84513], [45.88554, 10.84511], [45.88512, 10.84487], [45.88489, 10.84462], [45.88486, 10.84462], [45.88478, 10.84464], [45.88439, 10.84461], [45.88425, 10.84456], [45.8841, 10.8445], [45.88408, 10.84455]]}, {"name": "Kids Tour", "start": "Tourist-Info Riva del Garda", "km": 16.1, "hoehenmeter": 69, "rundtour": true, "untergrund": "überwiegend asphaltiert", "beschreibung": "Du radelst am Gardasee und an der Sarca entlang bis Arco und durch Felder zurück nach Riva. Die einfache Runde ist auch für Familien geeignet.", "quelle_name": "Garda Trentino", "quelle_url": "https://www.gardatrentino.it/en/activity/kids-tour_8260", "start_lat": 45.88489, "start_lon": 10.84475, "strecke": [[45.88489, 10.84475], [45.88441, 10.84462], [45.88394, 10.84444], [45.88383, 10.84459], [45.88366, 10.84461], [45.88352, 10.84487], [45.88345, 10.84511], [45.88308, 10.84532], [45.8828, 10.84597], [45.88244, 10.84586], [45.88172, 10.84562], [45.88165, 10.84571], [45.88167, 10.84685], [45.88167, 10.84754], [45.88159, 10.84812], [45.88154, 10.84827], [45.8815, 10.84851], [45.8815, 10.8488], [45.88144, 10.84916], [45.88133, 10.84935], [45.88121, 10.84949], [45.88118, 10.84956], [45.88105, 10.84971], [45.88091, 10.84972], [45.88065, 10.84976], [45.88042, 10.8501], [45.88023, 10.85045], [45.88014, 10.85075], [45.88005, 10.85136], [45.8799, 10.85185], [45.87962, 10.85249], [45.87939, 10.85292], [45.87931, 10.85302], [45.87931, 10.85311], [45.87931, 10.85343], [45.87919, 10.85374], [45.87906, 10.85417], [45.87896, 10.85448], [45.8789, 10.85468], [45.87889, 10.85485], [45.87875, 10.85525], [45.87862, 10.8556], [45.87869, 10.85581], [45.87878, 10.85637], [45.87871, 10.85681], [45.8788, 10.85713], [45.87821, 10.85739], [45.87774, 10.85754], [45.87726, 10.8572], [45.87723, 10.85722], [45.87713, 10.85718], [45.87693, 10.85732], [45.87671, 10.85774], [45.87663, 10.85796], [45.87654, 10.85829], [45.87632, 10.85883], [45.87629, 10.85902], [45.87639, 10.85969], [45.87659, 10.86072], [45.87662, 10.86148], [45.87671, 10.86247], [45.8769, 10.86349], [45.87705, 10.86403], [45.877, 10.86494], [45.87668, 10.86564], [45.87606, 10.86637], [45.8758, 10.86668], [45.87551, 10.86699], [45.87541, 10.86706], [45.87516, 10.86704], [45.87483, 10.86703], [45.87452, 10.86707], [45.87435, 10.86694], [45.874, 10.867], [45.87388, 10.8671], [45.87368, 10.86748], [45.87365, 10.86777], [45.87384, 10.86874], [45.87396, 10.86948], [45.87411, 10.87034], [45.87413, 10.87049], [45.87418, 10.87084], [45.87441, 10.87172], [45.87467, 10.87242], [45.8748, 10.87265], [45.87487, 10.87274], [45.87491, 10.87287], [45.87515, 10.87335], [45.87561, 10.87409], [45.87588, 10.87449], [45.87595, 10.87454], [45.87599, 10.87454], [45.87612, 10.87448], [45.87623, 10.87448], [45.87634, 10.8746], [45.87646, 10.87483], [45.87651, 10.87505], [45.87653, 10.87518], [45.87657, 10.87537], [45.87664, 10.87549], [45.8769, 10.87582], [45.87735, 10.87637], [45.87771, 10.87681], [45.87788, 10.87702], [45.87842, 10.87768], [45.87882, 10.87819], [45.879, 10.87845], [45.87915, 10.87874], [45.87928, 10.87903], [45.87939, 10.87927], [45.87957, 10.87962], [45.87974, 10.87992], [45.88013, 10.88055], [45.88043, 10.88093], [45.88071, 10.88111], [45.88085, 10.88119], [45.88121, 10.88133], [45.88154, 10.88144], [45.88172, 10.8812], [45.88189, 10.88051], [45.88198, 10.8804], [45.88209, 10.88052], [45.88238, 10.88076], [45.88286, 10.88086], [45.88324, 10.88095], [45.88378, 10.88101], [45.88429, 10.88096], [45.88437, 10.88095], [45.88424, 10.8813], [45.88422, 10.88145], [45.88427, 10.88164], [45.88442, 10.88211], [45.88454, 10.88239], [45.88469, 10.88249], [45.88492, 10.88261], [45.88532, 10.88281], [45.88563, 10.88295], [45.88591, 10.88305], [45.88613, 10.88312], [45.88645, 10.88322], [45.88668, 10.88328], [45.88702, 10.88334], [45.88747, 10.88339], [45.88779, 10.88343], [45.88818, 10.88347], [45.88882, 10.88344], [45.88939, 10.88337], [45.88993, 10.88329], [45.89053, 10.88318], [45.89123, 10.88305], [45.89166, 10.88297], [45.89244, 10.88288], [45.89286, 10.88277], [45.89322, 10.88264], [45.8934, 10.88256], [45.89375, 10.88237], [45.89392, 10.88224], [45.89404, 10.88212], [45.89418, 10.88206], [45.89454, 10.88182], [45.89483, 10.88163], [45.89508, 10.88149], [45.89523, 10.88141], [45.89564, 10.88119], [45.89606, 10.88111], [45.89663, 10.88097], [45.89725, 10.88075], [45.8979, 10.88052], [45.89825, 10.8804], [45.89887, 10.88022], [45.89944, 10.88016], [45.89988, 10.88022], [45.90023, 10.88036], [45.90074, 10.88066], [45.901, 10.88086], [45.90126, 10.88109], [45.90164, 10.88148], [45.90203, 10.88192], [45.90241, 10.88235], [45.90248, 10.88243], [45.9028, 10.88272], [45.9031, 10.88283], [45.90336, 10.88282], [45.90373, 10.8826], [45.90393, 10.88235], [45.90415, 10.88206], [45.90448, 10.88161], [45.90481, 10.88116], [45.905, 10.88087], [45.90537, 10.88038], [45.90553, 10.8802], [45.90572, 10.88004], [45.90586, 10.87993], [45.90612, 10.8798], [45.90633, 10.87975], [45.90659, 10.87975], [45.90682, 10.87979], [45.90704, 10.87986], [45.90729, 10.88], [45.90772, 10.88031], [45.90812, 10.88063], [45.90852, 10.88095], [45.90873, 10.88118], [45.90892, 10.8814], [45.90939, 10.88199], [45.90975, 10.88243], [45.91012, 10.88286], [45.91046, 10.88318], [45.91081, 10.88344], [45.91104, 10.88357], [45.91151, 10.88386], [45.91192, 10.88413], [45.91228, 10.88443], [45.91257, 10.88478], [45.91285, 10.88517], [45.913, 10.88541], [45.91327, 10.88591], [45.9134, 10.88619], [45.91374, 10.88684], [45.91394, 10.88696], [45.91399, 10.88691], [45.91412, 10.88686], [45.91457, 10.88617], [45.915, 10.88577], [45.91546, 10.88606], [45.91553, 10.88606], [45.91556, 10.886], [45.91584, 10.88617], [45.91613, 10.88632], [45.9162, 10.88619], [45.91625, 10.88609], [45.91628, 10.88601], [45.91629, 10.88591], [45.91633, 10.8857], [45.91638, 10.88544], [45.91648, 10.885], [45.91666, 10.88415], [45.91677, 10.88363], [45.91684, 10.8833], [45.91694, 10.88304], [45.91651, 10.88271], [45.91648, 10.88262], [45.91646, 10.88236], [45.91637, 10.88206], [45.91634, 10.88188], [45.91634, 10.88172], [45.91646, 10.881], [45.91651, 10.88075], [45.91651, 10.88041], [45.91647, 10.88014], [45.91628, 10.87984], [45.91597, 10.87938], [45.91584, 10.87922], [45.91562, 10.87897], [45.9154, 10.8787], [45.91492, 10.87815], [45.91467, 10.87787], [45.91425, 10.87739], [45.91404, 10.87716], [45.91362, 10.87668], [45.9133, 10.87631], [45.91307, 10.87606], [45.91301, 10.87599], [45.91261, 10.87552], [45.91235, 10.87524], [45.91195, 10.8748], [45.91173, 10.87454], [45.91161, 10.87437], [45.9114, 10.87405], [45.91111, 10.87351], [45.9107, 10.8727], [45.91046, 10.87213], [45.91036, 10.87183], [45.91034, 10.87176], [45.91032, 10.8717], [45.91028, 10.87164], [45.91024, 10.87159], [45.91016, 10.8715], [45.90976, 10.87085], [45.90952, 10.87048], [45.90926, 10.87094], [45.90889, 10.8717], [45.90856, 10.87235], [45.90824, 10.87277], [45.90771, 10.87234], [45.90745, 10.87212], [45.90704, 10.87178], [45.9064, 10.87118], [45.90601, 10.8708], [45.90578, 10.87057], [45.90552, 10.87032], [45.90526, 10.8701], [45.90472, 10.8697], [45.90417, 10.86934], [45.90375, 10.86902], [45.90312, 10.86857], [45.9026, 10.86825], [45.9024, 10.86814], [45.9017, 10.86772], [45.901, 10.86731], [45.9003, 10.8668], [45.89983, 10.86646], [45.89951, 10.86623], [45.89956, 10.86609], [45.89971, 10.86563], [45.8997, 10.86548], [45.89931, 10.86514], [45.89878, 10.86468], [45.89887, 10.86458], [45.89898, 10.8644], [45.89906, 10.86411], [45.89916, 10.8638], [45.89935, 10.86339], [45.89975, 10.8626], [45.89994, 10.86217], [45.9003, 10.86123], [45.90058, 10.86056], [45.90073, 10.86011], [45.9009, 10.85955], [45.9007, 10.85904], [45.90043, 10.85878], [45.90009, 10.85843], [45.8997, 10.85781], [45.89948, 10.85739], [45.89917, 10.8568], [45.89899, 10.85636], [45.89898, 10.85624], [45.89901, 10.85588], [45.89906, 10.85541], [45.89903, 10.8552], [45.89898, 10.85489], [45.89902, 10.85466], [45.8991, 10.8545], [45.8986, 10.85365], [45.89828, 10.85314], [45.89862, 10.85253], [45.89885, 10.85215], [45.89906, 10.85191], [45.8993, 10.85163], [45.8994, 10.85149], [45.89944, 10.85123], [45.89941, 10.85097], [45.89946, 10.85085], [45.89963, 10.85065], [45.89966, 10.85059], [45.89971, 10.85024], [45.89909, 10.85083], [45.89857, 10.85094], [45.89794, 10.85099], [45.89733, 10.85106], [45.89701, 10.85111], [45.89659, 10.85127], [45.89598, 10.85134], [45.89528, 10.85146], [45.89468, 10.85162], [45.89442, 10.85172], [45.89402, 10.85182], [45.8937, 10.85196], [45.89326, 10.85215], [45.89276, 10.85238], [45.89216, 10.8527], [45.89186, 10.85286], [45.89116, 10.85318], [45.8905, 10.85346], [45.8899, 10.85372], [45.88928, 10.85387], [45.8888, 10.85388], [45.88856, 10.85386], [45.88806, 10.85369], [45.88765, 10.85345], [45.88712, 10.85317], [45.88665, 10.8529], [45.88605, 10.85244], [45.88579, 10.85223], [45.88514, 10.85172], [45.88458, 10.85118], [45.88419, 10.85068], [45.88381, 10.84988], [45.88356, 10.84919], [45.88347, 10.84889], [45.88336, 10.84845], [45.88322, 10.84816], [45.88302, 10.84782], [45.88278, 10.84747], [45.88249, 10.84707], [45.88234, 10.84664], [45.88198, 10.84644], [45.88174, 10.84626], [45.88165, 10.84571], [45.88172, 10.84562], [45.88244, 10.84586], [45.8828, 10.84597], [45.88308, 10.84532], [45.88345, 10.84511], [45.88352, 10.84487], [45.88366, 10.84461], [45.88383, 10.84459], [45.88394, 10.84444], [45.88441, 10.84462], [45.88485, 10.84474]]}, {"name": "Rund um den Ledrosee", "start": "Ortsmitte Pieve di Ledro", "km": 10.8, "hoehenmeter": 25, "rundtour": true, "untergrund": "", "beschreibung": "Die familienfreundliche Runde folgt dem Ledrosee durch Mezzolago und vorbei am Pfahlbaumuseum und Pur zurück nach Pieve.", "quelle_name": "Garda Trentino", "quelle_url": "https://www.gardatrentino.it/en/activity/biking-round-lake-ledro_8441", "start_lat": 45.88958, "start_lon": 10.72875, "strecke": [[45.88958, 10.72875], [45.88961, 10.72904], [45.8896, 10.72924], [45.88949, 10.72988], [45.88941, 10.73037], [45.88937, 10.7306], [45.88927, 10.7312], [45.8892, 10.73159], [45.88913, 10.73194], [45.889, 10.73251], [45.88884, 10.73284], [45.88867, 10.73318], [45.88832, 10.73384], [45.8883, 10.73388], [45.88788, 10.73466], [45.88775, 10.73482], [45.88769, 10.73485], [45.8872, 10.7348], [45.88701, 10.73507], [45.88686, 10.73536], [45.88667, 10.73577], [45.88631, 10.73681], [45.88621, 10.73711], [45.88597, 10.73784], [45.8859, 10.73822], [45.88589, 10.7384], [45.88592, 10.73879], [45.88604, 10.73964], [45.8861, 10.74007], [45.88613, 10.74046], [45.88612, 10.74077], [45.8861, 10.74092], [45.88596, 10.74164], [45.88578, 10.7425], [45.88573, 10.74265], [45.88561, 10.74287], [45.88553, 10.74297], [45.88517, 10.74334], [45.88508, 10.74358], [45.88507, 10.74375], [45.88512, 10.74413], [45.88517, 10.74448], [45.88517, 10.74469], [45.88512, 10.74504], [45.88503, 10.7453], [45.88487, 10.74566], [45.88454, 10.74639], [45.88426, 10.74689], [45.88407, 10.74715], [45.88373, 10.74762], [45.88362, 10.74781], [45.8835, 10.74809], [45.88336, 10.74836], [45.88322, 10.74852], [45.88309, 10.74862], [45.88294, 10.74883], [45.88289, 10.74895], [45.88279, 10.74926], [45.8827, 10.74949], [45.88262, 10.74959], [45.88244, 10.74966], [45.88207, 10.74964], [45.88194, 10.74966], [45.88175, 10.74977], [45.88152, 10.74997], [45.8814, 10.75012], [45.88105, 10.75054], [45.8809, 10.75072], [45.88087, 10.75076], [45.88089, 10.75082], [45.88102, 10.75102], [45.8811, 10.75114], [45.88131, 10.75145], [45.88142, 10.7516], [45.88153, 10.75175], [45.8814, 10.7525], [45.88132, 10.75293], [45.88129, 10.75309], [45.88115, 10.75371], [45.88113, 10.75381], [45.88107, 10.75476], [45.88115, 10.75535], [45.88115, 10.75543], [45.88114, 10.75562], [45.88111, 10.75575], [45.88112, 10.75596], [45.8811, 10.7564], [45.8811, 10.75658], [45.88112, 10.75668], [45.88117, 10.75692], [45.88116, 10.75745], [45.88113, 10.75791], [45.881, 10.75822], [45.88068, 10.75848], [45.88061, 10.75853], [45.88056, 10.75862], [45.88053, 10.75877], [45.8805, 10.75883], [45.88047, 10.75898], [45.8805, 10.75911], [45.88051, 10.75917], [45.88056, 10.75949], [45.88056, 10.75954], [45.88054, 10.75963], [45.88041, 10.76001], [45.8804, 10.76006], [45.88024, 10.76058], [45.88016, 10.76074], [45.88008, 10.76083], [45.87991, 10.76102], [45.87975, 10.76112], [45.87963, 10.76115], [45.87943, 10.76144], [45.8794, 10.76155], [45.87938, 10.76165], [45.87939, 10.76205], [45.87936, 10.76231], [45.87935, 10.76236], [45.8793, 10.76247], [45.87922, 10.76257], [45.87919, 10.76261], [45.87908, 10.7627], [45.87886, 10.7628], [45.87837, 10.76301], [45.87804, 10.76316], [45.878, 10.76322], [45.87797, 10.76336], [45.87802, 10.76352], [45.87806, 10.76357], [45.87837, 10.76379], [45.87891, 10.76421], [45.87902, 10.76432], [45.87911, 10.76457], [45.87911, 10.76473], [45.87911, 10.76481], [45.87908, 10.76491], [45.87902, 10.76507], [45.87896, 10.76525], [45.87888, 10.76561], [45.87884, 10.766], [45.87882, 10.76632], [45.87877, 10.76662], [45.87873, 10.76673], [45.87868, 10.76681], [45.87848, 10.76712], [45.87842, 10.76722], [45.87832, 10.76754], [45.87817, 10.76805], [45.87812, 10.76816], [45.87803, 10.7683], [45.87783, 10.76845], [45.87781, 10.76846], [45.87726, 10.76886], [45.87706, 10.76893], [45.87695, 10.76894], [45.87673, 10.76892], [45.87646, 10.76882], [45.87635, 10.76873], [45.87608, 10.76844], [45.87584, 10.76814], [45.87563, 10.76783], [45.87548, 10.76755], [45.87544, 10.76746], [45.87543, 10.76744], [45.8754, 10.76737], [45.87525, 10.76675], [45.87522, 10.76664], [45.87514, 10.76642], [45.87511, 10.76635], [45.87503, 10.76623], [45.87495, 10.76616], [45.87491, 10.76613], [45.87482, 10.76608], [45.87469, 10.76605], [45.87464, 10.76605], [45.87452, 10.76607], [45.87431, 10.7662], [45.87429, 10.76622], [45.87398, 10.76645], [45.87378, 10.76661], [45.87365, 10.76672], [45.87362, 10.76675], [45.87355, 10.76676], [45.87349, 10.76674], [45.87342, 10.7667], [45.87339, 10.7666], [45.87339, 10.76655], [45.87339, 10.76648], [45.87353, 10.76615], [45.8736, 10.76593], [45.87377, 10.76535], [45.87384, 10.76509], [45.87384, 10.76491], [45.87378, 10.7647], [45.87375, 10.76464], [45.87367, 10.76451], [45.87326, 10.7641], [45.87311, 10.76394], [45.87305, 10.76383], [45.87298, 10.76368], [45.8729, 10.76336], [45.87273, 10.76269], [45.87267, 10.76246], [45.87263, 10.76235], [45.87245, 10.76204], [45.872, 10.76151], [45.87171, 10.76126], [45.8715, 10.76103], [45.87143, 10.76088], [45.87138, 10.76076], [45.87139, 10.76039], [45.87141, 10.76023], [45.87143, 10.75968], [45.87139, 10.75927], [45.87144, 10.75917], [45.87162, 10.75898], [45.87184, 10.75894], [45.87192, 10.75893], [45.87223, 10.75891], [45.87243, 10.75879], [45.8725, 10.75862], [45.87266, 10.75791], [45.8728, 10.75724], [45.8728, 10.7569], [45.87287, 10.75647], [45.87284, 10.75632], [45.8728, 10.7561], [45.8727, 10.75575], [45.8725, 10.75552], [45.87238, 10.75548], [45.87221, 10.75521], [45.87215, 10.75492], [45.87201, 10.75459], [45.87182, 10.75419], [45.87177, 10.75411], [45.87124, 10.75362], [45.87091, 10.75293], [45.87075, 10.7527], [45.87061, 10.75232], [45.87052, 10.75201], [45.87053, 10.75178], [45.87038, 10.75128], [45.87018, 10.75112], [45.87005, 10.75107], [45.86994, 10.7507], [45.86985, 10.75021], [45.86975, 10.75006], [45.86955, 10.74975], [45.8694, 10.74942], [45.86934, 10.74927], [45.86929, 10.74913], [45.86928, 10.74876], [45.86923, 10.74857], [45.86891, 10.74795], [45.86876, 10.7475], [45.86874, 10.74738], [45.86874, 10.74716], [45.86876, 10.74708], [45.86886, 10.74703], [45.86921, 10.74724], [45.86928, 10.74725], [45.8694, 10.74723], [45.86945, 10.74714], [45.86971, 10.74664], [45.86998, 10.74609], [45.87029, 10.74545], [45.87048, 10.74491], [45.8707, 10.74399], [45.87096, 10.74316], [45.87109, 10.74265], [45.87117, 10.74249], [45.87157, 10.74199], [45.87195, 10.74176], [45.8723, 10.74183], [45.87278, 10.74213], [45.87309, 10.74245], [45.87315, 10.74262], [45.87316, 10.74288], [45.8732, 10.74301], [45.87356, 10.74341], [45.87365, 10.74363], [45.87375, 10.7438], [45.87385, 10.74382], [45.8739, 10.74379], [45.87417, 10.74369], [45.87437, 10.74375], [45.87457, 10.74388], [45.8748, 10.74394], [45.87516, 10.7437], [45.87529, 10.74362], [45.87546, 10.74357], [45.87573, 10.74355], [45.87584, 10.74356], [45.87625, 10.74368], [45.87662, 10.74387], [45.87691, 10.74424], [45.87727, 10.74485], [45.87784, 10.74526], [45.87808, 10.74519], [45.87822, 10.74512], [45.87829, 10.74507], [45.8784, 10.74485], [45.87852, 10.74422], [45.87858, 10.74383], [45.8787, 10.74316], [45.8787, 10.74267], [45.87875, 10.74232], [45.87891, 10.74219], [45.87921, 10.7421], [45.87933, 10.74202], [45.8796, 10.74187], [45.88, 10.74154], [45.88008, 10.74148], [45.88029, 10.74143], [45.88041, 10.74118], [45.88047, 10.74091], [45.88059, 10.7401], [45.88068, 10.73984], [45.88069, 10.73963], [45.88082, 10.73925], [45.88099, 10.73901], [45.88106, 10.73901], [45.88123, 10.73896], [45.88132, 10.73888], [45.88139, 10.73877], [45.88145, 10.73873], [45.88154, 10.73875], [45.88175, 10.73856], [45.8818, 10.73832], [45.88179, 10.73818], [45.8817, 10.73777], [45.8814, 10.73684], [45.88134, 10.73649], [45.88126, 10.73576], [45.88124, 10.73514], [45.88125, 10.73488], [45.88127, 10.7344], [45.88125, 10.73394], [45.88125, 10.73387], [45.88128, 10.73373], [45.88141, 10.73357], [45.88155, 10.73343], [45.88195, 10.73302], [45.88209, 10.73279], [45.88222, 10.73251], [45.88258, 10.73179], [45.88261, 10.73174], [45.88279, 10.7314], [45.88304, 10.7308], [45.88313, 10.73058], [45.88316, 10.73041], [45.88315, 10.73011], [45.88317, 10.73001], [45.88323, 10.72983], [45.88326, 10.72975], [45.88328, 10.72974], [45.88357, 10.72975], [45.88369, 10.72977], [45.88371, 10.72977], [45.884, 10.7298], [45.88404, 10.72982], [45.88405, 10.72984], [45.88421, 10.73005], [45.88458, 10.73061], [45.88481, 10.73101], [45.88492, 10.73113], [45.885, 10.73113], [45.88538, 10.73111], [45.88573, 10.7311], [45.88587, 10.7311], [45.88598, 10.7311], [45.88625, 10.73054], [45.88649, 10.73001], [45.88691, 10.72911], [45.88735, 10.72818], [45.8874, 10.72808], [45.88777, 10.72731], [45.88812, 10.72661], [45.88829, 10.7263], [45.8886, 10.72569], [45.88881, 10.72511], [45.88892, 10.72494], [45.88917, 10.7246], [45.8896, 10.72432], [45.88981, 10.72422], [45.89019, 10.72428], [45.89017, 10.72445], [45.89012, 10.72461], [45.8899, 10.72557], [45.88981, 10.72596], [45.88974, 10.72668], [45.8897, 10.72715], [45.88969, 10.72718], [45.88965, 10.72743], [45.88959, 10.72781], [45.88956, 10.72808], [45.88954, 10.72822], [45.88953, 10.72837], [45.88951, 10.72852], [45.88952, 10.72861]]}, {"name": "Dro Family Tour", "start": "Piazza della Repubblica, Dro", "km": 9.6, "hoehenmeter": 57, "rundtour": true, "untergrund": "Asphalt und Schotter", "beschreibung": "Die kurze Runde führt durch Obstgärten und Weinberge und über die römische Brücke bei Ceniga.", "quelle_name": "Garda Trentino", "quelle_url": "https://www.gardatrentino.it/de/activity/dro-family-tour_8326", "start_lat": 45.9615, "start_lon": 10.9107, "strecke": [[45.9615, 10.9107], [45.96173, 10.91109], [45.96199, 10.91105], [45.96222, 10.91062], [45.96267, 10.90974], [45.9629, 10.9093], [45.96323, 10.90866], [45.96336, 10.90842], [45.96366, 10.90796], [45.96383, 10.9077], [45.96397, 10.90735], [45.96395, 10.90729], [45.96388, 10.90718], [45.96385, 10.90712], [45.96381, 10.90705], [45.96371, 10.90691], [45.96367, 10.90685], [45.96358, 10.90672], [45.96355, 10.9067], [45.96366, 10.90651], [45.9637, 10.90645], [45.96385, 10.90622], [45.96388, 10.90616], [45.9639, 10.90609], [45.9639, 10.90605], [45.96386, 10.90591], [45.96383, 10.90582], [45.96374, 10.90563], [45.9637, 10.90556], [45.96362, 10.90547], [45.96349, 10.90533], [45.96344, 10.90527], [45.96332, 10.90518], [45.96325, 10.90513], [45.96313, 10.90511], [45.96309, 10.90509], [45.96299, 10.90496], [45.96294, 10.90491], [45.96284, 10.90483], [45.9628, 10.9048], [45.96271, 10.90479], [45.96267, 10.90482], [45.9626, 10.90484], [45.96241, 10.90491], [45.96236, 10.9049], [45.96222, 10.90481], [45.96217, 10.90475], [45.96204, 10.90463], [45.96198, 10.90458], [45.96181, 10.90445], [45.96172, 10.90438], [45.96162, 10.90432], [45.96156, 10.9043], [45.96145, 10.9042], [45.96139, 10.90411], [45.96127, 10.90397], [45.96121, 10.90389], [45.96116, 10.90383], [45.96105, 10.90368], [45.96099, 10.9036], [45.96089, 10.90346], [45.96086, 10.90338], [45.96076, 10.90322], [45.96071, 10.90315], [45.9606, 10.90302], [45.96053, 10.90299], [45.96038, 10.90282], [45.96032, 10.90275], [45.9602, 10.9026], [45.96016, 10.90251], [45.96012, 10.90242], [45.96005, 10.90222], [45.96001, 10.90211], [45.95994, 10.90192], [45.95992, 10.90183], [45.95987, 10.90163], [45.95985, 10.90151], [45.95981, 10.90135], [45.95975, 10.90124], [45.95963, 10.90106], [45.95957, 10.90097], [45.95945, 10.90078], [45.95936, 10.90069], [45.95927, 10.9006], [45.95917, 10.90049], [45.95913, 10.90045], [45.959, 10.90035], [45.95893, 10.90031], [45.95879, 10.90024], [45.95867, 10.90017], [45.95853, 10.9001], [45.95846, 10.90006], [45.95833, 10.89996], [45.95827, 10.8999], [45.95812, 10.89984], [45.95804, 10.89982], [45.95786, 10.89968], [45.95777, 10.89962], [45.95771, 10.89956], [45.95759, 10.8994], [45.95753, 10.89931], [45.95745, 10.89916], [45.95734, 10.89903], [45.95724, 10.89887], [45.95719, 10.89881], [45.95704, 10.89871], [45.95696, 10.89866], [45.95681, 10.89856], [45.95674, 10.89853], [45.9566, 10.8985], [45.95655, 10.8985], [45.95646, 10.8985], [45.9563, 10.89848], [45.95622, 10.8985], [45.95595, 10.89851], [45.95586, 10.8985], [45.95555, 10.8985], [45.9554, 10.89849], [45.95523, 10.89848], [45.95515, 10.89843], [45.95495, 10.89825], [45.95487, 10.89818], [45.95473, 10.89804], [45.95465, 10.89798], [45.95458, 10.89792], [45.95439, 10.89777], [45.95433, 10.89772], [45.95409, 10.89748], [45.95402, 10.8974], [45.95389, 10.89734], [45.95381, 10.89731], [45.95356, 10.89737], [45.95333, 10.89751], [45.9529, 10.89758], [45.95269, 10.89759], [45.95232, 10.89745], [45.95217, 10.89738], [45.95183, 10.89723], [45.95161, 10.89717], [45.95137, 10.89713], [45.95116, 10.89713], [45.95108, 10.89715], [45.95065, 10.89736], [45.95038, 10.8975], [45.95005, 10.89776], [45.95004, 10.89796], [45.95004, 10.89816], [45.95015, 10.8983], [45.9505, 10.8986], [45.95055, 10.89866], [45.95071, 10.89915], [45.95081, 10.8995], [45.95092, 10.8999], [45.95092, 10.90004], [45.95088, 10.9001], [45.95059, 10.90038], [45.95055, 10.9005], [45.95054, 10.90107], [45.95054, 10.90116], [45.95103, 10.90102], [45.95104, 10.90115], [45.95102, 10.90146], [45.951, 10.90161], [45.95122, 10.90175], [45.95147, 10.90188], [45.95162, 10.9024], [45.95163, 10.90272], [45.95168, 10.90307], [45.95181, 10.90353], [45.9519, 10.90367], [45.95214, 10.90386], [45.9522, 10.9041], [45.95239, 10.90478], [45.95254, 10.90518], [45.95259, 10.90572], [45.9528, 10.90619], [45.9528, 10.90686], [45.95277, 10.90706], [45.95304, 10.90726], [45.95328, 10.90735], [45.95334, 10.90738], [45.95341, 10.90763], [45.95356, 10.90773], [45.95399, 10.90792], [45.95413, 10.90805], [45.95418, 10.90839], [45.95409, 10.90861], [45.95386, 10.90868], [45.9539, 10.9088], [45.95404, 10.90929], [45.95385, 10.90963], [45.95358, 10.91048], [45.95351, 10.91088], [45.95345, 10.91089], [45.95327, 10.91084], [45.95324, 10.91083], [45.95267, 10.91065], [45.95253, 10.91067], [45.9522, 10.91057], [45.95199, 10.91054], [45.95136, 10.91047], [45.95127, 10.91044], [45.9512, 10.9104], [45.95091, 10.91022], [45.95047, 10.90998], [45.95028, 10.90987], [45.94984, 10.90963], [45.9495, 10.90947], [45.94942, 10.90943], [45.94934, 10.90967], [45.94932, 10.90981], [45.9493, 10.91004], [45.94933, 10.91026], [45.94967, 10.9107], [45.94993, 10.91097], [45.95042, 10.91152], [45.95067, 10.91182], [45.95086, 10.91203], [45.95083, 10.91227], [45.95087, 10.91252], [45.95092, 10.9126], [45.951, 10.91265], [45.95165, 10.91309], [45.95177, 10.9132], [45.95207, 10.91371], [45.95234, 10.91405], [45.95252, 10.91421], [45.95266, 10.91428], [45.95313, 10.91462], [45.95334, 10.91485], [45.95374, 10.91514], [45.95387, 10.91519], [45.95418, 10.91523], [45.95419, 10.91528], [45.95446, 10.9155], [45.95478, 10.91575], [45.95481, 10.91579], [45.95479, 10.91591], [45.95464, 10.91638], [45.95517, 10.91682], [45.95522, 10.91688], [45.95522, 10.91698], [45.95523, 10.91703], [45.9555, 10.91722], [45.95571, 10.91737], [45.95601, 10.91758], [45.95605, 10.91753], [45.95614, 10.91725], [45.95617, 10.91721], [45.95621, 10.9172], [45.95631, 10.91727], [45.95635, 10.91733], [45.95652, 10.91763], [45.9567, 10.91793], [45.95675, 10.91814], [45.95676, 10.91831], [45.95679, 10.91882], [45.95681, 10.91885], [45.95662, 10.91891], [45.95654, 10.91892], [45.95641, 10.91902], [45.95635, 10.91913], [45.95631, 10.91923], [45.95626, 10.91935], [45.95625, 10.91941], [45.95626, 10.91956], [45.95631, 10.91965], [45.95663, 10.91991], [45.95667, 10.92013], [45.95687, 10.92057], [45.95697, 10.92068], [45.95736, 10.92109], [45.95759, 10.92134], [45.9577, 10.92158], [45.95777, 10.92164], [45.95792, 10.92178], [45.95804, 10.92188], [45.95807, 10.92202], [45.9582, 10.92223], [45.95844, 10.9225], [45.95874, 10.92297], [45.95883, 10.923], [45.959, 10.92318], [45.95917, 10.92342], [45.95955, 10.9239], [45.95976, 10.92415], [45.95992, 10.92448], [45.96007, 10.92462], [45.96023, 10.925], [45.96054, 10.92535], [45.96059, 10.92538], [45.96082, 10.92565], [45.96092, 10.92571], [45.96102, 10.92583], [45.96105, 10.92591], [45.96114, 10.92595], [45.96124, 10.92603], [45.9614, 10.92632], [45.96149, 10.92654], [45.96181, 10.92684], [45.96188, 10.92695], [45.96209, 10.92733], [45.96236, 10.92749], [45.96259, 10.92764], [45.96307, 10.9283], [45.96333, 10.9286], [45.96363, 10.92894], [45.96381, 10.92866], [45.96384, 10.92853], [45.96381, 10.92843], [45.96379, 10.92812], [45.96388, 10.92789], [45.96456, 10.92711], [45.96456, 10.92702], [45.96435, 10.92656], [45.96449, 10.92626], [45.96496, 10.92575], [45.96507, 10.92588], [45.96509, 10.92591], [45.96564, 10.92655], [45.96597, 10.92692], [45.96653, 10.92753], [45.96675, 10.92776], [45.96721, 10.92824], [45.96733, 10.92823], [45.96766, 10.92807], [45.96774, 10.92797], [45.96786, 10.92777], [45.96801, 10.92769], [45.96804, 10.92766], [45.96809, 10.9276], [45.96827, 10.9273], [45.96844, 10.92716], [45.96849, 10.92712], [45.96875, 10.9269], [45.96883, 10.92685], [45.96894, 10.92658], [45.96893, 10.92649], [45.9687, 10.92637], [45.96839, 10.92632], [45.96832, 10.92617], [45.96836, 10.92607], [45.96828, 10.92551], [45.96816, 10.92518], [45.96791, 10.92474], [45.96783, 10.92427], [45.96784, 10.92405], [45.96808, 10.92344], [45.96823, 10.92308], [45.96826, 10.92284], [45.96825, 10.92276], [45.9678, 10.92248], [45.96757, 10.9224], [45.96702, 10.92221], [45.96669, 10.92206], [45.96631, 10.92175], [45.96613, 10.92149], [45.96596, 10.92122], [45.96595, 10.92109], [45.96602, 10.92094], [45.9661, 10.9207], [45.96618, 10.92058], [45.96617, 10.92035], [45.96614, 10.9202], [45.96603, 10.92003], [45.96593, 10.91994], [45.96583, 10.91973], [45.96573, 10.91956], [45.96558, 10.9193], [45.96555, 10.91925], [45.96501, 10.91859], [45.96495, 10.91855], [45.96482, 10.91822], [45.96471, 10.91765], [45.96465, 10.91756], [45.96452, 10.91736], [45.96454, 10.91725], [45.96432, 10.91692], [45.96406, 10.91668], [45.96378, 10.9164], [45.9636, 10.9162], [45.96306, 10.91543], [45.96276, 10.91497], [45.96281, 10.91438], [45.96276, 10.91435], [45.96243, 10.914], [45.96224, 10.9138], [45.96221, 10.91381], [45.96203, 10.91413], [45.96189, 10.91452], [45.96139, 10.91395], [45.96114, 10.91367], [45.96061, 10.91298], [45.96062, 10.91295], [45.96062, 10.91287], [45.96061, 10.91283], [45.96067, 10.91246], [45.96076, 10.91213], [45.9609, 10.91183], [45.96144, 10.91062]]}, {"name": "Auf dem Sarca-Radweg von Arco bis Fies", "start": "Parkplatz an der Brücke, Arco", "km": 19.4, "hoehenmeter": 98, "rundtour": true, "untergrund": "", "beschreibung": "Du folgst der Sarca durch Weinberge und kleine Orte bis zum ehemaligen Kraftwerk Fies. Der Rückweg führt unter anderem über die römische Brücke bei Ceniga.", "quelle_name": "Garda Trentino", "quelle_url": "https://www.gardatrentino.it/en/activity/along-the-sarca-cycle-path-from-arco-to-fies_8507", "start_lat": 45.9208, "start_lon": 10.88957, "strecke": [[45.9208, 10.88957], [45.9212, 10.88951], [45.92129, 10.88952], [45.92184, 10.88979], [45.92223, 10.88982], [45.92323, 10.88986], [45.92355, 10.88986], [45.9241, 10.88989], [45.92429, 10.88993], [45.92501, 10.89029], [45.92566, 10.89066], [45.92585, 10.89078], [45.92598, 10.89087], [45.92631, 10.89119], [45.92653, 10.89134], [45.92679, 10.89144], [45.927, 10.89147], [45.92743, 10.89134], [45.92753, 10.89133], [45.92767, 10.89124], [45.92778, 10.89123], [45.92802, 10.89121], [45.9281, 10.89109], [45.9282, 10.89102], [45.9284, 10.89105], [45.9288, 10.89117], [45.92892, 10.89125], [45.9292, 10.89146], [45.92939, 10.8915], [45.92951, 10.89142], [45.92979, 10.89107], [45.92989, 10.89103], [45.93, 10.8911], [45.93009, 10.89133], [45.93027, 10.89164], [45.93053, 10.89201], [45.9307, 10.89218], [45.93101, 10.89216], [45.93118, 10.89217], [45.93131, 10.89227], [45.9315, 10.8924], [45.93165, 10.89243], [45.93192, 10.89241], [45.93202, 10.89241], [45.93231, 10.89251], [45.9324, 10.89251], [45.93258, 10.89245], [45.93274, 10.89241], [45.93295, 10.89244], [45.93332, 10.89261], [45.93357, 10.89274], [45.93391, 10.89296], [45.93449, 10.89338], [45.935, 10.89378], [45.93547, 10.89412], [45.93597, 10.89434], [45.9361, 10.89439], [45.93655, 10.89479], [45.93686, 10.89503], [45.9372, 10.89521], [45.93734, 10.89527], [45.93761, 10.89539], [45.93771, 10.89549], [45.9379, 10.8958], [45.93851, 10.89654], [45.93884, 10.89696], [45.93906, 10.8973], [45.93934, 10.89759], [45.93996, 10.89782], [45.94026, 10.89797], [45.94062, 10.89816], [45.94088, 10.89826], [45.94114, 10.89855], [45.94164, 10.89902], [45.94218, 10.8995], [45.94235, 10.89962], [45.94278, 10.89959], [45.94302, 10.89964], [45.94326, 10.89984], [45.9438, 10.9004], [45.94409, 10.90052], [45.94427, 10.90057], [45.94479, 10.90061], [45.94507, 10.90063], [45.94562, 10.90077], [45.94598, 10.90092], [45.94672, 10.90144], [45.94715, 10.90139], [45.94782, 10.90128], [45.94795, 10.90116], [45.94799, 10.90084], [45.94802, 10.90049], [45.94823, 10.90017], [45.94837, 10.90004], [45.94858, 10.89975], [45.94868, 10.89961], [45.9492, 10.89924], [45.94955, 10.89901], [45.94979, 10.89869], [45.95004, 10.89816], [45.95055, 10.89866], [45.95071, 10.89915], [45.95093, 10.89997], [45.95088, 10.9001], [45.95055, 10.9005], [45.95054, 10.90107], [45.95103, 10.90102], [45.9522, 10.90074], [45.95298, 10.90055], [45.95361, 10.90053], [45.95428, 10.90094], [45.95509, 10.90175], [45.95555, 10.90226], [45.95609, 10.90309], [45.95649, 10.90379], [45.9569, 10.90446], [45.95739, 10.90511], [45.958, 10.90583], [45.95851, 10.90647], [45.95907, 10.90722], [45.95951, 10.90785], [45.95973, 10.90818], [45.96032, 10.90891], [45.96093, 10.90967], [45.96138, 10.91049], [45.96133, 10.91085], [45.96118, 10.91119], [45.96076, 10.91213], [45.96067, 10.91246], [45.96062, 10.91287], [45.96062, 10.91295], [45.96114, 10.91367], [45.96139, 10.91395], [45.96203, 10.91413], [45.96224, 10.9138], [45.96262, 10.91421], [45.96269, 10.91478], [45.96306, 10.91543], [45.96378, 10.9164], [45.96406, 10.91668], [45.96454, 10.91725], [45.96453, 10.91744], [45.96478, 10.91793], [45.96495, 10.91855], [45.96555, 10.91925], [45.96565, 10.91937], [45.96589, 10.91985], [45.96603, 10.92003], [45.96617, 10.92035], [45.96618, 10.92058], [45.96602, 10.92094], [45.96596, 10.92122], [45.96631, 10.92175], [45.96669, 10.92206], [45.96757, 10.9224], [45.96823, 10.92267], [45.96827, 10.92289], [45.96808, 10.92344], [45.96783, 10.92427], [45.96791, 10.92474], [45.96839, 10.92596], [45.96833, 10.92626], [45.9687, 10.92637], [45.96894, 10.92658], [45.96883, 10.92685], [45.96849, 10.92712], [45.96871, 10.92719], [45.96891, 10.92737], [45.96906, 10.92747], [45.96927, 10.92736], [45.96947, 10.92708], [45.96987, 10.92687], [45.9704, 10.92704], [45.97084, 10.92702], [45.97148, 10.92719], [45.9718, 10.92763], [45.97219, 10.92751], [45.97306, 10.92759], [45.97354, 10.92762], [45.97422, 10.92766], [45.97462, 10.92751], [45.97522, 10.92736], [45.97588, 10.92698], [45.97674, 10.9266], [45.97727, 10.92626], [45.97789, 10.92556], [45.97813, 10.92551], [45.97852, 10.92482], [45.97903, 10.92461], [45.97955, 10.92463], [45.97988, 10.92486], [45.97997, 10.92501], [45.98051, 10.92518], [45.98081, 10.92566], [45.98134, 10.92656], [45.98181, 10.92711], [45.98194, 10.92766], [45.98198, 10.9277], [45.98218, 10.9279], [45.98232, 10.92799], [45.98255, 10.92802], [45.98262, 10.92803], [45.9827, 10.92803], [45.98288, 10.92796], [45.98316, 10.92783], [45.9833, 10.92774], [45.98349, 10.92781], [45.98369, 10.92785], [45.9839, 10.92778], [45.98409, 10.92783], [45.98473, 10.92821], [45.98518, 10.92829], [45.98562, 10.92848], [45.98592, 10.92844], [45.98607, 10.92838], [45.98616, 10.92838], [45.98592, 10.92844], [45.98546, 10.92837], [45.98518, 10.92829], [45.98456, 10.92817], [45.98409, 10.92783], [45.98381, 10.92781], [45.98369, 10.92785], [45.9834, 10.92777], [45.9833, 10.92774], [45.98309, 10.92787], [45.98288, 10.92796], [45.9827, 10.92802], [45.98262, 10.92803], [45.98248, 10.92802], [45.98232, 10.92799], [45.98211, 10.92783], [45.98198, 10.9277], [45.98192, 10.92745], [45.98181, 10.92711], [45.98114, 10.92601], [45.98081, 10.92566], [45.98034, 10.92508], [45.97997, 10.92501], [45.97985, 10.92472], [45.97929, 10.92462], [45.97892, 10.92455], [45.97831, 10.92507], [45.97813, 10.92551], [45.97771, 10.92568], [45.97727, 10.92626], [45.97647, 10.92671], [45.97588, 10.92698], [45.97498, 10.92745], [45.97462, 10.92751], [45.97415, 10.92768], [45.97354, 10.92762], [45.97282, 10.92752], [45.97219, 10.92751], [45.97175, 10.92761], [45.97148, 10.92719], [45.97068, 10.92701], [45.9704, 10.92704], [45.96961, 10.92684], [45.96947, 10.92708], [45.96923, 10.92746], [45.96906, 10.92747], [45.96886, 10.92733], [45.96871, 10.92719], [45.96864, 10.92695], [45.96883, 10.92685], [45.96893, 10.92649], [45.96839, 10.92632], [45.96832, 10.92617], [45.96828, 10.92551], [45.96791, 10.92474], [45.96784, 10.92405], [45.96808, 10.92344], [45.96826, 10.92284], [45.96823, 10.92267], [45.96733, 10.92232], [45.96669, 10.92206], [45.96613, 10.92149], [45.96596, 10.92122], [45.96605, 10.92083], [45.96618, 10.92058], [45.96614, 10.9202], [45.96603, 10.92003], [45.96583, 10.91973], [45.96565, 10.91937], [45.96531, 10.91892], [45.96495, 10.91855], [45.96471, 10.91765], [45.96453, 10.91744], [45.96458, 10.91715], [45.96406, 10.91668], [45.9636, 10.9162], [45.96306, 10.91543], [45.96281, 10.91438], [45.96243, 10.914], [45.96221, 10.91381], [45.96189, 10.91452], [45.96139, 10.91395], [45.96067, 10.91308], [45.96059, 10.91301], [45.96049, 10.91302], [45.96046, 10.91296], [45.96048, 10.9128], [45.96053, 10.91278], [45.96067, 10.91246], [45.96046, 10.912], [45.95981, 10.91173], [45.9592, 10.91145], [45.95866, 10.91076], [45.95854, 10.91006], [45.95785, 10.91002], [45.95744, 10.90981], [45.95694, 10.90923], [45.95614, 10.90903], [45.95552, 10.90889], [45.95504, 10.90859], [45.95442, 10.90835], [45.95413, 10.90805], [45.95356, 10.90773], [45.95337, 10.90745], [45.95304, 10.90726], [45.9528, 10.90686], [45.9528, 10.90619], [45.95254, 10.90524], [45.95239, 10.90478], [45.95214, 10.90386], [45.9519, 10.90367], [45.95168, 10.90307], [45.95162, 10.9024], [45.95122, 10.90175], [45.951, 10.90161], [45.95104, 10.90115], [45.95093, 10.90105], [45.95018, 10.9013], [45.94963, 10.90153], [45.94905, 10.90188], [45.94882, 10.90202], [45.94819, 10.90241], [45.94813, 10.90218], [45.94753, 10.90217], [45.94706, 10.90253], [45.9466, 10.90273], [45.94619, 10.90282], [45.9456, 10.90275], [45.94498, 10.90248], [45.94416, 10.90204], [45.94349, 10.90136], [45.94291, 10.90074], [45.94241, 10.90025], [45.94226, 10.90016], [45.94187, 10.90013], [45.94163, 10.90014], [45.94111, 10.90018], [45.94057, 10.90033], [45.9399, 10.9005], [45.93931, 10.90036], [45.93867, 10.89998], [45.9383, 10.89961], [45.93777, 10.89913], [45.93746, 10.89876], [45.93694, 10.89791], [45.93679, 10.89753], [45.93671, 10.89714], [45.93667, 10.89679], [45.93654, 10.89649], [45.9361, 10.896], [45.93555, 10.89554], [45.9352, 10.89524], [45.93483, 10.89512], [45.93452, 10.89511], [45.93413, 10.89498], [45.93372, 10.8948], [45.93311, 10.89463], [45.93221, 10.89444], [45.93155, 10.89422], [45.93098, 10.89392], [45.93066, 10.89369], [45.92957, 10.89342], [45.92916, 10.89335], [45.9285, 10.8936], [45.92767, 10.89343], [45.92722, 10.89361], [45.92682, 10.89382], [45.92659, 10.89386], [45.92604, 10.8938], [45.92583, 10.89375], [45.9255, 10.89359], [45.92467, 10.893], [45.92398, 10.89285], [45.9234, 10.89288], [45.92334, 10.89279], [45.92333, 10.89198], [45.92294, 10.89177], [45.9224, 10.89117], [45.92223, 10.89095], [45.92194, 10.8906], [45.92163, 10.89028], [45.92125, 10.88998], [45.92104, 10.88984], [45.92078, 10.88956]]}]} }
 };
+/* Je Tour das Highlight aus der Quelle, wie es der Touren-Finder seit 04.12. liefert (Niklas: „pro tour immer 1x highlight“). Die
+   Touren oben sind die echten Ergebnisse vom 25.11. und 24.11., die Highlights am 04.12. aus denselben Quellen ergänzt (Komoot,
+   bremen.de, Outdooractive, Garda Trentino), die Punkte höchstens 0,4 km neben der Strecke. Ohne Strecke ohne Punkt, wie im Worker */
+const BEISPIEL_HIGHLIGHTS = {
+  "Weserstadion und Weserfähre ab Oberneuland": { name: "Weserfähre Ostertor", text: "Mit der Weserfähre Ostertor setzt du über die Weser, in Sichtweite des Weserstadions.", lat: 53.06742, lon: 8.8217 },
+  "Blockland-Runde": { name: "Kuhgrabensee", text: "Am Kuhgrabensee kannst du von einer Sichthütte aus Wasservögel beobachten.", lat: 53.11767, lon: 8.84645 },
+  "Wümmewiesen und Borgfelder Wümmebrücke": { name: "Borgfelder Wümmebrücke", text: "Von der Borgfelder Wümmebrücke blickst du auf die Wümme bei Borgfeld.", lat: 53.12781, lon: 8.90915 },
+  "Gröpelingen-Runde": { name: "Kirche in Wasserhorst", text: "In Wasserhorst steht auf einem sechs Meter hohen Hügel eine Kirche aus dem 12. Jahrhundert.", lat: null, lon: null },
+  "Entlang der Lesum und der Wümme": { name: "Bootsschleuse am Landhaus Kuhsiel", text: "Vom Landhaus Kuhsiel blickst du direkt auf die Bootsschleuse.", lat: 53.13018, lon: 8.86416 },
+  "Rund um den Monte Brione": { name: "Hafen San Nicolò", text: "Am Hafen San Nicolò vorbei führt der Radweg über die Olivenhänge des Monte Brione.", lat: 45.87814, lon: 10.8562 },
+  "Kids Tour": { name: "Radwegbrücke über die Sarca", text: "In Torbole überquerst du die Sarca auf der Brücke des Radwegs.", lat: 45.8737, lon: 10.8684 },
+  "Rund um den Ledrosee": { name: "Pfahlbaumuseum Ledro", text: "Am Ufer liegt das Pfahlbaumuseum, die Pfahlbauten gehören zum UNESCO-Welterbe.", lat: 45.87397, lon: 10.76541 },
+  "Dro Family Tour": { name: "Römische Brücke in Ceniga", text: "Du überquerst die römische Brücke in Ceniga, bekannt für ihren kleinen Strand.", lat: 45.95031, lon: 10.89842 },
+  "Auf dem Sarca-Radweg von Arco bis Fies": { name: "Centrale di Fies", text: "Am Ziel steht das ehemalige Wasserkraftwerk Fies, das eher wie eine Burg aussieht.", lat: 45.98633, lon: 10.92891 }
+};
+for (const b of Object.values(BEISPIEL_TOUREN)) for (const t of b.daten.touren) t.highlight = BEISPIEL_HIGHLIGHTS[t.name] || null;
 </script>
 <script>
 "use strict";
@@ -2583,18 +2539,18 @@ function videosBauen() {
   });
 }
 
-/* ---------- Check vor der Abfahrt ---------- */
+/* ---------- Check vor der Abfahrt, im Guide und im Reise-Plan (dort eine Kopie, siehe anleitungMerken) ---------- */
 function checkBauen() {
-  const liste = $("[data-check]");
-  const stand = $("[data-check-stand]");
-  liste.addEventListener("change", () => {
+  document.addEventListener("change", e => {
+    const liste = e.target.closest("[data-check]");
+    if (!liste) return;
     const alle = $$("input", liste), fertig = alle.filter(i => i.checked).length;
-    stand.textContent = fertig === alle.length ? "Alles erledigt. Gute Fahrt!" : `${fertig} von ${alle.length} erledigt`;
+    $("[data-check-stand]", liste.parentElement).textContent = fertig === alle.length ? "Alles erledigt. Gute Fahrt!" : `${fertig} von ${alle.length} erledigt`;
   });
 }
 
 /* ---------- Reise-Plan: Ziel, Abfahrt, Fahrzeug und Räder. Daraus: was dort gilt (HiLos Ratgeber „Fahrrad sicher transportieren“),
-   die 4 passenden Empfehlungen und ein Fahrplan bis nach der Reise. Jeder Schritt mit Mail ist im Shop eine Mail aus Klaviyo:
+   die 2 passenden Empfehlungen, HiLos Anleitung zum Produkt und die Termine der Reise-Mails. Die Mails kommen im Shop aus Klaviyo:
    Der Hub schreibt Ziel und Abfahrt ins Profil, ein Flow mit dem Abfahrtsdatum zählt die Tage herunter. Im Test-Hub geht nichts raus ---------- */
 /* farben: Grundfarbe und helle Fläche des Landes. Damit färbt sich die Plan-Seite (Kopf, Nummern, Symbole), die Bilder in bilder/reise/
    sind in denselben Farben gemalt (ki/prompts.md). flagge: Flagge in der Umfrage und im Teaser, als Streifen über dem Plan.
@@ -2618,7 +2574,6 @@ const EBIKE_TIPPS = [
   ["i-koffer", "Zweites Ladegerät", "Ein Ersatzladegerät ist laut HiLo „besonders bei längeren Reisen sinnvoll“."]
 ];
 const FAHRZEUG_NAME = { auto: "Heckträger am Auto", wohnmobil: "Wohnmobil", wohnwagen: "Wohnwagen" };
-const LIEFERUNG = "HiLo liefert nach Deutschland in 2 bis 3 Werktagen, „bestellst du vor 10 Uhr, versenden wir noch am selben Werktag“.";
 const plusTage = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const isoTag = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const datumKurz = d => d.toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "long" });
@@ -2650,51 +2605,29 @@ function reiseEmpfehlungen(k) {
 }
 
 const FAHRZEUG_IKON = { auto: "i-auto", wohnmobil: "i-wohnmobil", wohnwagen: "i-wohnwagen" };
-/* Schritte mit Datum; vergangene fallen weg, vor der Abfahrt bleibt der erste (heute) immer. kurz und ikon für den Kalender.
-   Die Touren kommen früh: 21 Tage vor der Abfahrt, bei kurzfristigen Reisen gleich nach dem Plan (an einem Tag ohne andere Mail),
-   solange das vor der Packliste liegt. Set und Sattel unterscheiden sich 7 Tage vorher (Probe anlegen oder Sattel prüfen), beim
-   Check, bei der Ankunft und danach */
-function fahrplan(k) {
-  const tafel = LAENDER[k.land].art === "pflicht", set = k.produkt === "transport";
-  const bestellBis = plusTage(k.abfahrt, -7), packen = plusTage(k.abfahrt, -10), amZiel = k.ort ? `rund um ${k.ort}` : "am Ziel";
-  const belegt = [-14, -10, -7, -1].map(n => isoTag(plusTage(k.abfahrt, n)));
+/* Termine der Reise-Mails (im Shop schickt sie ein Flow von Klaviyo nach dem Abfahrtsdatum im Profil). Seit 04.12. stehen sie nicht
+   mehr als Fahrplan auf der Seite (Niklas: „er sollte per Mail auf jeden Fall kommen aber nicht auf der seite aufgezeigt werden“),
+   die Vorschau der Mails öffnet im Test-Hub die Demo-Leiste. Vergangene Termine fallen weg, vor der Abfahrt bleibt die Mail zum Plan
+   (heute) immer. Die Touren kommen früh: 21 Tage vor der Abfahrt, bei kurzfristigen Reisen gleich nach dem Plan (an einem Tag ohne
+   andere Mail), solange das vor der Packliste liegt. 7 Tage vorher beim Set „Probe anlegen“, beim Sattel die Sitzposition */
+function mailTermine(k) {
+  const packen = plusTage(k.abfahrt, -10), belegt = [-14, -10, -7, -1].map(n => isoTag(plusTage(k.abfahrt, n)));
   let tourTag = plusTage(k.abfahrt, -21);
   const frueh = tageBis(tourTag) > 0;
   if (!frueh) { tourTag = plusTage(heute(), 1); while (belegt.includes(isoTag(tourTag))) tourTag = plusTage(tourTag, 1); }
-  const schritte = [
-    { tag: heute(), kurz: "Bestellen", ikon: "i-korb", titel: "Fehlendes Zubehör bestellen", text: `${tageBis(bestellBis) > 0 ? `Am besten bis ${datumKurz(bestellBis)}.` : "Am besten heute."} ${LIEFERUNG}`, mail: { id: "plan", kurz: "Dein Reise-Plan mit allem, was dir noch fehlt", wann: "sofort nach dem Plan" } },
-    tourTag < packen && { tag: tourTag, kurz: "Touren", ikon: "i-route", titel: `Touren ${amZiel} aussuchen`, text: "Schau dir die Touren auf der Karte an und schick dir deine Favoriten aufs Handy. So hast du sie am Ziel griffbereit.", link: ["#rp-touren", "Zu deinen Touren"], mail: { id: "touren", kurz: `Deine Touren ${amZiel}`, wann: frueh ? "21 Tage vor der Abfahrt" : "kurz nach dem Plan" } },
-    { tag: plusTage(k.abfahrt, -14), kurz: "Ist alles da?", ikon: "i-glocke", titel: "Noch 2 Wochen: Ist alles da?", text: "Fehlt noch etwas, ist jetzt ein guter Zeitpunkt zum Bestellen.", mail: { id: "erinnerung", kurz: "Erinnerung, nur wenn noch etwas fehlt", wann: "14 Tage vor der Abfahrt" } },
-    { tag: packen, kurz: "Packliste", ikon: "i-rucksack", titel: "Packliste für die Touren", text: "Multitool, Ersatzschlauch, Reifenheber und Flickzeug sind laut HiLo Pflicht im Gepäck. Wähle dazu einen passenden Rucksack für deine Touren am Ziel.", link: ["#rp-rucksack", "Zum Rucksack für deine Touren"], mail: { id: "rucksack", kurz: "Packliste und dein Rucksack mit 10\u00a0% Rabatt", wann: "10 Tage vor der Abfahrt" } },
-    set
-      ? { tag: bestellBis, kurz: "Probe anlegen", ikon: "i-video", titel: "Einmal zur Probe anlegen", text: `Akku-, Motor- und Lenker-Hülle nach HiLos Videos anlegen${tafel ? ", dazu die Warntafel am Träger testen" : ""}.`, link: ["#transport-anlegen", "Zur Anleitung mit Videos"], mail: { id: "anlegen", kurz: "Die 3 Videos zum Anlegen", wann: "7 Tage vor der Abfahrt" } }
-      : { tag: bestellBis, kurz: "Sattel prüfen", ikon: "i-regler", titel: "Bereit für lange Tourentage", text: "Prüf in Ruhe Höhe, Neigung und Position deines Sattels nach HiLos Anleitung. Für lange Touren empfiehlt HiLo im Ratgeber eine gepolsterte Radunterhose.", link: ["#sattel-einstellen", "Zur Anleitung in 6 Schritten"], mail: { id: "sitzen", kurz: "Bereit für lange Tourentage", wann: "7 Tage vor der Abfahrt" } },
-    { tag: plusTage(k.abfahrt, -1), kurz: "Check", ikon: "i-liste", titel: "Morgen geht's los", text: `Akku raus${set ? ", Hüllen an" : ""}${tafel ? ", Warntafel dran" : ""}, Rückleuchten und Kennzeichen frei.`, link: set ? ["#transport-check", "Zum Check vor der Abfahrt"] : ["#rp-regeln", "Was am Ziel gilt"], mail: { id: "check", kurz: "Dein Check vor der Abfahrt", wann: "1 Tag vor der Abfahrt" } },
-    { tag: k.abfahrt, kurz: "Abfahrt", ikon: FAHRZEUG_IKON[k.fahrzeug], abfahrt: true, titel: "Abfahrt", text: `Bei Pausen Spanngurte und Schutz prüfen und die Gurte nachziehen.${set ? " Die Hüllen halten laut HiLo auch bei Autobahntempo." : ""}` },
-    { tag: plusTage(k.abfahrt, 1), kurz: "Ankunft", ikon: "i-pin", titel: `Angekommen${k.ort ? " in " + k.ort : ""}`, text: set ? "Vor der ersten Fahrt die Motor-Hülle abnehmen. Unter 16 °C kann die Akku-Hülle laut HiLo auch beim Fahren dranbleiben." : "Steht dein Rad draußen, hält der Sattelbezug den Sattel laut HiLo beim Parken trocken.", touren: true, mail: { id: "ankunft", kurz: k.ort ? `Willkommen in ${k.ort}` : "Willkommen am Ziel", wann: "1 Tag nach der Abfahrt" } },
-    { tag: plusTage(k.abfahrt, k.tage + 1), kurz: "Zuhause", ikon: "i-haus", titel: "Wieder zuhause", text: set ? "Akku-Hülle bei 30 °C in der Waschmaschine waschen. Alle drei Hüllen eignen sich beim Überwintern auch als Staubschutz." : "Zuhause geht's weiter: Touren in deiner Nähe findest du im HiLo Guide.", link: set ? null : ["#sattel-touren", "Touren in deiner Nähe"], mail: { id: "zuhause", kurz: set ? "Pflege und deine Meinung zur Reise" : "Deine Meinung und Touren in deiner Nähe", wann: "1 Tag nach der Rückkehr" } }
+  const termine = [
+    { tag: heute(), id: "plan", wann: "sofort nach dem Plan" },
+    tourTag < packen && { tag: tourTag, id: "touren", wann: frueh ? "21 Tage vor der Abfahrt" : "kurz nach dem Plan" },
+    { tag: plusTage(k.abfahrt, -14), id: "erinnerung", wann: "14 Tage vor der Abfahrt" },
+    { tag: packen, id: "rucksack", wann: "10 Tage vor der Abfahrt" },
+    { tag: plusTage(k.abfahrt, -7), id: k.produkt === "transport" ? "anlegen" : "sitzen", wann: "7 Tage vor der Abfahrt" },
+    { tag: plusTage(k.abfahrt, -1), id: "check", wann: "1 Tag vor der Abfahrt" },
+    { tag: plusTage(k.abfahrt, 1), id: "ankunft", wann: "1 Tag nach der Abfahrt" },
+    { tag: plusTage(k.abfahrt, k.tage + 1), id: "zuhause", wann: "1 Tag nach der Rückkehr" }
   ].filter(Boolean);
-  /* Unterwegs ohne das Bestellen, ab heute (am Abfahrtstag die Abfahrt). Nach Datum: bei kurzfristigen Reisen kann der Touren-Tag
-     hinter die Erinnerung rutschen */
+  /* Unterwegs ohne die Mail zum Plan, ab heute. Nach Datum: bei kurzfristigen Reisen kann der Touren-Tag hinter die Erinnerung rutschen */
   const aufReise = istUnterwegs(k);
-  return schritte.filter((s, i) => (aufReise ? i > 0 && tageBis(s.tag) >= 0 : i === 0 || tageBis(s.tag) > 0)).sort((a, b) => a.tag - b.tag);
-}
-
-/* Kalender: Wochen von heute bis nach der Rückkehr, die Reise als Band, an jedem Schritt sein Symbol */
-function kalender(k, plan) {
-  const montag = d => plusTage(d, -((d.getDay() + 6) % 7));
-  const start = montag(heute()), ende = plusTage(montag(plusTage(k.abfahrt, k.tage + 1)), 6);
-  const von = isoTag(k.abfahrt), bis = isoTag(plusTage(k.abfahrt, k.tage));
-  const schritte = new Map(plan.map(s => [isoTag(s.tag), s]));
-  let tage = "";
-  for (let d = start; d <= ende; d = plusTage(d, 1)) {
-    const iso = isoTag(d), s = schritte.get(iso), t = tageBis(d);
-    const reise = iso >= von && iso <= bis;
-    const klasse = ["kal-tag", t < 0 ? "vorbei" : "", t === 0 ? "heute" : "", reise ? "reise" : "", iso === von ? "reise-start" : "", iso === bis ? "reise-ende" : "", s ? "hat" : ""].filter(Boolean).join(" ");
-    const monat = d.getDate() === 1 || iso === isoTag(start) ? `<small>${d.toLocaleDateString("de-DE", { month: "short" })}</small>` : "";
-    tage += `<div class="${klasse}"${s ? ` title="${esc(datumKurz(d))}: ${esc(s.titel)}"` : ""}><span class="kal-zahl">${d.getDate()}${monat}</span>${s ? `<span class="kal-ereignis">${ikon(s.ikon)}<em>${esc(s.kurz)}</em></span>` : ""}</div>`;
-  }
-  return `<div class="kalender" role="img" aria-label="Kalender von heute bis nach der Reise. Die Reise ist markiert, die Schritte stehen darunter."><div class="kal-kopf">${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(w => `<span>${w}</span>`).join("")}</div><div class="kal-tage">${tage}</div></div>`;
+  return termine.filter((s, i) => (aufReise ? i > 0 && tageBis(s.tag) >= 0 : i === 0 || tageBis(s.tag) > 0)).sort((a, b) => a.tag - b.tag);
 }
 
 /* ---------- Reise-Plan als eigene Seite. Der Plan steht im Link, der Hub speichert nichts. So kann die Mail zum Plan
@@ -2753,52 +2686,45 @@ const reiseBild = (land, motiv) => ({ src: BILD(`reise/${land}-${motiv}.webp`), 
 const MAIL_ALT = { warntafel: "Eine rot-weiße Warntafel hängt am Heckträger hinter zwei Rädern.", set: "E-Bikes mit Lenker-, Akku- und Motorschutz stehen auf dem Heckträger.", rahmenschutz: "Rahmenschützer aus Neopren schützen die Räder auf dem Heckträger.", "huelle-heck": "Eine schwarze Hülle schützt zwei Räder am Heckträger im Regen.", rucksack14: "Ein Radfahrer mit dem Allrounder 14 steht am See.", rucksack25: "Ein Radfahrer trägt den Rolltop-Rucksack Urban 25.", unterhose: "Ein Mann mit Helm fährt lächelnd Rad.", pflege: "Eine Hand reinigt die Kette am Hinterrad." };
 const mailBild = id => ({ src: BILD(`mail/${id}.webp`), alt: MAIL_ALT[id] });
 
-/* Gestartet heißt: Plan und Einwilligung sind an Klaviyo übergeben (im Test-Hub nur gezeigt). Gilt für den Plan im Link bis zum
-   Neuladen, gespeichert wird nichts */
+/* Gestartet heißt: Plan und Einwilligung sind an Klaviyo übergeben, im Shop [Vorschlag] Ziel, Abfahrt und Rückkehr ins Profil, die
+   Liste „Reise-Plan“ und das Ereignis „Reise-Plan erstellt“ mit dem Link zum Plan (im Test-Hub geht nichts raus). Gilt für den Plan
+   im Link bis zum Neuladen, gespeichert wird nichts */
 let planStart = null;
 const MAIL_MUSTER = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-/* Was der Hub im Shop an Klaviyo gibt [Vorschlag]: Profil mit den Daten der Reise (davon zählt ein Flow die Tage herunter), die
-   Einwilligung für die Reise-Mails und das Ereignis „Reise-Plan erstellt“ mit dem Link zum Plan. Vereinfacht, ohne Schlüssel */
-function klaviyoDaten(k, mail) {
-  return {
-    profil: { email: mail, reise_ziel: zielName(k), reise_land: k.land, reise_ort: k.ort || null, reise_abfahrt: isoTag(k.abfahrt), reise_rueckkehr: isoTag(plusTage(k.abfahrt, k.tage)), reise_fahrzeug: k.fahrzeug, reise_e_bikes: k.bikes, guide: k.produkt },
-    einwilligung: { liste: "Reise-Plan", kanal: "E-Mail" },
-    ereignis: { name: "Reise-Plan erstellt", fehlt: reiseEmpfehlungen(k), plan_link: `${SHOP}/pages/guide?${reiseLink(k).split("?")[1]}#reiseplan` }
-  };
-}
-/* Oben im Plan die Bestätigung nach dem Start, unten „Lass dich erinnern“: angemeldet ein Knopf, sonst die E-Mail.
-   Ohne Zahl der Mails und ohne „Mails starten“ (Niklas am 25.11.: nicht offen per Mail kommunizieren) */
-function planStartZeigen(k) {
-  const seite = $("#reiseplan"), start = planStart && planStart.search === location.search ? planStart : null;
-  const oben = $("[data-plan-start]", seite), feld = $("[data-plan-mail-feld]", seite);
-  oben.hidden = !start;
-  oben.innerHTML = start ? `<span class="rp-g-ikon">${ikon("i-haken")}</span><div><b>Dein Reise-Plan ist gestartet</b><p>Den Link zum Plan bekommst du gleich an ${esc(start.mail)}. Danach erinnert dich HiLo bis nach der Reise jeweils am geplanten Tag.</p><button type="button" class="text-link" data-mail-zeigen="plan">Mail 1 ansehen${ikon("i-weiter")}</button></div>
-    <details class="rp-klaviyo"><summary>Test-Hub: Das ginge jetzt an Klaviyo${ikon("i-runter")}</summary><pre>${esc(JSON.stringify(klaviyoDaten(k, start.mail), null, 2))}</pre><p>Im Shop schickt der Hub diese Daten mit dem öffentlichen Schlüssel von HiLos Klaviyo. Ein Flow startet mit „Reise-Plan erstellt“, die übrigen Mails richten sich nach dem Abfahrtsdatum im Profil. Hier geht nichts raus.</p></details>` : "";
+/* Unten im Plan „Lass dich erinnern“: angemeldet (auch über den Link aus Klaviyo) ein Knopf, sonst die E-Mail; nach dem Start
+   „Deine Erinnerungen laufen“. Ohne Zahl der Mails und ohne „Mails starten“ (Niklas am 25.11.: nicht offen per Mail kommunizieren).
+   Die Bestätigung oben im Plan mit den Daten für Klaviyo ist seit 04.12. weg (Niklas: „diesen hinweis bitte raus“) */
+function planStartZeigen() {
+  const feld = $("#reiseplan [data-plan-mail-feld]"), start = planStart && planStart.search === location.search ? planStart : null;
   feld.innerHTML = start
-    ? `<span class="erinnern-ikon">${ikon("i-haken")}</span><div><h2 id="plan-mail-titel">Deine Erinnerungen laufen</h2><p>Bis nach der Reise kommt jede Erinnerung am geplanten Tag. Abmelden geht jederzeit.</p></div>`
-    : `<span class="erinnern-ikon">${ikon("i-glocke")}</span><div><h2 id="plan-mail-titel">Lass dich erinnern</h2><p>HiLo erinnert dich an jeden Schritt aus dem Fahrplan, jeweils am geplanten Tag.</p></div>
+    ? `<span class="erinnern-ikon">${ikon("i-haken")}</span><div><h2 id="plan-mail-titel">Deine Erinnerungen laufen</h2><p>Die Erinnerungen gehen an <b>${esc(start.mail)}</b>. Abmelden geht jederzeit.</p></div>`
+    : `<span class="erinnern-ikon">${ikon("i-glocke")}</span><div><h2 id="plan-mail-titel">Lass dich erinnern</h2><p>HiLo erinnert dich vor der Abfahrt, am Ziel und nach der Reise an das, was gerade wichtig ist.</p></div>
       ${KONTO ? `<div class="mail-form"><button class="knopf" type="button" data-plan-go>Erinnerungen starten</button></div>` : `<form class="mail-form" data-plan-mail novalidate><input type="email" name="mail" placeholder="deine@email.de" autocomplete="email" aria-label="Deine E-Mail-Adresse"><button class="knopf" type="submit">Erinnern lassen</button></form><p class="mail-danke" data-mail-danke hidden role="alert"></p>`}`;
+}
+/* Abschnitt 4 im Plan: HiLos Anleitung zum Produkt, dieselbe wie im Guide. Beim Set die drei Hüllen mit Video und der Check vor der
+   Abfahrt, beim Sattel die 6 Schritte. Kopiert beim Start, bevor im Guide ein Video läuft oder ein Haken sitzt */
+const ANLEITUNG = {};
+function anleitungMerken() {
+  const kopie = s => $(s).cloneNode(true), check = document.createElement("div");
+  check.className = "rp-check";
+  check.innerHTML = `<h3>${esc($("#check-titel").textContent)}</h3>`;
+  check.append(kopie("#transport-check .block-text"), kopie("#transport-check .check"), kopie("#transport-check .check-stand"));
+  ANLEITUNG.transport = [kopie("#transport-anlegen .huellen"), check];
+  ANLEITUNG.sattel = [kopie("#sattel-einstellen .schritte"), kopie("#sattel-einstellen .quelle")];
 }
 
 /* Die Plan-Seite als E-Bike-Reiseplan im Look des Reiselands: oben Flagge, Ziel, das Reiseticket (Strecke, Daten, Tage bis zur
-   Abfahrt) und das Bild des Landes. Dann vier Kacheln und die Abschnitte, die Touren zuerst. Unterwegs (ab dem Abfahrtstag bis zur
-   Rückkehr) zeigt das Ticket den Reisetag, oben steht der Weg zu den Touren, und was fehlt, gilt für die nächste Reise */
+   Abfahrt) und das Bild des Landes. Dann drei Kacheln und die Abschnitte: Touren, was im Land gilt, was fehlt und HiLos Anleitung
+   zum Produkt. Unterwegs (ab dem Abfahrtstag bis zur Rückkehr) zeigt das Ticket den Reisetag, oben steht der Weg zu den Touren, und
+   was fehlt, gilt für die nächste Reise */
 function planZeigen(k) {
   const seite = $("#reiseplan"), land = LAENDER[k.land], ziel = zielName(k), imZiel = land.art === "info" ? "am Ziel" : imLand(land);
   const landName = land.name.replace(/^die /, ""), wohin = k.ort || (k.land === "anders" ? "Dein Reiseziel" : landName), set = k.produkt === "transport";
-  const tage = tageBis(k.abfahrt), aufReise = istUnterwegs(k), typen = reiseEmpfehlungen(k), bestellBis = plusTage(k.abfahrt, -7), plan = fahrplan(k);
+  const tage = tageBis(k.abfahrt), aufReise = istUnterwegs(k), typen = reiseEmpfehlungen(k), bestellBis = plusTage(k.abfahrt, -7);
   const bikes = `${k.bikes} E-Bike${k.bikes > 1 ? "s" : ""}`;
-  const mails = plan.filter(s => s.mail), kurzTag = d => d.toLocaleDateString("de-DE", { day: "numeric", month: "short" });
+  const kurzTag = d => d.toLocaleDateString("de-DE", { day: "numeric", month: "short" });
   const bestellText = tageBis(bestellBis) > 0 ? `Bestell am besten bis ${datumKurz(bestellBis)}, dann bleibt genug Zeit für den Versand.` : "Bestell am besten heute, damit genug Zeit für den Versand bleibt.";
   const kopf = (nr, id, titel, text, aktion = "") => `<div class="rp-kopf"><span class="rp-nr" aria-hidden="true">${nr}</span><div><h2 id="${id}">${titel}</h2>${text ? `<p>${text}</p>` : ""}</div>${aktion}</div>`;
-  const schritt = s => {
-    const t = tageBis(s.tag);
-    const touren = s.touren && k.ort ? `<a class="text-link" href="#rp-touren">Touren in ${esc(k.ort)} ansehen${ikon("i-weiter")}</a>` : "";
-    return `<li class="rp-schritt${s.abfahrt ? " abfahrt" : ""}">
-      <div class="fp-blatt" aria-hidden="true"><span class="fp-monat">${s.tag.toLocaleDateString("de-DE", { month: "short" })}</span><b class="zahl">${s.tag.getDate()}</b><span class="fp-wtag">${s.tag.toLocaleDateString("de-DE", { weekday: "short" })}</span></div>
-      <div><p class="rp-wann">${ikon(s.ikon)}<span>${t === 0 ? "Heute" : `${datumKurz(s.tag)}, in ${t} ${t === 1 ? "Tag" : "Tagen"}`}</span></p><h4>${esc(s.titel)}</h4><p>${s.text}</p>${s.link ? `<a class="text-link" href="${s.link[0]}">${s.link[1]}${ikon("i-weiter")}</a>` : ""}${touren}${s.mail ? `<button type="button" class="fp-mail" data-mail-zeigen="${s.mail.id}">${ikon("i-mail")}<span>Mail: ${esc(s.mail.kurz)}<span class="fp-ansehen">ansehen${ikon("i-weiter")}</span></span></button>` : ""}</div>
-    </li>`;
-  };
   const kachel = (href, art, ik, klein, gross, zusatz) => `<a class="rp-kachel${art ? " " + art : ""}" href="${href}"><span class="rp-k-ikon">${ikon(ik)}</span><span><small>${klein}</small><b>${gross}</b><em>${zusatz}</em></span></a>`;
   const waText = `Hallo HiLo-Team, ich plane eine Reise: ${ziel}, Abfahrt ${datumKurz(k.abfahrt)}, ${bikes}, ${FAHRZEUG_NAME[k.fahrzeug]}. Meine Frage: `;
   /* Das Reiseland färbt die Seite: Streifen in den Farben der Flagge, helle Fläche im Kopf, Nummern und Symbole in der Grundfarbe */
@@ -2834,16 +2760,14 @@ function planZeigen(k) {
       </div>
       <p class="rp-jetzt">${aufReise
         ? `${ikon("i-route")}<span><b>${tageBis(rueckkehrTag(k)) === 0 ? "Gute Heimfahrt!" : "Gute Reise!"}</b> ${k.ort ? `Deine Touren rund um ${esc(k.ort)} warten hier im Plan.` : "Touren für die Tage am Ziel findest du hier im Plan."}</span>`
-        : `${ikon(plan[0].ikon)}<span><b>Als Nächstes, heute:</b> ${esc(plan[0].titel)}, ${tageBis(bestellBis) > 0 ? `am besten bis ${datumKurz(bestellBis)}` : "am besten heute"}.</span>`}</p>
+        : `${ikon("i-korb")}<span><b>Als Nächstes, heute:</b> Fehlendes Zubehör bestellen, ${tageBis(bestellBis) > 0 ? `am besten bis ${datumKurz(bestellBis)}` : "am besten heute"}.</span>`}</p>
       <div class="rp-held-knoepfe">${aufReise ? `<a class="knopf" href="#rp-touren">Zu deinen Touren</a>` : `<a class="knopf kauf" href="#rp-fehlt">Was dir noch fehlt</a>`}<a class="rp-neu" href="#${k.produkt}-reise">Neu planen</a></div>
-      <div class="rp-gestartet" data-plan-start hidden></div>
     </div>
     <figure class="rp-bild"><img src="${bild.src}" alt="${esc(bild.alt)}" width="1000" height="750"></figure>`;
   $("[data-plan-blick]", seite).innerHTML = [
     kachel("#rp-touren", "", "i-route", "Touren am Ziel", k.ort ? "Rundtour und 5 Touren" : "Touren finden", k.ort ? `rund um ${esc(k.ort)}` : "Urlaubsort eingeben"),
     kachel("#rp-regeln", land.art, land.art === "pflicht" ? "i-warnung" : "i-info", land.art === "info" ? "Dein Reiseland" : imLand(land).replace(/^i/, "I"), land.art === "pflicht" ? "Warntafel ist Pflicht" : land.art === "gut" ? "Keine Warntafel nötig" : "Regeln prüfen", "Was dort gilt"),
-    kachel("#rp-fehlt", "", "i-korb", aufReise ? "Für die nächste Reise" : "Das fehlt dir noch", `${typen.length} ${typen.length === 1 ? "Produkt" : "Produkte"}`, aufReise ? `Dauerhaft ${VORTEIL.prozent}\u00a0% Rabatt` : tageBis(bestellBis) > 0 ? `Bestell bis ${kurzTag(bestellBis)}` : "Bestell am besten heute"),
-    kachel("#rp-fahrplan", "", "i-kalender", "Dein Fahrplan", `${plan.length} ${plan.length === 1 ? "Schritt" : "Schritte"}`, mails.length === 1 ? "1 Mail erinnert dich" : `${mails.length} Mails erinnern dich`)
+    kachel("#rp-fehlt", "", "i-korb", aufReise ? "Für die nächste Reise" : "Das fehlt dir noch", `${typen.length} ${typen.length === 1 ? "Produkt" : "Produkte"}`, aufReise ? `Dauerhaft ${VORTEIL.prozent}\u00a0% Rabatt` : tageBis(bestellBis) > 0 ? `Bestell bis ${kurzTag(bestellBis)}` : "Bestell am besten heute")
   ].join("");
   $("[data-plan-touren]", seite).innerHTML = `${kopf(1, "rp-touren-titel", k.ort ? `Deine Touren rund um ${esc(k.ort)}` : "Touren am Ziel", k.ort ? "Du siehst sofort eine Rundtour ab deinem Urlaubsort und nach etwa einer halben Minute fünf echte Touren aus Tourenportalen. Länge und Höhenmeter jeder Tour helfen dir, deine E-Bike-Tage zu planen." : "Gib deinen Urlaubsort ein, dann findest du hier Touren für die Tage am Ziel.")}
     <div data-finder="plan" data-anlass="reise"${k.ort ? ` class="still"` : ""}></div>`;
@@ -2866,20 +2790,20 @@ function planZeigen(k) {
   $("[data-plan-fehlt]", seite).innerHTML = `${kopf(3, "rp-fehlt-titel", aufReise ? "Für die nächste Reise" : "Das fehlt dir noch", `${aufReise ? "" : bestellText + " "}Als HiLo-Kunde zahlst du immer 10&nbsp;% weniger.`, `<button type="button" class="knopf kauf" data-alle>${typen.length === 2 ? "Beide in die Auswahl" : "In die Auswahl"}</button>`)}
     <div class="empfehlungen rp-boxen" data-plan-boxen></div>`;
   $("[data-plan-boxen]", seite).replaceChildren(...typen.map(t => kaufbox(empfehlung(t, k))));
-  const vorher = plan.filter(s => s.tag < k.abfahrt), unterwegs = plan.filter(s => s.tag >= k.abfahrt);
-  $("[data-plan-fahrplan]", seite).innerHTML = `${kopf(4, "rp-fahrplan-titel", "Dein Fahrplan bis nach der Reise", `Jeder Schritt steht mit Datum im Plan. Zu ${mails.length === 1 ? "einem Schritt" : `${mails.length} Schritten`} bekommst du eine Erinnerung per Mail.`, `<button type="button" class="knopf hell klein" data-mail-zeigen="${mails[0].mail.id}">${ikon("i-mail")}${mails.length === 1 ? "Mail ansehen" : `Alle ${mails.length} Mails ansehen`}</button>`)}
-    <div class="rp-zeitleiste${vorher.length ? "" : " eine"}">
-      ${vorher.length ? `<div class="rp-spalte"><h3>Vor der Abfahrt</h3><ol class="rp-schritte">${vorher.map(schritt).join("")}</ol></div>` : ""}
-      <div class="rp-spalte unterwegs"><h3>Unterwegs und danach</h3><ol class="rp-schritte">${unterwegs.map(schritt).join("")}</ol></div>
-    </div>
-    <details class="rp-kalender"><summary>Alles im Kalender ansehen${ikon("i-runter")}</summary>${kalender(k, plan)}</details>`;
+  /* 4: HiLos Anleitung zum Produkt statt des Fahrplans (Niklas am 04.12.: „Hier eher dann nochmal die Anleitungn zum Produkt
+     einfügen“), Kopie aus dem Guide (anleitungMerken) */
+  const anleitung = $("[data-plan-anleitung]", seite);
+  anleitung.innerHTML = set
+    ? kopf(4, "rp-anleitung-titel", "So legst du dein Set an", `Zu jeder Hülle gibt es ein kurzes Video von HiLo.${aufReise ? "" : " Leg das Set vor der Abfahrt einmal in Ruhe an, dann kennst du die Handgriffe."}`, `<a class="knopf hell klein" href="#transport-fragen">Fragen zum Set</a>`)
+    : kopf(4, "rp-anleitung-titel", "So stellst du deinen Sattel ein", aufReise ? "So stellt HiLo einen Sattel ein. Nimm dir dafür etwas Zeit, auf die Sitzposition kommt es an." : "Prüf vor der Reise in Ruhe Höhe, Neigung und Position. So stellt HiLo einen Sattel ein.", `<a class="knopf hell klein" href="#sattel-drueckt">Wenn's drückt</a>`);
+  anleitung.append(...ANLEITUNG[k.produkt].map(x => x.cloneNode(true)));
   $("[data-plan-kontakt]", seite).innerHTML = `
     <div class="plan-kontakt">
       <section class="plan-mail" aria-labelledby="plan-mail-titel" data-plan-mail-feld></section>
       <a class="wa-karte plan-wa" href="https://wa.me/${WHATSAPP.nummer}" data-whatsapp="${esc(waText)}" target="_blank" rel="noopener"><span class="wa-logo">${ikon("i-whatsapp")}</span><span><b>Fragen zur Reise? Schreib HiLo auf WhatsApp</b><small>${WHATSAPP.anzeige}, ${WHATSAPP.antwort}. Deine Reisedaten stehen schon in der Nachricht.</small></span>${ikon("i-extern")}</a>
     </div>
-    <p class="demo-notiz">Test-Hub: Hier wird nichts verschickt und nichts gespeichert. Der Plan steht nur im Link dieser Seite. Im Shop gehen Plan und Einwilligung mit dem Start an Klaviyo, ein Flow mit dem Abfahrtsdatum schickt die Mails aus dem Fahrplan zum richtigen Tag, jede mit dem Link zu diesem Plan.</p>`;
-  planStartZeigen(k);
+    <p class="demo-notiz">Test-Hub: Hier wird nichts verschickt und nichts gespeichert. Der Plan steht nur im Link dieser Seite. Im Shop gehen Plan und Einwilligung mit dem Start an Klaviyo, ein Flow mit dem Abfahrtsdatum schickt die Erinnerungen zum richtigen Tag, jede mit dem Link zu diesem Plan. Die Mails dazu zeigt die Demo-Leiste oben unter „Reise-Plan“.</p>`;
+  planStartZeigen();
 }
 
 /* Touren am Ziel im Plan: derselbe Finder wie im Kapitel, er startet gleich mit dem Ort aus der Umfrage */
@@ -2907,7 +2831,7 @@ function reiseSeiteZeigen() {
     $("[data-plan-leer-knopf]", seite).href = `#${r.k ? r.k.produkt : "transport"}-reise`;
     $("[data-plan-leer-text]", seite).textContent = r.status === "vorbei"
       ? `Willkommen zurück! Deine Reise ging bis ${datumKurz(rueckkehrTag(r.k))}. Für die nächste Reise erstellst du hier einen neuen Plan.`
-      : "Fünf kurze Fragen, dann steht dein Plan: Touren am Ziel, was im Reiseland gilt, was dir noch fehlt und dein Fahrplan.";
+      : "Fünf kurze Fragen, dann steht dein Plan: Touren am Ziel, was im Reiseland gilt und was dir noch fehlt.";
     return true;
   }
   planZeigen(planJetzt);
@@ -2959,7 +2883,7 @@ function reiseMails(k, boxen, rucksackBox) {
   const vorAbfahrt = s => Math.round((k.abfahrt - s.tag) / 86400000);
   const mitCfg = b => ({ ...b._posten(), cfg: b._cfg });
   const posten = boxen.map(mitCfg), rucksack = mitCfg(rucksackBox);
-  const plan = fahrplan(k), logo = $(".logo-zeile img").getAttribute("src");
+  const logo = $(".logo-zeile img").getAttribute("src");
   const touren = finderListe.find(x => x.id === "plan")?.ergebnis?.daten?.touren || [];
   const hallo = `Hallo${ZUSTAND.name ? ` ${esc(ZUSTAND.name)}` : ""},`;
   const nochTage = n => `Noch ${n} ${n === 1 ? "Tag" : "Tage"} bis zur Abfahrt`;
@@ -2984,7 +2908,7 @@ function reiseMails(k, boxen, rucksackBox) {
   const punkte = liste => `<ul class="mv-punkte">${liste.map(([i, kern, text]) => `<li><span class="mv-p-ikon">${ikon(i)}</span><span>${kern ? `<b>${kern}</b> ` : ""}${text}</span></li>`).join("")}</ul>`;
   const gruende = p => `<div class="mv-produktzeile"><img src="${p.cfg.bild || p.bild}" alt="" width="96" height="96"><div><b class="mv-name">${esc(p.name)}${p.variante ? `, ${esc(p.variante)}` : ""}${p.menge > 1 ? `, ${p.menge} Stück` : ""}</b>${sterne(p.bewertung)}</div></div>${punkte(p.cfg.gruende.map(g => ["i-haken", "", g]))}`;
   const tourenBlock = () => (touren.length
-    ? `<ol class="mv-touren">${touren.slice(0, 3).map((t, i) => `<li>${genau(t) ? streckeSvg(t.strecke) : `<span class="mv-nr">${i + 1}</span>`}<div><b>${esc(t.name)}</b><small>${[t.km ? kmText(t.km) : "", t.hoehenmeter != null ? `${t.hoehenmeter} Höhenmeter` : "", t.rundtour ? "Rundtour" : ""].filter(Boolean).join(", ")}</small></div></li>`).join("")}</ol><p class="mv-klein">Dazu ${touren.length > 3 ? `${touren.length - 3} weitere Touren und ` : ""}eine Rundtour ab deinem Urlaubsort mit GPX, alles mit Karte im HiLo Guide.</p>`
+    ? `<ol class="mv-touren">${touren.slice(0, 3).map((t, i) => `<li>${genau(t) ? streckeSvg(t.strecke) : `<span class="mv-nr">${i + 1}</span>`}<div><b>${esc(t.name)}</b><small>${[t.km ? kmText(t.km) : "", t.hoehenmeter != null ? `${t.hoehenmeter} Höhenmeter` : "", t.rundtour ? "Rundtour" : ""].filter(Boolean).join(", ")}</small>${t.highlight ? `<small>Highlight: ${esc(t.highlight.name)}</small>` : ""}</div></li>`).join("")}</ol><p class="mv-klein">Dazu ${touren.length > 3 ? `${touren.length - 3} weitere Touren und ` : ""}eine Rundtour ab deinem Urlaubsort mit GPX, alles mit Karte im HiLo Guide.</p>`
     : `<p>${k.ort ? `Im HiLo Guide wartet eine Rundtour ab ${ort} mit GPX, dazu fünf echte Touren aus Tourenportalen, jede mit Karte.` : "Gib im Reise-Plan deinen Urlaubsort ein, dann findest du dort eine Rundtour und fünf echte Touren für die Tage am Ziel."}</p>`);
   const stimme = key => {
     const s = KUNDENSTIMMEN[key];
@@ -3099,9 +3023,9 @@ function reiseMails(k, boxen, rucksackBox) {
         block: `${punkte([["i-route", "Weit kommen:", "Mit dem E-Bike sind laut HiLo oft 80 bis 100\u00a0km am Tag möglich, je nach Akku und Fahrstil."], ["i-akku", "Mehr Reichweite:", "Akku über Nacht voll laden und den Dauer-Turbo meiden, er kostet viel Reichweite."], ["i-rucksack", "Stabil packen:", "Schweres tief und mittig packen, dann bleibt das Rad stabil."]])}<p class="mv-mitte"><a class="mv-link" href="${SHOP}/products/komforo-fahrradsattel" target="_blank" rel="noopener">Sattel bewerten</a></p>`,
         stimme: null })
   };
-  return plan.filter(s => s.mail).map(s => {
-    const t = tageBis(s.tag), m = M[s.mail.id](s);
-    return { ...m, id: s.mail.id, html: muster(m), wann: `${t === 0 ? "Heute" : datumLang(s.tag)}, ${s.mail.wann}`, wannKurz: t === 0 ? "Heute" : s.tag.toLocaleDateString("de-DE", { day: "numeric", month: "short" }) };
+  return mailTermine(k).map(s => {
+    const t = tageBis(s.tag), m = M[s.id](s);
+    return { ...m, id: s.id, html: muster(m), wann: `${t === 0 ? "Heute" : datumLang(s.tag)}, ${s.wann}`, wannKurz: t === 0 ? "Heute" : s.tag.toLocaleDateString("de-DE", { day: "numeric", month: "short" }) };
   });
 }
 
@@ -3208,7 +3132,7 @@ function umfrageBauen(feld) {
         <li>${ikon("i-route")}<span>Touren ${k.ort ? `rund um ${esc(k.ort)}` : "an deinem Ziel"}, mit Karte</span></li>
         <li>${ikon(land.art === "pflicht" ? "i-warnung" : "i-info")}<span>${land.art === "info" ? "Was du vor der Abfahrt prüfen solltest" : `Was ${imLand(land)} gilt`}</span></li>
         <li>${ikon("i-korb")}<span>Was dir für die Reise noch fehlt</span></li>
-        <li>${ikon("i-kalender")}<span>Dein Fahrplan bis nach der Reise, jeder Schritt mit Datum</span></li>
+        <li>${ikon(k.produkt === "sattel" ? "i-regler" : "i-video")}<span>HiLos Anleitung zu deinem ${k.produkt === "sattel" ? "Sattel" : "Set"}</span></li>
       </ul>
       ${KONTO ? `<p class="los-an">${ikon("i-haken")}<span>Du bist angemeldet als <b>${esc(KONTO.mail)}</b>.</span></p>` : `<label class="los-feld"><span>Deine E-Mail für den Plan</span><input type="email" name="losmail" autocomplete="email" placeholder="deine@email.de"></label>`}
       <button type="submit" class="knopf kauf los-knopf">Plan erstellen</button>
@@ -3234,7 +3158,7 @@ function umfrageBauen(feld) {
   /* Der eine bewegte Moment: der Plan entsteht in Schritten, dann öffnet sich der Plan als eigene Seite, der Plan steht im Link */
   const planBauen = mail => {
     const reise = { ...antwort }, land = LAENDER[reise.land];
-    const punkte = [`Touren ${reise.ort ? `rund um ${reise.ort}` : "am Ziel"} suchen`, land.art === "info" ? "Regeln für dein Reiseland nachsehen" : `Regeln ${imLand(land)} prüfen`, "Passendes Zubehör auswählen", "Fahrplan mit Datum anlegen", ...(mail ? ["Erinnerungen einplanen"] : [])];
+    const punkte = [`Touren ${reise.ort ? `rund um ${reise.ort}` : "am Ziel"} suchen`, land.art === "info" ? "Regeln für dein Reiseland nachsehen" : `Regeln ${imLand(land)} prüfen`, "Passendes Zubehör auswählen", `Anleitung für ${reise.produkt === "sattel" ? "deinen Sattel" : "dein Set"} bereitlegen`, ...(mail ? ["Erinnerungen einplanen"] : [])];
     $$("[data-frage]", form).forEach(f => { f.hidden = true; });
     $("[data-los]", form).hidden = true;
     $("[data-zurueck]", form).hidden = true;
@@ -3250,7 +3174,7 @@ function umfrageBauen(feld) {
       if (i++ < lis.length) { setTimeout(stufe, ruhig ? 0 : 420); return; }
       history.replaceState(null, "", reiseLink(reise) + location.hash);
       planStart = mail ? { search: location.search, mail } : null;
-      planStand = null; /* auch derselbe Plan noch einmal: neu zeichnen, damit der Start oben steht */
+      planStand = null; /* auch derselbe Plan noch einmal: neu zeichnen, damit unten „Deine Erinnerungen laufen“ steht */
       frageZeigen(0, false); /* Wer zurück zur Umfrage geht, kann gleich neu planen */
       location.hash = "reiseplan";
       reiseSeiteZeigen();
@@ -3307,11 +3231,12 @@ function umfragenBauen() {
   });
 }
 
-/* Die Seite Reise-Plan: Auswahl, Rucksack-Wechsel, Mail-Vorschau und der Start der Mails für Pläne, die ohne Mails erstellt oder per
-   Link geöffnet wurden. Die Inhalte zeichnet planZeigen */
+/* Die Seite Reise-Plan: Auswahl, Rucksack-Wechsel, der Start der Erinnerungen für Pläne, die ohne E-Mail erstellt oder per Link
+   geöffnet wurden, und im Test-Hub die Mail-Vorschau. Die Inhalte zeichnet planZeigen */
 function reiseSeiteBauen() {
   const seite = $("#reiseplan");
-  /* Mail-Vorschau: die Mails aus dem Fahrplan mit diesem Plan. Verschickt wird nichts */
+  anleitungMerken();
+  /* Mail-Vorschau, nur im Test-Hub über die Demo-Leiste: die Mails mit diesem Plan. Verschickt wird nichts */
   const mailDialog = $("#mail-dialog"), mailReiter = $("[data-mv-reiter]", mailDialog), mailFeld = $("[data-mv-inhalt]", mailDialog);
   let mails = [];
   const mailZeigen = i => {
@@ -3322,7 +3247,7 @@ function reiseSeiteBauen() {
       <div class="mv-buehne"><article class="mv-mail" aria-label="Mail ${i + 1}: ${esc(m.betreff)}">${m.html}</article></div>
       <p class="demo-notiz">Test-Hub: So kämen die Mails mit deinem Plan aus Klaviyo, alle nach demselben Muster: Überschrift, Bild 1000 × 750, Text, ein Knopf, ein Inhaltsblock zum Thema, am Ende eine Kundenstimme oder HiLos Versprechen. Verschickt wird nichts.</p>`;
   };
-  const starten = mail => { planStart = { search: location.search, mail }; planStartZeigen(planJetzt); };
+  const starten = mail => { planStart = { search: location.search, mail }; planStartZeigen(); };
   seite.addEventListener("click", e => {
     if (e.target.closest("[data-alle]")) {
       $$("[data-plan-boxen] .kaufbox", seite).forEach(b => { const po = b._posten(); const da = AUSWAHL.get(po.id); AUSWAHL.set(po.id, { ...po, menge: Math.max(po.menge, da ? da.menge : 0) }); });
@@ -3332,11 +3257,12 @@ function reiseSeiteBauen() {
     }
     const tausch = e.target.closest("[data-rucksack]");
     if (tausch && planJetzt) { rucksackZeigen(planJetzt, tausch.dataset.rucksack); $("[data-rucksack]", seite).focus(); return; }
-    if (e.target.closest("[data-plan-go]") && planJetzt && KONTO) { starten(KONTO.mail); return; }
-    const chip = e.target.closest("[data-mail-zeigen]");
-    if (!chip || !planJetzt) return;
+    if (e.target.closest("[data-plan-go]") && planJetzt && KONTO) starten(KONTO.mail);
+  });
+  document.addEventListener("click", e => {
+    if (!e.target.closest("[data-demo-plan-mails]") || !planJetzt) return;
     mails = reiseMails(planJetzt, $$("[data-plan-boxen] .kaufbox", seite), $("[data-plan-rucksack] .kaufbox", seite));
-    mailZeigen(Math.max(0, mails.findIndex(m => m.id === chip.dataset.mailZeigen)));
+    mailZeigen(0);
     mailDialog.showModal();
     mailDialog.scrollTop = 0;
   });
@@ -3357,36 +3283,42 @@ function reiseSeiteBauen() {
 
 /* ---------- Konto und Meine Bestellungen. Auf der Startseite entscheidet der Kunde: Produkt wählen oder mit der E-Mail
    seiner Bestellung starten, dann öffnet der Hub das Produkt der letzten Bestellung, das einen Guide hat.
+   Zwei Stufen (Niklas am 04.12.: „wenn der kunde über klaviyo kommt ihn direkt ins tool leiten, wenn er aber zum 1. mal auf meine
+   bestellungen klickt muss er einmal seine mail bestätigen. Ansonten soll seine mail durch klaviyo aber überall abgespeichert sein“):
+   - erkannt: Über den Link aus einer Mail von Klaviyo kennt der Hub die Mail (ausMailAnmelden). Guide und Reise-Plan sind offen, die
+     Mail steht überall schon drin (Reise-Plan, Erinnerungen, Bestätigung für die Bestellungen).
+   - bestätigt: Mail und Code wie im Kundenkonto von HiLo. Erst dann zeigt der Hub die Bestellungen; wer über Klaviyo kam, bestätigt
+     beim ersten Klick auf „Meine Bestellungen“ einmal die schon eingetragene Mail.
    Im Shop [Vorschlag]: Der Hub ist eine Seite im Theme. „Code anfordern“ führt auf Shopifys Anmeldung der neuen Kundenkonten
-   (account.hilosports.de) mit vorausgefüllter Mail (login_hint), danach liefert Liquid die Bestellungen. Im Test-Hub wird der Code nur
-   auf 6 Ziffern geprüft und es gibt Beispiel-Bestellungen. Gespeichert wird nur die Anmeldung im Browser. Aus einer Mail von Klaviyo
-   meldet schon der Link an, siehe ausMailAnmelden ---------- */
+   (account.hilosports.de) mit vorausgefüllter Mail (login_hint), danach liefert Liquid die Bestellungen, und der Kunde bleibt laut
+   Shopify 365 Tage angemeldet. Im Test-Hub wird der Code nur auf 6 Ziffern geprüft, es gibt Beispiel-Bestellungen, und gespeichert
+   wird nur die Anmeldung im Browser ---------- */
 const KONTO_SPEICHER = "hilo-guide-konto";
 function kontoLesen() {
-  try { const k = JSON.parse(localStorage.getItem(KONTO_SPEICHER) || "null"); return k && typeof k.mail === "string" ? { mail: k.mail, ausMail: k.ausMail === true } : null; }
+  try { const k = JSON.parse(localStorage.getItem(KONTO_SPEICHER) || "null"); return k && typeof k.mail === "string" ? { mail: k.mail, ausMail: k.ausMail === true, bestaetigt: k.bestaetigt === true } : null; }
   catch { return null; }
 }
 let KONTO = kontoLesen();
-/* ausMail: angemeldet über den Link aus einer Mail (ausMailAnmelden), nicht mit dem Code */
-function kontoSetzen(mail, ausMail = false) {
-  KONTO = { mail, ausMail };
+/* ausMail: erkannt über den Link aus einer Mail (ausMailAnmelden); bestaetigt: Mail mit dem Code bestätigt, erst dann gibt es Bestellungen */
+function kontoSetzen(mail, { ausMail = false, bestaetigt = false } = {}) {
+  KONTO = { mail, ausMail, bestaetigt };
   try { localStorage.setItem(KONTO_SPEICHER, JSON.stringify(KONTO)); } catch { /* ohne Speicher gilt die Anmeldung bis zum Neuladen */ }
 }
 function kontoAbmelden() {
   KONTO = null;
   try { localStorage.removeItem(KONTO_SPEICHER); } catch { /* nichts gespeichert */ }
 }
+const bestellungenOffen = () => !!KONTO && KONTO.bestaetigt;
 /* Produkte mit Guide und der Link-Wert, der ihre Variante trägt */
 const GUIDE = { sattel: { seite: "sattel", wert: "modell" }, transport: { seite: "transport", wert: "farbe" } };
-/* ---------- Bestellungen mit Sendungsverfolgung (Niklas am 04.12.: „im hub die kunden bestellungen verwalten/ einsehen … ausgehend
-   davob wenn wir eine shopify anbindung haben , inkl. Bestelltracking so gut wie möglich einbauen“). Woher die Daten im Shop kommen [Vorschlag]:
-   - Liquid auf der Hub-Seite (customer.orders): Nummer, Datum, Artikel mit Variante und Preis, Beträge, Rabattcode, Lieferland und je
-     Sendung (line_item.fulfillment) Datum, Versanddienst, Sendungsnummer und Link. Das trägt „Bestellt“ und „Versendet“.
-   - „In Zustellung“ und „Zugestellt“ (Fulfillment.latestShipmentStatus und events) kennt Liquid nicht. Die liefert die Customer Account
-     API oder ein Worker hinter einem App Proxy, der die Admin API fragt. Den Stand holt Shopify selbst nur bei einigen Versanddiensten,
-     bei HiLo DHL und GLS [prüfen]; bei DPD bleibt es bei „Versendet“ und dem Link zu DPD.
-   - Ändern, Stornieren und Rücksenden laufen wie bei HiLo über Mail, WhatsApp und das Retourenportal. Eine Stornierung sagt der Hub nie
-     zu: Laut HiLos Copy-Anweisung (04.12.) gibt es dafür nur ein kurzes Zeitfenster ---------- */
+/* ---------- Meine Bestellungen, Start-Version ohne Server (Niklas am 04.12.: „Für den Start erstmal die Version ohne Server, die
+   basiert einfach auf dem was ich Shopify steht“). Der Hub zeigt nur, was Liquid auf der Hub-Seite liefert (customer.orders): Nummer,
+   Datum, Artikel mit Variante und Preis, Beträge, Rabattcode, Lieferland, den Versandstatus der Bestellung (fulfillment_status) und je
+   Sendung (line_item.fulfillment) Datum, Versanddienst, Sendungsnummer und tracking_url. Wo das Paket gerade ist, zeigen der Link zum
+   Versanddienst und HiLos Kundenkonto (order.customer_order_url, dort bei DHL und GLS). Den Stand direkt im Hub über einen eigenen
+   Server gibt es später (AGENTS.md „Start ohne Server“, die Ansicht dafür bis 04.12. in Commit a85b7ec).
+   Ändern, Stornieren und Rücksenden laufen wie bei HiLo über Mail, WhatsApp und das Retourenportal. Eine Stornierung sagt der Hub nie
+   zu: Laut HiLos Copy-Anweisung (04.12.) gibt es dafür nur ein kurzes Zeitfenster ---------- */
 /* n Werktage (Montag bis Freitag) vor heute: HiLo verschickt nur werktags */
 function werktageVor(n) {
   let d = heute();
@@ -3395,52 +3327,48 @@ function werktageVor(n) {
 }
 /* Beispiel-Bestellungen der Beispiel-Kundin, neueste zuerst. Produkte, Varianten und Preise sind echt (PRODUKTE), Bestell- und
    Sendungsnummern erfunden. Die Felder entsprechen Shopify: name = order.name, bestellt = created_at, land = shipping_address.country_code,
-   code = discount_applications (HILO10 aus dem Kassenlink des Hubs), versand = shipping_lines, posten = line_items, sendung = fulfillment
-   (created_at, tracking_number, tracking_url), stand und ereignisse = latestShipmentStatus und events */
+   code = discount_applications (HILO10 aus dem Kassenlink des Hubs), versand = shipping_methods, posten = line_items,
+   sendung = line_item.fulfillment (created_at, tracking_number; der Link ist tracking_url) */
 function beispielBestellungen() {
   const w = werktageVor;
   return [
     { name: "#10847", bestellt: heute(), land: "DE", code: VORTEIL.code, versand: "DPD", sendung: null,
       posten: [{ produkt: "warntafel", variante: "standard", menge: 1 }] },
-    { name: "#10839", bestellt: w(1), land: "DE", code: VORTEIL.code, versand: "DHL",
-      sendung: { versendet: w(1), nummer: "00340434127381926450", stand: "in_transit", ereignisse: {} },
+    { name: "#10839", bestellt: w(1), land: "DE", code: VORTEIL.code, versand: "DHL", sendung: { versendet: w(1), nummer: "00340434127381926450" },
       posten: [{ produkt: "rucksack25", variante: "navy", menge: 1 }, { produkt: "rahmenschutz", variante: "standard", menge: 1 }] },
-    { name: "#10812", bestellt: w(6), land: "DE", code: null, versand: "DHL",
-      sendung: { versendet: w(6), nummer: "00340434127355180724", stand: "delivered", ereignisse: { out_for_delivery: w(4), delivered: w(4) } },
+    { name: "#10812", bestellt: w(6), land: "DE", code: null, versand: "DHL", sendung: { versendet: w(6), nummer: "00340434127355180724" },
       posten: [{ produkt: "transport", variante: ZUSTAND.farbe, menge: 1 }] },
-    { name: "#9871", bestellt: w(70), land: "DE", code: null, versand: "DPD",
-      sendung: { versendet: w(70), nummer: "01505083954712", stand: null, ereignisse: {} },
+    { name: "#9871", bestellt: w(70), land: "DE", code: null, versand: "DPD", sendung: { versendet: w(70), nummer: "01505083954712" },
       posten: [{ produkt: "sattel", variante: ZUSTAND.modell, menge: 1 }, { produkt: "sattelbezug", variante: ZUSTAND.modell === "mtb" ? "schmal" : "breit", menge: 1 }] },
-    { name: "#8264", bestellt: w(271), land: "DE", code: null, versand: "DHL",
-      sendung: { versendet: w(271), nummer: "00340434126901544318", stand: "delivered", ereignisse: { out_for_delivery: w(269), delivered: w(269) } },
+    { name: "#8264", bestellt: w(271), land: "DE", code: null, versand: "DHL", sendung: { versendet: w(271), nummer: "00340434126901544318" },
       posten: [{ produkt: "rucksack14", variante: "navy", menge: 1 }] }
   ];
 }
 /* Versand nach Deutschland laut hilosports.de/pages/versand-retouren (Stand 04.12.2026): DPD ab 49 € kostenlos, sonst 5,40 €; DHL ab
-   69 €, sonst 6,90 €. verlauf: Shopify kennt den Stand bis „Zugestellt“. link: wie Shopifys tracking_url */
+   69 €, sonst 6,90 €. kontoStand: HiLos Kundenkonto zeigt den Stand dieses Versanddienstes (Shopify holt ihn bei DHL und GLS [prüfen]).
+   link: wie Shopifys tracking_url */
 const VERSAND = {
-  DPD: { ab: 49, preis: 5.4, verlauf: false, link: nr => `https://tracking.dpd.de/status/de_DE/parcel/${nr}` },
-  DHL: { ab: 69, preis: 6.9, verlauf: true, link: nr => `https://www.dhl.de/de/privatkunden/pakete-empfangen/verfolgen.html?piececode=${nr}` }
+  DPD: { ab: 49, preis: 5.4, kontoStand: false, link: nr => `https://tracking.dpd.de/status/de_DE/parcel/${nr}` },
+  DHL: { ab: 69, preis: 6.9, kontoStand: true, link: nr => `https://www.dhl.de/de/privatkunden/pakete-empfangen/verfolgen.html?piececode=${nr}` }
 };
+/* HiLos Kundenkonto laut Hilfe-Center; im Shop führt der Link direkt auf die Bestellung (order.customer_order_url) */
+const KUNDENKONTO = "https://account.hilosports.de/account/login";
 /* Retourenportal je Lieferland laut HiLos Seite Versand und Retouren; die Niederlande, Belgien und Dänemark haben eigene DHL-Links [prüfen] */
 const RETOURE = { DE: "https://hilosports.returnsportal.online/", AT: "https://returns.gls-group.com/hilo", CH: "https://hilosports.de/pages/return-label" };
 const LIEFERLAND = { DE: "nach Deutschland", AT: "nach Österreich", CH: "in die Schweiz" };
 /* Widerrufsrecht von HiLo: 60 Tage ab Erhalt der letzten Ware, das Rücksendelabel ist kostenlos (hilosports.de/policies/refund-policy) */
 const RUECKGABE_TAGE = 60;
-/* Stand einer Bestellung: Text der Marke, ihre Farbe und der Satz für die Startseite. Ohne Verlauf (DPD) bleibt es bei „Versendet“ */
-const STAND = {
-  gepackt: ["Wird gepackt", "", "wird gepackt"],
-  versendet: ["Versendet", "unterwegs", "ist versendet"],
-  in_transit: ["Unterwegs", "unterwegs", "ist unterwegs"],
-  out_for_delivery: ["In Zustellung", "unterwegs", "ist heute in Zustellung"],
-  delivered: ["Zugestellt", "da", "ist zugestellt"]
-};
-const standVon = b => (!b.sendung ? "gepackt" : b.sendung.stand || "versendet");
+/* Versandstatus wie in Shopify (fulfillment_status unfulfilled und fulfilled): Text der Marke, ihre Farbe und der Satz für die
+   Startseite. Teilweise versendete und stornierte Bestellungen bekommen im Shop eigene Marken („Teilweise versendet“, „Storniert“) */
+const STAND = { offen: ["Noch nicht versendet", "", "ist noch nicht versendet"], versendet: ["Versendet", "unterwegs", "ist versendet"] };
+const standVon = b => (b.sendung ? "versendet" : "offen");
 const bestellId = b => "bestellung-" + b.name.slice(1);
 const bestellMarke = b => { const [text, art] = STAND[standVon(b)]; return `<span class="bestell-status${art ? " " + art : ""}">${text}</span>`; };
-/* Unterwegs und im Hub verfolgbar: versendet, noch nicht zugestellt, mit Verlauf */
-const imHubVerfolgbar = b => !!b.sendung && VERSAND[b.versand].verlauf && !b.sendung.ereignisse.delivered;
-/* Datum für den Verlauf: heute, gestern, sonst mit Wochentag, aus einem anderen Jahr mit Jahr */
+/* Kürzlich versendet (bis 7 Tage, so lange kann ein Paket laut HiLos Lieferzeiten unterwegs sein): dafür „Sendung verfolgen“ und der
+   Satz auf der Startseite. Den Link zum Versanddienst gibt es 30 Tage, danach ist die Sendung dort meist nicht mehr zu finden [Annahme] */
+const kuerzlichVersendet = b => !!b.sendung && tageBis(b.sendung.versendet) >= -7;
+const sendungAktuell = b => !!b.sendung && tageBis(b.sendung.versendet) > -30;
+/* Datum: heute, gestern, sonst mit Wochentag, aus einem anderen Jahr mit Jahr */
 function tagText(d) {
   const t = tageBis(d);
   if (t === 0) return "heute";
@@ -3458,14 +3386,9 @@ function bestellBetrag(b) {
   const v = VERSAND[b.versand], versand = zwischen - rabatt >= v.ab ? 0 : v.preis;
   return { zeilen, zwischen, rabatt, versand, gesamt: rund2(zwischen - rabatt + versand) };
 }
-/* Bis wann zurücksenden: 60 Tage ab Zustellung. Ohne Zustelldatum (DPD) „60 Tage ab Erhalt“, solange der Versand keine 60 Tage her ist */
-function rueckgabeFrist(b) {
-  const s = b.sendung, da = s && s.ereignisse.delivered;
-  if (!s || (!da && VERSAND[b.versand].verlauf)) return null;
-  const bis = plusTage(da || s.versendet, RUECKGABE_TAGE);
-  if (tageBis(bis) < 0) return null;
-  return da ? `möglich bis ${datumMitJahr(bis)}` : `${RUECKGABE_TAGE} Tage ab Erhalt`;
-}
+/* Zurücksenden: 60 Tage ab Erhalt. Das Zustelldatum kennt der Hub ohne Server nicht, deshalb ohne Datum, solange der Versand keine
+   60 Tage her ist */
+const rueckgabeFrist = b => (b.sendung && tageBis(plusTage(b.sendung.versendet, RUECKGABE_TAGE)) >= 0 ? `${RUECKGABE_TAGE} Tage ab Erhalt` : null);
 /* Link in den Guide eines bestellten Produkts, mit der bestellten Variante (davon hängen die Bilder ab). Den Vornamen gibt im Shop
    das Kundenkonto, hier die Beispiel-Kundin. kapitel: z. B. "reise" für den Reise-Plan im Guide */
 function guideLink(po, kapitel) {
@@ -3481,13 +3404,14 @@ function letzterGuide() {
 }
 const datumMitJahr = d => d.toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
 
-/* ---------- Anmelden über den Link aus der Mail (Niklas am 26.11.: den Login-Schritt sparen, schon erstellte Pläne mit öffnen).
-   Klaviyo hängt an jeden Link in seinen Mails den verschlüsselten Wert _kx für den Empfänger. Im Shop [Vorschlag] schickt der Hub
-   ihn an unseren Server, der sucht bei Klaviyo das Profil (Get Profiles mit dem Filter _kx) und gibt Bestellungen und die Reise aus
-   dem Profil zurück (reise_*, siehe klaviyoDaten). Die E-Mail steht nie im Link. _kx verschwindet danach aus der Adresse, damit ein
-   geteilter Link niemanden anmeldet [prüfen: erst, wenn Klaviyo.js ihn gelesen hat]. Eine weitergeleitete Mail meldet den Empfänger
-   an, deshalb der Hinweis mit „Nicht du?“ und im Guide nur Produkte, keine Adresse. Im Test-Hub meldet jeder Wert die
-   Beispiel-Kundin an, mit den Beispiel-Bestellungen und einer Beispiel-Reise zum Set (Riva del Garda wie die Beispiel-Touren) ---------- */
+/* ---------- Anmelden über den Link aus der Mail (Niklas am 26.11.: den Login-Schritt sparen, schon erstellte Pläne mit öffnen; am 04.12.:
+   direkt ins Tool, die Mail aus Klaviyo überall eintragen, für „Meine Bestellungen“ einmal bestätigen). Klaviyo hängt an jeden Link in
+   seinen Mails den verschlüsselten Wert _kx für den Empfänger. Im Shop [Vorschlag] schickt der Hub ihn an unseren Server, der sucht bei
+   Klaviyo das Profil (Get Profiles mit dem Filter _kx) und gibt die Mail, die gekauften Produkte (Placed Order) und die Reise aus dem
+   Profil zurück (reise_*). Die Bestellungen selbst kommen erst nach der Bestätigung aus Shopify. Die E-Mail steht nie im Link. _kx
+   verschwindet danach aus der Adresse, damit ein geteilter Link niemanden anmeldet [prüfen: erst, wenn Klaviyo.js ihn gelesen hat].
+   Eine weitergeleitete Mail meldet den Empfänger an, deshalb der Hinweis mit „Nicht du?“ und ohne Bestätigung keine Bestellungen. Im
+   Test-Hub meldet jeder Wert die Beispiel-Kundin an, mit einer Beispiel-Reise zum Set (Riva del Garda wie die Beispiel-Touren) ---------- */
 const BEISPIEL_MAIL = "lena@example.com";
 const beispielReise = () => ({ land: "it", ort: "Riva del Garda", abfahrt: plusTage(heute(), 23), tage: 14, fahrzeug: "auto", bikes: 2, produkt: "transport" });
 let ausMailFrisch = false;
@@ -3496,7 +3420,7 @@ function ausMailAnmelden() {
   if (!p.has("_kx")) return;
   p.delete("_kx");
   history.replaceState(null, "", `${location.pathname}${p.toString() ? "?" + p : ""}${location.hash}`);
-  kontoSetzen(BEISPIEL_MAIL, true);
+  kontoSetzen(BEISPIEL_MAIL, { ausMail: true, bestaetigt: !!KONTO && KONTO.mail === BEISPIEL_MAIL && KONTO.bestaetigt });
   if (reiseAusLink().status === "fehlt") history.replaceState(null, "", reiseLink(beispielReise()) + location.hash);
   ausMailFrisch = true;
 }
@@ -3505,7 +3429,7 @@ function ausMailHinweis() {
   const h = document.createElement("div");
   h.className = "mail-anmeldung";
   h.setAttribute("role", "status");
-  h.innerHTML = `<span class="ma-ikon">${ikon("i-haken")}</span><div><p><b>${ZUSTAND.name ? `Hallo ${esc(ZUSTAND.name)}, du bist angemeldet.` : "Du bist angemeldet."}</b> Über den Link aus deiner Mail, ganz ohne Code. <a href="#bestellungen">Deine Bestellungen</a> und <a href="#reiseplan">dein Reise-Plan</a> sind schon da.</p><p><button type="button" class="inline-link" data-nicht-ich>Nicht du? Abmelden</button></p><p class="demo-notiz">Test-Hub: Im Shop prüft unser Server den Wert _kx aus dem Link bei Klaviyo, die E-Mail steht nie im Link. Hier meldet jeder Wert die Beispiel-Kundin an.</p></div><button type="button" class="ma-zu" aria-label="Hinweis schließen">${ikon("i-x")}</button>`;
+  h.innerHTML = `<span class="ma-ikon">${ikon("i-haken")}</span><div><p><b>${ZUSTAND.name ? `Hallo ${esc(ZUSTAND.name)}, du bist angemeldet.` : "Du bist angemeldet."}</b> Über den Link aus deiner Mail, ganz ohne Code. Dein Guide und <a href="#reiseplan">dein Reise-Plan</a> sind schon da. Für deine Bestellungen bestätigst du einmal deine E-Mail.</p><p><button type="button" class="inline-link" data-nicht-ich>Nicht du? Abmelden</button></p><p class="demo-notiz">Test-Hub: Im Shop prüft unser Server den Wert _kx aus dem Link bei Klaviyo, die E-Mail steht nie im Link. Hier meldet jeder Wert die Beispiel-Kundin an.</p></div><button type="button" class="ma-zu" aria-label="Hinweis schließen">${ikon("i-x")}</button>`;
   h.addEventListener("click", e => {
     if (e.target.closest("[data-nicht-ich]")) { kontoAbmelden(); location.replace(`${location.pathname}#start`); }
     else if (e.target.closest(".ma-zu")) h.remove();
@@ -3514,12 +3438,13 @@ function ausMailHinweis() {
   document.body.append(h);
 }
 
-/* Anmelden wie im Kundenkonto von HiLo: E-Mail, dann der 6-stellige Code aus der Mail. fertig() läuft nach der Anmeldung */
-function anmeldenBauen(ziel, { titel, text, fertig, kopf: mitKopf = true, label = "" }) {
+/* Anmelden wie im Kundenkonto von HiLo: E-Mail, dann der 6-stellige Code aus der Mail. Danach gilt die Mail als bestätigt (Bestellungen
+   offen). mail: schon bekannte Mail, etwa aus dem Link von Klaviyo, steht vorausgefüllt drin (im Shop als login_hint). fertig() läuft danach */
+function anmeldenBauen(ziel, { titel, text, fertig, kopf: mitKopf = true, label = "", mail: bekannt = "" }) {
   const feld = document.createElement("div");
   feld.className = "konto-inhalt";
   ziel.replaceChildren(feld);
-  let mail = "";
+  let mail = bekannt;
   const kopf = () => (mitKopf ? `<div class="konto-kopf"><span class="erinnern-ikon">${ikon("i-mail")}</span><div><h2>${titel}</h2><p>${text}</p></div></div>` : "");
   const mailSchritt = () => {
     feld.innerHTML = `${kopf()}<form class="konto-form" data-konto-mail novalidate>${label ? `<p class="konto-label">${label}</p>` : ""}<div class="konto-zeile"><input type="email" name="mail" autocomplete="email" placeholder="deine@email.de" aria-label="E-Mail deiner Bestellung" value="${esc(mail)}"><button class="knopf" type="submit">Code anfordern</button></div><p class="konto-hinweis">Wie im Kundenkonto von HiLo bekommst du einen Code per Mail. Damit meldest du dich an und siehst deine Bestellungen.</p></form><p class="finder-fehler" role="alert"></p>`;
@@ -3539,7 +3464,7 @@ function anmeldenBauen(ziel, { titel, text, fertig, kopf: mitKopf = true, label 
       return;
     }
     if (!/^\d{6}$/.test(form.code.value.replace(/\s/g, ""))) { fehler.textContent = "Der Code hat 6 Ziffern. Du findest ihn in der Mail von HiLo."; form.code.focus(); return; }
-    kontoSetzen(mail);
+    kontoSetzen(mail, { ausMail: !!KONTO && KONTO.mail === mail && KONTO.ausMail, bestaetigt: true });
     fertig();
   });
   feld.addEventListener("click", e => { if (e.target.closest("[data-konto-zurueck]")) { mailSchritt(); $("input", feld).focus(); } });
@@ -3569,38 +3494,41 @@ function kontoZeigen() {
     return;
   }
   const plan = reiseAusLink().status === "ok" ? `<a class="knopf kauf" href="#reiseplan">Deinen Reise-Plan öffnen</a>` : po ? `<a class="knopf kauf" href="${esc(guideLink(po, "reise"))}">Reise-Plan erstellen</a>` : "";
-  /* Die neueste Bestellung, die noch nicht da ist, mit ihrem Stand; versendete zuerst, weil man ihren Weg verfolgen kann */
-  const offen = beispielBestellungen().filter(b => !b.sendung || imHubVerfolgbar(b)), neu = offen.find(b => b.sendung) || offen[0];
+  /* Mit bestätigter Mail die neueste Bestellung, die noch nicht versendet oder gerade erst versendet ist; versendete zuerst */
+  const offen = bestellungenOffen() ? beispielBestellungen().filter(b => !b.sendung || kuerzlichVersendet(b)) : [], neu = offen.find(b => b.sendung) || offen[0];
   const stand = neu ? ` <a class="inline-link" href="#${bestellId(neu)}">Deine Bestellung ${neu.name} ${STAND[standVon(neu)][2]}</a>.` : "";
   karte.innerHTML = `<div class="sk-text"><h2>Willkommen zurück</h2><p>Angemeldet als <b>${esc(KONTO.mail)}</b>${KONTO.ausMail ? " über den Link aus deiner Mail" : ""}.${stand}</p></div>
     <div class="sk-form"><div class="sk-knoepfe">${po ? `<a class="knopf" href="${esc(guideLink(po))}">Weiter zu deinem Guide</a>` : ""}${plan}<a class="knopf hell" href="#bestellungen">Meine Bestellungen</a><button type="button" class="inline-link" data-abmelden>Abmelden</button></div></div>`;
 }
 
+/* Anmeldung für die Bestellungen. Wer über den Link von Klaviyo schon erkannt ist, bestätigt nur einmal die eingetragene Mail */
+function bestellAnmeldung(ziel) {
+  const fertig = () => { kontoZeigen(); bestellungenZeigen(); };
+  anmeldenBauen(ziel, KONTO
+    ? { titel: "Bestätige einmal deine E-Mail", text: "Damit nur du deine Bestellungen siehst, bekommst du einmal einen Code per Mail. Danach bleibst du angemeldet.", mail: KONTO.mail, fertig }
+    : { titel: "Anmelden", text: "Mit deiner E-Mail und dem Code aus der Mail, wie im Kundenkonto von HiLo.", fertig });
+}
 /* Seite Meine Bestellungen: die Liste und, wenn eine Bestellung aufgerufen ist, deren Ansicht */
 function bestellungenZeigen() {
   const wer = $("[data-bestell-wer]"), feld = $("[data-bestellungen]"), z = ziel();
   if (z && z.classList.contains("bestell-detail")) bestellungZeigen(z);
-  if (!KONTO) {
-    wer.textContent = "Melde dich mit der E-Mail deiner Bestellung an. Dann siehst du alle Bestellungen mit dem Stand der Sendung und wechselst mit einem Klick zum passenden Guide.";
+  wer.innerHTML = KONTO
+    ? `Angemeldet als <b>${esc(KONTO.mail)}</b>${KONTO.ausMail ? " über den Link aus deiner Mail" : ""} · <button type="button" class="inline-link" data-abmelden>Abmelden</button>`
+    : "Melde dich mit der E-Mail deiner Bestellung an. Dann siehst du alle Bestellungen mit ihrem Versandstatus und wechselst mit einem Klick zum passenden Guide.";
+  if (!bestellungenOffen()) {
     const karte = document.createElement("section");
     karte.className = "konto-karte";
-    karte.setAttribute("aria-label", "Anmelden");
+    karte.setAttribute("aria-label", KONTO ? "E-Mail bestätigen" : "Anmelden");
     feld.replaceChildren(karte);
-    anmeldenBauen(karte, { titel: "Anmelden", text: "Mit deiner E-Mail und dem Code aus der Mail, wie im Kundenkonto von HiLo.", fertig: () => { kontoZeigen(); bestellungenZeigen(); } });
+    bestellAnmeldung(karte);
     return;
   }
-  wer.innerHTML = `Angemeldet als <b>${esc(KONTO.mail)}</b>${KONTO.ausMail ? " über den Link aus deiner Mail" : ""} · <button type="button" class="inline-link" data-abmelden>Abmelden</button>`;
   const zeile = po => {
     const p = PRODUKTE[po.produkt], variante = p.varianten[po.variante][2] || "";
     return `<li><span class="mini"><img src="${p.bild(po.variante)}" alt=""></span><span><b>${esc(p.name)}</b>${variante ? `<small>${esc(variante)}</small>` : ""}</span>${GUIDE[po.produkt] ? `<a class="knopf klein hell" href="${esc(guideLink(po))}">Zum Guide</a>` : ""}</li>`;
   };
-  const satz = b => {
-    const s = b.sendung, stand = standVon(b);
-    if (stand === "gepackt") return "HiLo packt deine Bestellung. Danach kommt die Versandbestätigung mit der Sendungsnummer.";
-    if (stand === "delivered") return `Mit ${b.versand} zugestellt ${amTag(s.ereignisse.delivered)}.`;
-    return `Mit ${b.versand} ${stand === "versendet" ? "versendet" : "unterwegs, versendet"} ${amTag(s.versendet)}.`;
-  };
-  const karte = b => `<li class="bestellung"><div class="bestell-oben"><p class="bestell-datum"><b>Bestellung ${b.name}</b><small>${tageBis(b.bestellt) === 0 ? "heute bestellt" : `bestellt am ${datumMitJahr(b.bestellt)}`}</small></p>${bestellMarke(b)}</div><p class="bestell-stand">${satz(b)}</p><ul class="bestell-posten">${b.posten.map(zeile).join("")}</ul><div class="bestell-fuss"><span>Gesamt <b class="zahl">${euro(bestellBetrag(b).gesamt)}</b></span><a class="knopf klein${imHubVerfolgbar(b) ? "" : " hell"}" href="#${bestellId(b)}">${imHubVerfolgbar(b) ? "Sendung verfolgen" : "Bestellung ansehen"}</a></div></li>`;
+  const satz = b => (b.sendung ? `Mit ${b.versand} versendet ${amTag(b.sendung.versendet)}.` : "Sobald das Paket unterwegs ist, kommt die Versandbestätigung mit der Sendungsnummer.");
+  const karte = b => `<li class="bestellung"><div class="bestell-oben"><p class="bestell-datum"><b>Bestellung ${b.name}</b><small>${tageBis(b.bestellt) === 0 ? "heute bestellt" : `bestellt am ${datumMitJahr(b.bestellt)}`}</small></p>${bestellMarke(b)}</div><p class="bestell-stand">${satz(b)}</p><ul class="bestell-posten">${b.posten.map(zeile).join("")}</ul><div class="bestell-fuss"><span>Gesamt <b class="zahl">${euro(bestellBetrag(b).gesamt)}</b></span><a class="knopf klein${kuerzlichVersendet(b) ? "" : " hell"}" href="#${bestellId(b)}">${kuerzlichVersendet(b) ? "Sendung verfolgen" : "Bestellung ansehen"}</a></div></li>`;
   /* Die Reise aus dem Profil steht über den Bestellungen (im Shop von Klaviyo, siehe ausMailAnmelden) */
   const r = reiseAusLink();
   const reise = r.status === "ok" ? `<a class="plan-offen" href="#reiseplan"><span class="erinnern-ikon">${ikon("i-koffer")}</span><span><small>Dein Reise-Plan</small><b>${esc(planWann(r.k))}</b></span><span class="knopf">Plan öffnen</span></a>` : "";
@@ -3609,33 +3537,27 @@ function bestellungenZeigen() {
 
 /* Lieferzeit laut HiLo je Lieferland, in Werktagen (hilosports.de/pages/versand-retouren) */
 const LIEFERZEIT = { DE: "2 bis 3", AT: "1 bis 2", CH: "2 bis 4" };
-/* Eine Bestellung: Kopf mit Stand, die Sendung in 4 Schritten wie Shopifys Bestellstatus, Artikel mit Betrag, Hilfe zur Bestellung.
+/* Eine Bestellung: Kopf mit Versandstatus, die Sendung mit „Bestellt“ und „Versendet“, Artikel mit Betrag, Hilfe zur Bestellung.
    Bestell- und Versandbestätigung stehen als eigene Schritte da, damit niemand die zweite Mail für eine doppelte Bestellung hält */
 function bestellungZeigen(ansicht) {
   const b = beispielBestellungen().find(x => bestellId(x) === ansicht.id), id = ansicht.id;
   const zurueck = `<a class="zurueck" href="#bestellungen">${ikon("i-zurueck")}<span>Alle Bestellungen</span></a>`;
-  if (!KONTO) {
-    ansicht.innerHTML = `${zurueck}<header class="bd-kopf"><div><h1 id="${id}-titel">Bestellung ${b.name}</h1><p>Melde dich an, dann siehst du hier den Stand deiner Sendung.</p></div></header><section class="konto-karte" aria-label="Anmelden"></section>`;
-    anmeldenBauen($(".konto-karte", ansicht), { titel: "Anmelden", text: "Mit deiner E-Mail und dem Code aus der Mail, wie im Kundenkonto von HiLo.", fertig: () => { kontoZeigen(); bestellungenZeigen(); } });
+  if (!bestellungenOffen()) {
+    ansicht.innerHTML = `${zurueck}<header class="bd-kopf"><div><h1 id="${id}-titel">Bestellung ${b.name}</h1><p>${KONTO ? "Bestätige einmal deine E-Mail, dann siehst du hier deine Bestellung." : "Melde dich an, dann siehst du hier deine Bestellung."}</p></div></header><section class="konto-karte" aria-label="${KONTO ? "E-Mail bestätigen" : "Anmelden"}"></section>`;
+    bestellAnmeldung($(".konto-karte", ansicht));
     return;
   }
-  const s = b.sendung, v = VERSAND[b.versand], ev = s ? s.ereignisse : {}, ohneVerlauf = !!s && !v.verlauf, betrag = bestellBetrag(b);
+  const s = b.sendung, v = VERSAND[b.versand], betrag = bestellBetrag(b);
   const schritte = [
     { titel: "Bestellt", tag: b.bestellt, text: "Die Bestellbestätigung kam per Mail." },
-    { titel: "Versendet", tag: s && s.versendet, text: s ? "Mit der Versandbestätigung kamen Sendungsnummer und Rechnung." : "Ist das Paket unterwegs, kommt die Versandbestätigung mit Sendungsnummer und Rechnung." },
-    { titel: "In Zustellung", tag: ev.out_for_delivery },
-    { titel: "Zugestellt", tag: ev.delivered }
+    { titel: "Versendet", tag: s && s.versendet, text: s ? "Mit der Versandbestätigung kamen Sendungsnummer und Rechnung." : "Ist das Paket unterwegs, kommt die Versandbestätigung mit Sendungsnummer und Rechnung." }
   ];
-  const jetzt = schritte.reduce((j, x, i) => (x.tag ? i : j), 0);
-  const schritt = (x, i) => {
-    const unbekannt = ohneVerlauf && i > 1;
-    return `<li class="${[x.tag && "fertig", i === jetzt && "jetzt", unbekannt && "unbekannt"].filter(Boolean).join(" ")}"><span class="sendung-punkt">${x.tag ? ikon("i-haken") : ""}</span><b>${x.titel}</b>${x.tag ? `<small>${tagText(x.tag)}</small>` : unbekannt ? `<small>Stand bei ${b.versand}</small>` : ""}${x.text ? `<p>${x.text}</p>` : ""}</li>`;
-  };
-  /* Den Link zum Versanddienst gibt es, solange das Paket unterwegs sein kann; ohne Verlauf ist er der Weg zum Stand */
-  const aktuell = !!s && !ev.delivered && tageBis(s.versendet) > -30;
+  const schritt = (x, i) => `<li class="${[x.tag && "fertig", i === (s ? 1 : 0) && "jetzt"].filter(Boolean).join(" ")}"><span class="sendung-punkt">${x.tag ? ikon("i-haken") : ""}</span><b>${x.titel}</b>${x.tag ? `<small>${tagText(x.tag)}</small>` : ""}<p>${x.text}</p></li>`;
+  /* Wo das Paket gerade ist, zeigen der Versanddienst und bei DHL und GLS HiLos Kundenkonto; nach 30 Tagen bleibt die Sendungsnummer */
+  const aktuell = sendungAktuell(b);
   const lieferzeit = `HiLo liefert ${LIEFERLAND[b.land]} in ${LIEFERZEIT[b.land]} Werktagen`;
   const info = !s ? `<p class="sendung-info">Versand mit <b>${b.versand}</b>. ${lieferzeit}, „bestellst du vor 10 Uhr, versenden wir noch am selben Werktag“.</p>`
-    : `<p class="sendung-info">${b.versand}, Sendungsnummer <b class="zahl">${s.nummer}</b>.${!aktuell ? "" : ohneVerlauf ? ` Den Stand der Zustellung zeigt ${b.versand} auf der eigenen Seite.` : ` ${lieferzeit}.`}</p>${aktuell ? `<div class="knopf-reihe"><a class="knopf${ohneVerlauf ? "" : " hell"}" href="${esc(v.link(s.nummer))}" target="_blank" rel="noopener">Sendung bei ${b.versand} ${ohneVerlauf ? "verfolgen" : "ansehen"}${ikon("i-extern")}</a></div>` : ""}`;
+    : `<p class="sendung-info">${b.versand}, Sendungsnummer <b class="zahl">${s.nummer}</b>.${aktuell ? ` Wo dein Paket gerade ist, siehst du bei ${b.versand}${v.kontoStand ? " und in deinem Kundenkonto bei HiLo" : ""}.` : ""}</p>${aktuell ? `<div class="knopf-reihe"><a class="knopf" href="${esc(v.link(s.nummer))}" target="_blank" rel="noopener">Sendung bei ${b.versand} verfolgen${ikon("i-extern")}</a>${v.kontoStand ? `<a class="knopf hell" href="${KUNDENKONTO}" target="_blank" rel="noopener">Lieferstand im Kundenkonto${ikon("i-extern")}</a>` : ""}</div>` : ""}`;
   const posten = betrag.zeilen.map(({ po, summe }) => {
     const p = PRODUKTE[po.produkt], variante = p.varianten[po.variante][2];
     return `<li><span class="mini"><img src="${p.bild(po.variante)}" alt=""></span><span><b>${esc(p.name)}</b><small>${variante ? `${esc(variante)}, ` : ""}Menge ${po.menge}</small>${GUIDE[po.produkt] ? `<a class="text-link" href="${esc(guideLink(po))}">Zum Guide${ikon("i-weiter")}</a>` : ""}</span><span class="zahl">${euro(summe)}</span></li>`;
@@ -3650,14 +3572,14 @@ function bestellungZeigen(ansicht) {
     const mail = `mailto:info@hilosports.de?subject=${encodeURIComponent(`Bestellung ${b.name} ändern oder stornieren`)}&body=${encodeURIComponent(`Hallo HiLo-Team,\n\nes geht um meine Bestellung ${b.name}. Ich möchte Folgendes ändern oder stornieren:\n\n\nViele Grüße`)}`;
     hilfe.push(`<a class="hilfe-zeile" href="${esc(mail)}"><span class="ikon">${ikon("i-mail")}</span><span><b>Ändern oder stornieren?</b><small>Schreib am besten gleich. Ob es noch geht, sagt dir das Team.</small></span>${ikon("i-weiter")}</a>`);
   }
-  hilfe.push(wa(!s ? "Frage zur Bestellung" : aktuell ? "Frage zur Lieferung" : "Etwas fehlt oder ist beschädigt?", `Hallo HiLo-Team, es geht um meine Bestellung ${b.name}: `));
+  hilfe.push(wa(s && aktuell ? "Problem mit der Lieferung?" : "Frage zur Bestellung", `Hallo HiLo-Team, es geht um meine Bestellung ${b.name}: `));
   const frist = rueckgabeFrist(b);
   if (frist && RETOURE[b.land]) hilfe.push(`<a class="hilfe-zeile" href="${RETOURE[b.land]}" target="_blank" rel="noopener"><span class="ikon">${ikon("i-retoure")}</span><span><b>Zurücksenden</b><small>Kostenloses Rücksendelabel im Retourenportal, ${frist}</small></span>${ikon("i-extern")}</a>`);
   ansicht.innerHTML = `${zurueck}<header class="bd-kopf"><div><h1 id="${id}-titel">Bestellung ${b.name}</h1><p>${tageBis(b.bestellt) === 0 ? "Heute bestellt" : `Bestellt am ${datumMitJahr(b.bestellt)}`}, Lieferung ${LIEFERLAND[b.land]}</p></div>${bestellMarke(b)}</header>
     <section class="block" aria-labelledby="${id}-sendung"><h2 id="${id}-sendung">Sendung</h2><ol class="sendung-schritte">${schritte.map(schritt).join("")}</ol>${info}</section>
     <section class="block" aria-labelledby="${id}-artikel"><h2 id="${id}-artikel">${b.posten.length > 1 ? "Deine Artikel" : "Dein Artikel"}</h2><ul class="bestell-posten">${posten}</ul>${summe}<p class="hinweis">${ikon("i-info")}<span>${rechnung}</span></p><div class="knopf-reihe"><a class="knopf hell kauf-zweit" href="${esc(nochmal)}">Nochmal bestellen</a></div></section>
     <section class="block" aria-labelledby="${id}-hilfe"><h2 id="${id}-hilfe">Hilfe zu dieser Bestellung</h2><div class="hilfe-liste">${hilfe.join("")}</div></section>
-    <p class="demo-notiz">Test-Hub: Beispiel-Bestellung. Im Shop kommen Nummer, Artikel, Beträge, Versanddienst, Sendungsnummer und Link aus Shopify. Den Stand bis „Zugestellt“ gibt Shopify nur über das Kundenkonto oder einen eigenen Server weiter, und nur bei Versanddiensten wie DHL und GLS. Die Sendungsnummern sind Beispiele, DHL und DPD finden sie nicht.</p>`;
+    <p class="demo-notiz">Test-Hub: Beispiel-Bestellung. Im Shop kommen Nummer, Artikel, Beträge, Versandstatus, Versanddienst, Sendungsnummer und Link aus Shopify. Wo das Paket gerade ist, zeigen der Versanddienst und bei DHL und GLS HiLos Kundenkonto. Die Sendungsnummern sind Beispiele, DHL und DPD finden sie nicht.</p>`;
 }
 /* Je Bestellung eine Ansicht, beim Start angelegt wie die Artikel-Seiten, damit #bestellung-… schon beim ersten Laden trifft. Den
    Inhalt schreibt bestellungZeigen bei jedem Aufruf neu, die Sektion selbst bleibt (sonst verliert :target sie) */
@@ -3670,10 +3592,10 @@ function bestellAnsichtenBauen() {
     return s;
   }));
 }
-/* Auf der Ansicht einer Bestellung (angemeldet) die Bestellung, sonst null: Mail und WhatsApp an das Team nennen dann ihre Nummer */
+/* Auf der Ansicht einer Bestellung (Mail bestätigt) die Bestellung, sonst null: Mail und WhatsApp an das Team nennen dann ihre Nummer */
 function bestellungJetzt() {
   const z = ziel();
-  return KONTO && z && z.classList.contains("bestell-detail") ? beispielBestellungen().find(b => bestellId(b) === z.id) || null : null;
+  return bestellungenOffen() && z && z.classList.contains("bestell-detail") ? beispielBestellungen().find(b => bestellId(b) === z.id) || null : null;
 }
 
 function kontoBauen() {
@@ -3981,7 +3903,7 @@ function tourenZeigen(f, daten, art, ortName, laenge) {
     li.className = "tour" + (hatOrt ? "" : " ohne-ort");
     li.tabIndex = 0;
     const chips = [t.strecke ? `<span class="mit-strecke">${ikon("i-route")}${genau(t) ? "Strecke auf der Karte" : "Ungefähre Strecke"}</span>` : "", t.km ? `<span>${ikon("i-route")}${kmText(t.km)}</span>` : "", t.hoehenmeter != null ? `<span>${t.hoehenmeter} Höhenmeter</span>` : "", `<span>${t.rundtour ? "Rundtour" : "Streckentour"}</span>`].join("");
-    li.innerHTML = `<span class="nr">${nr}</span><div><h3>${esc(t.name)}</h3><p class="tour-chips">${chips}</p>${t.start ? `<p class="tour-start">Start: ${esc(t.start)}</p>` : ""}<p>${esc(t.beschreibung)}</p>${t.untergrund ? `<p class="untergrund">Untergrund: ${esc(t.untergrund)}</p>` : ""}<p class="tour-aktionen"><a class="tour-quelle" href="${esc(t.quelle_url)}" target="_blank" rel="noopener">Zur Tour bei ${esc(t.quelle_name || new URL(t.quelle_url).hostname)}${ikon("i-extern")}</a>${handyKnopf(nr)}</p></div>`;
+    li.innerHTML = `<span class="nr">${nr}</span><div><h3>${esc(t.name)}</h3><p class="tour-chips">${chips}</p>${t.start ? `<p class="tour-start">Start: ${esc(t.start)}</p>` : ""}<p>${esc(t.beschreibung)}</p>${t.highlight ? `<p class="tour-highlight">${ikon("i-stern")}<span><b>Highlight: ${esc(t.highlight.name)}</b>${esc(t.highlight.text)}</span></p>` : ""}${t.untergrund ? `<p class="untergrund">Untergrund: ${esc(t.untergrund)}</p>` : ""}<p class="tour-aktionen"><a class="tour-quelle" href="${esc(t.quelle_url)}" target="_blank" rel="noopener">Zur Tour bei ${esc(t.quelle_name || new URL(t.quelle_url).hostname)}${ikon("i-extern")}</a>${handyKnopf(nr)}</p></div>`;
     liste.append(li);
     if (hatOrt) {
       const m = L.marker([t.start_lat, t.start_lon], { icon: pinIcon(nr), title: t.name }).addTo(f.ebene);
@@ -4042,10 +3964,13 @@ function tourAktiv(f, nr, zentrieren) {
   f.marker.forEach((m, i) => { if (m) (i === nr ? m.setIcon(pinIcon(i, "aktiv")).addTo(f.ebene) : m.remove()); });
   f.linien.forEach(l => l?.remove());
   const quelle = esc(t.quelle_name || new URL(t.quelle_url).hostname), seite = `<a href="${esc(t.quelle_url)}" target="_blank" rel="noopener">die Tourenseite</a>`;
+  /* Das Highlight als Stern, nur mit Punkt (den gibt es nur nah an der Strecke, chat/touren.js) */
+  const h = t.highlight, stern = h && Number.isFinite(h.lat) && Number.isFinite(h.lon) ? L.marker([h.lat, h.lon], { icon: pinIcon(ikon("i-stern"), "highlight"), title: `Highlight: ${h.name}` }) : null;
+  const sternText = stern ? ` Der Stern zeigt das Highlight: ${esc(h.name)}.` : "";
   if (t.strecke && t.strecke.length > 1) {
-    f.streckeEbene = L.featureGroup([L.polyline(t.strecke, { color: "#fff", weight: 9, opacity: .9 }), L.polyline(t.strecke, { color: "#c8102e", weight: 5, dashArray: genau(t) ? null : "10 8" })]).addTo(f.karte);
+    f.streckeEbene = L.featureGroup([L.polyline(t.strecke, { color: "#fff", weight: 9, opacity: .9 }), L.polyline(t.strecke, { color: "#c8102e", weight: 5, dashArray: genau(t) ? null : "10 8" }), ...(stern ? [stern] : [])]).addTo(f.karte);
     f.karte.fitBounds(f.streckeEbene.getBounds(), { padding: [36, 36], maxZoom: 15 });
-    hinweis.innerHTML = genau(t) ? `${esc(t.name)}: Strecke von ${quelle}${handyKnopf(nr)}` : `${esc(t.name)}: ungefährer Verlauf nach der Beschreibung bei ${quelle}. Die genaue Strecke zeigt ${seite}.${handyKnopf(nr)}`;
+    hinweis.innerHTML = genau(t) ? `${esc(t.name)}: Strecke von ${quelle}.${sternText}${handyKnopf(nr)}` : `${esc(t.name)}: ungefährer Verlauf nach der Beschreibung bei ${quelle}. Die genaue Strecke zeigt ${seite}.${sternText}${handyKnopf(nr)}`;
   } else {
     if (f.marker[nr]) f.karte.setView(f.marker[nr].getLatLng(), 13);
     hinweis.innerHTML = `Von ${quelle} ließ sich für diese Tour keine Strecke laden. Den ganzen Verlauf zeigt ${seite}.${handyKnopf(nr)}`;
@@ -4280,6 +4205,7 @@ function seiteWechseln(ersterAufruf) {
     /* Sprungmarke wie #rp-touren: erst nach dem Zeichnen an die Stelle */
     if (reiseSeiteZeigen() && z && z !== seite) z.scrollIntoView();
   }
+  $("[data-demo-plan]").hidden = !(seite.id === "reiseplan" && planJetzt);
   if (seite.id === "bestellungen") bestellungenZeigen();
   planHinweisSetzen();
   navMarkieren();
@@ -4298,7 +4224,7 @@ function demoBauen() {
   druecken("data-demo-name", ZUSTAND.name);
   $(".demo-leiste").addEventListener("click", e => {
     const b = e.target.closest("button");
-    if (!b) return;
+    if (!b || "demoPlanMails" in b.dataset) return; /* die Mail-Vorschau öffnet reiseSeiteBauen */
     if ("demoMail" in b.dataset) {
       /* Wie der Klick in Mail 1 („Danke! Dein Guide zu deinem Set“, Ziel Überblick): vorher abgemeldet, im Link Farbe, Vorname und _kx */
       kontoAbmelden();
