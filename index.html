@@ -77,53 +77,62 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .vl-link svg { width: 12px; height: 12px; }
 .vl-link:hover { background: var(--blau-hell); }
 
-/* Startseite: beide Produkte zur Auswahl */
-.start { grid-template-rows: auto auto 1fr auto; background: linear-gradient(180deg, #fff 45%, var(--flaeche)); }
-.start-logo { height: 46px; width: auto; margin: 26px 0 0 38px; }
-.start-mitte { align-self: center; width: 100%; max-width: 780px; margin: 0 auto; padding: 24px 24px 56px; text-align: center; }
-.start h1 { margin-top: 4px; font-size: 42px; }
-.hub-unter { max-width: 560px; margin: 12px auto 0; font-size: 19px; color: var(--text-2); text-wrap: balance; }
-.produkt-wahl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 720px; margin: 32px auto 0; text-align: left; }
-.wahl { display: grid; grid-template-columns: 96px minmax(0, 1fr) 18px; gap: 16px; align-items: center; padding: 14px 18px 14px 14px; background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px var(--linie); transition: box-shadow .15s; }
-.wahl:hover { box-shadow: 0 0 0 1.5px var(--navy); }
-.wahl-bild { width: 96px; height: 96px; border-radius: 8px; background: var(--flaeche); overflow: hidden; }
-.wahl-bild img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
-.wahl b { display: block; font-size: 19px; line-height: 1.2; color: var(--navy); }
-.wahl small { display: block; margin-top: 4px; font-size: 15.5px; line-height: 1.4; color: var(--muted); }
-.wahl > svg { width: 18px; height: 18px; color: var(--blau); }
-.wahl-hinweis { margin-top: 18px; font-size: 15.5px; color: var(--muted); }
-/* Startseite: oben groß die Anmeldung mit der E-Mail der Bestellung (Navy links, rechts das Formular), darunter die Vorteile als
-   Handy-Bilder, dann „oder ohne Anmeldung“ die Produkte aus dem Katalog */
-.start-konto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: 880px; margin: 30px auto 0; border-radius: 20px; background: var(--navy); color: #fff; text-align: left; overflow: hidden; box-shadow: 0 24px 48px -30px rgba(22, 35, 46, .6); }
-.sk-text { padding: 30px 30px 28px; }
-.sk-text h2 { font-size: 28px; color: #fff; }
-.sk-text > p { margin-top: 8px; color: rgba(255, 255, 255, .82); }
-.sk-text > p b { color: #fff; }
-/* Die 4 Vorteile als Handy-Bilder wie im App Store (Niklas am 25.11., Vorbild Snocks App): je Karte der Nutzen, darunter wie der
-   Hub ihn liefert, und ein echtes Bild aus dem Hub im Handy, das unten aus der Karte ragt. Breiter als die Mitte der Startseite,
-   die Zeilen der 4 Karten liegen auf einer Linie (subgrid), am Handy zum Wischen */
-.start-galerie { --sg-breite: min(1120px, calc(100vw - 120px)); width: var(--sg-breite); margin: 56px 0 0 calc((100% - var(--sg-breite)) / 2); text-align: left; }
-.sg-liste { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto 290px; column-gap: 16px; }
-.sg-liste:focus-visible { outline: 3px solid var(--blau); outline-offset: 4px; border-radius: 20px; }
-.sg-karte { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; padding: 24px 22px 0; border-radius: 20px; background: var(--blau-hell); overflow: hidden; }
-.sg-karte h3 { font-size: 23px; line-height: 1.12; }
-.sg-karte > p { margin: 8px 0 20px; font-size: 16px; line-height: 1.4; color: var(--text-2); }
+/* Startseite (Niklas am 04.12.: „finde die startseite noch sehr AI-lastig, und vor allem viel zu viel white space. Gerne mal alles
+   bisschen breiter und schiönr designen“): gebaut wie hilosports.de, linksbündig bis 1440 px Breite, ohne senkrechtes Zentrieren.
+   Oben die Kopfzeile mit Logo, WhatsApp und „Frag das Team“, darunter ein Navy-Band mit Begrüßung, Anmeldung und einem Foto von
+   HiLo, dann die 4 Vorteile als Handy-Bilder und auf grauer Fläche ohne Anmeldung die beiden Produkte */
+.start { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto auto 1fr; background: #fff; }
+.start > * { min-width: 0; }
+.start-breite { width: 100%; max-width: 1536px; margin-inline: auto; padding-inline: 48px; }
+.start-kopf { display: flex; align-items: center; padding-block: 14px; }
+.start-logo { width: auto; height: 46px; margin-right: auto; }
+.start-held { background: var(--navy); color: #fff; }
+.sh-raster { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(360px, 420px) minmax(0, .75fr); gap: 40px; align-items: center; padding-block: 40px; }
+.sh-text .oberzeile { color: #9cc6ea; }
+.start h1 { margin-top: 2px; font-size: 50px; line-height: 1.04; color: #fff; }
+.hub-unter { max-width: 32em; margin-top: 14px; font-size: 19px; line-height: 1.45; color: rgba(255, 255, 255, .82); }
+.start-konto { padding: 24px 26px; border-radius: 8px; background: #fff; color: var(--text); }
+.sk-text h2 { font-size: 24px; }
+.sk-text > p { margin-top: 6px; color: var(--text-2); }
+.sk-text > p b { color: var(--navy); }
+.sh-bild { position: relative; align-self: stretch; min-height: 320px; border-radius: 8px; overflow: hidden; }
+.sh-bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.start-abschnitt { font-size: 30px; }
+/* Die 4 Vorteile als Handy-Bilder wie im App Store (Niklas am 25.11., Vorbild Snocks App), gestaltet wie die Kacheln im Shop: oben
+   auf grauer Fläche ein Handy mit einem echten Bild aus dem Hub, unten abgeschnitten, darunter der Nutzen und wie der Hub ihn
+   liefert. Die Zeilen der 4 Karten liegen auf einer Linie (subgrid), am Handy zum Wischen */
+.start-galerie { padding-block: 44px 48px; }
+.sg-liste { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 300px auto auto; column-gap: 20px; margin-top: 20px; }
+.sg-liste:focus-visible { outline: 3px solid var(--blau); outline-offset: 4px; border-radius: 8px; }
+.sg-karte { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; border: 1px solid var(--linie); border-radius: 8px; background: #fff; overflow: hidden; }
+.sg-buehne { display: flex; justify-content: center; padding-top: 26px; background: var(--flaeche); overflow: hidden; }
+.sg-buehne .sg-handy { width: max(64%, 200px); max-width: 92%; } /* um 200 px breit, darunter rutscht die Statusleiste unter die Insel */
+.sg-karte h3 { padding: 18px 20px 0; font-size: 22px; line-height: 1.15; }
+.sg-karte > p { padding: 6px 20px 20px; font-size: 16px; line-height: 1.4; color: var(--text-2); }
 .sg-handy { align-self: start; justify-self: center; width: 82%; padding: 7px; border-radius: 34px; background: var(--navy); }
 .sg-schirm { position: relative; aspect-ratio: 390 / 844; border-radius: 27px; background: #fff; overflow: hidden; } /* ganzes Handy, die Karte schneidet unten ab */
 .sg-schirm::before { content: ""; position: absolute; top: 7px; left: 50%; width: 30%; height: 17px; border-radius: 10px; background: var(--navy); transform: translateX(-50%); }
 .sg-status { display: flex; align-items: center; justify-content: space-between; height: 31px; padding: 1px 16px 0 24px; font-size: 12.5px; font-weight: 700; color: var(--navy); }
 .sg-status svg { width: 52px; height: 11px; }
 .sg-schirm img { width: 100%; height: auto; }
-.sk-form { display: grid; align-content: center; padding: 30px; background: #fff; color: var(--text); }
+.sk-form { margin-top: 18px; }
 .sk-form .konto-zeile input { flex-basis: 100%; }
 .sk-form .konto-zeile .knopf { flex: 1 1 100%; }
 .konto-label { font-size: 17px; font-weight: 700; color: var(--navy); }
 .sk-knoepfe { display: grid; gap: 10px; }
 .sk-knoepfe .inline-link { justify-self: center; margin-top: 4px; }
-.start-oder { display: flex; align-items: center; gap: 14px; max-width: 720px; margin: 34px auto 0; font-size: 15px; font-weight: 600; color: var(--muted); }
-.start-oder::before, .start-oder::after { content: ""; flex: 1; border-top: 1px solid var(--linie); }
-.katalog-titel { margin-top: 14px; font-size: 22px; }
-.start .produkt-wahl { margin-top: 16px; }
+/* Ohne Anmeldung: die beiden Produkte breit nebeneinander auf grauer Fläche */
+.start-katalog { padding-block: 36px 44px; background: var(--flaeche); }
+.katalog-kopf { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; }
+.produkt-wahl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 18px; }
+.wahl { display: grid; grid-template-columns: 128px minmax(0, 1fr) 18px; gap: 20px; align-items: center; padding: 16px 22px 16px 16px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px var(--linie); transition: box-shadow .15s; }
+.wahl:hover { box-shadow: 0 0 0 1.5px var(--navy); }
+.wahl-bild { width: 128px; height: 128px; border-radius: 6px; background: var(--flaeche); overflow: hidden; }
+.wahl-bild img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.wahl b { display: block; font-size: 22px; line-height: 1.15; color: var(--navy); }
+.wahl small { display: block; margin-top: 6px; font-size: 16px; line-height: 1.4; color: var(--muted); }
+.wahl > svg { width: 18px; height: 18px; color: var(--blau); }
+.wahl-hinweis { font-size: 15.5px; color: var(--muted); }
 .konto-karte { max-width: 720px; margin: 22px auto 0; padding: 20px 22px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--linie); text-align: left; }
 .konto-inhalt { display: grid; gap: 14px; }
 .konto-kopf { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; align-items: start; }
@@ -136,7 +145,7 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .konto-zeile input:focus { border-color: var(--blau); outline: 0; box-shadow: 0 0 0 3px rgba(14, 111, 184, .18); }
 .konto-hinweis { font-size: 15px; color: var(--muted); }
 .konto-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
-.start-recht { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; padding: 0 20px 24px; font-size: 14px; color: var(--leise); }
+.start-recht { display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-end; justify-content: center; gap: 4px 16px; padding: 18px 20px 22px; background: var(--flaeche); font-size: 14px; color: var(--leise); }
 
 /* Produktseite: links die Kapitel, rechts immer nur ein Kapitel */
 .produkt { grid-template-columns: 276px minmax(0, 1fr); }
@@ -213,11 +222,11 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .dialog.wa-dialog { position: relative; display: none; grid-template-columns: minmax(0, 1fr) 300px; width: min(820px, calc(100vw - 32px)); background: #fff; }
 .dialog.wa-dialog[open] { display: grid; }
 .wa-dialog > .dialog-zu { position: absolute; top: 16px; right: 16px; z-index: 1; }
-.wa-text { padding: 30px 30px 28px; }
+.wa-dialog .wa-text { padding: 30px 30px 28px; }
 .wa-marke { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: #0e7569; }
 .wa-marke .wa-logo { width: 34px; height: 34px; }
 .wa-marke .wa-logo svg { width: 20px; height: 20px; }
-.wa-text h2 { margin-top: 14px; font-size: 32px; }
+.wa-dialog .wa-text h2 { margin-top: 14px; font-size: 32px; }
 .wa-unter { margin-top: 8px; font-size: 17px; color: var(--text-2); }
 .wa-schritte { display: grid; gap: 12px; margin-top: 20px; list-style: none; counter-reset: wa; }
 .wa-schritte li { display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 12px; counter-increment: wa; }
@@ -226,7 +235,7 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .wa-schritte span { font-size: 15.5px; color: var(--text-2); }
 .wa-los { width: 100%; margin-top: 22px; }
 .wa-klein { margin-top: 10px; font-size: 14px; color: var(--muted); }
-.wa-text .demo-notiz { margin-top: 14px; }
+.wa-dialog .wa-text .demo-notiz { margin-top: 14px; }
 .wa-buehne { display: flex; align-items: center; justify-content: center; padding: 64px 28px 28px; background: linear-gradient(160deg, #e9f9ef, #d3f1df); }
 .wa-handy { width: 100%; }
 .wa-handy .sg-schirm { display: flex; flex-direction: column; background: #efe7de; }
@@ -889,8 +898,6 @@ details > div { max-width: 72ch; padding: 0 0 16px; font-size: 16.5px; color: va
 .mini { display: block; width: 44px; height: 44px; border-radius: 6px; background: var(--flaeche); overflow: hidden; }
 .mini img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .weg { padding: 0; border: 0; background: none; color: var(--blau-tief); text-decoration: underline; font-size: 15px; cursor: pointer; }
-/* Auf der Startseite steht die Auswahl mittig wie der Inhalt */
-.start .auswahl-zeile, .start .auswahl-liste { max-width: 780px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
 
 /* Dialog: Team von HiLo */
 .dialog { width: min(560px, calc(100vw - 32px)); max-height: 90vh; margin: auto; padding: 0; border: 0; border-radius: 16px; background: #fff; color: var(--text); box-shadow: 0 30px 60px -24px rgba(22, 35, 46, .5); overflow: auto; }
@@ -1087,6 +1094,8 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .hilfe-liste.quer .hilfe-zeile { border-bottom: 1px solid var(--linie-hell); }
   .hilfe-liste.quer .hilfe-zeile:last-child { border-bottom: 0; }
   .held { grid-template-columns: minmax(0, 1fr) 200px; }
+  .sh-raster { grid-template-columns: minmax(0, 1fr) minmax(340px, 420px); }
+  .sh-bild { display: none; }
 }
 /* Handy: Kopfzeile mit Produkt und Vorteil, Bereiche unten als Leiste */
 @media (max-width: 999px) {
@@ -1103,23 +1112,26 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .vl-ikon svg { width: 15px; height: 15px; }
   .vorteil-leiste .lang { display: none; }
   .vl-link { height: 32px; padding: 0 11px 0 13px; font-size: 14.5px; }
-  .start-logo { height: 38px; margin: 18px 0 0 18px; }
-  .start-mitte { align-self: start; padding: 22px 18px 40px; }
-  .start h1 { font-size: 31px; }
+  .start-breite { padding-inline: 18px; }
+  .start-kopf { padding-block: 10px; }
+  .start-logo { height: 38px; }
+  .sh-raster { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 24px; }
+  .start h1 { font-size: 32px; }
   .hub-unter { font-size: 17px; }
-  .produkt-wahl { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
-  .wahl { grid-template-columns: 84px minmax(0, 1fr) 18px; }
-  .wahl-bild { width: 84px; height: 84px; }
-  .start-konto { grid-template-columns: minmax(0, 1fr); margin-top: 22px; border-radius: 16px; }
-  .sk-text { padding: 22px 18px 20px; }
-  .sk-text h2 { font-size: 24px; }
-  .start-galerie { width: auto; margin: 32px -18px 0; }
-  .sg-liste { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(76%, 300px); grid-template-rows: auto auto 340px; column-gap: 12px; padding: 0 18px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 18px; scrollbar-width: none; }
+  .start-konto { padding: 20px 18px; }
+  .sk-text h2 { font-size: 22px; }
+  .start-abschnitt { font-size: 24px; }
+  .start-galerie { padding-block: 28px 32px; }
+  .sg-liste { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(76%, 290px); grid-template-rows: 270px auto auto; column-gap: 12px; margin: 16px -18px 0; padding: 0 18px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 18px; scrollbar-width: none; }
   .sg-liste::-webkit-scrollbar { display: none; }
-  .sg-karte { padding: 20px 18px 0; border-radius: 18px; scroll-snap-align: start; }
-  .sg-karte h3 { font-size: 22px; }
-  .sk-form { padding: 20px 18px 22px; }
-  .katalog-titel { font-size: 20px; }
+  .sg-karte { scroll-snap-align: start; }
+  .sg-karte h3 { font-size: 21px; }
+  .start-katalog { padding-block: 26px 30px; }
+  .produkt-wahl { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 14px; }
+  .wahl { grid-template-columns: 88px minmax(0, 1fr) 18px; gap: 14px; padding: 12px 16px 12px 12px; }
+  .wahl-bild { width: 88px; height: 88px; }
+  .wahl b { font-size: 19px; }
+  .wahl small { font-size: 15px; }
   .plan-kopf { display: none; }
   .plan-banner { grid-template-columns: 46px minmax(0, 1fr); padding: 14px 16px; }
   .plan-banner .knopf { grid-column: 1 / -1; width: 100%; }
@@ -1297,8 +1309,8 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .dialog-inhalt { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
   .dialog.mail-vorschau, .dialog.handy-dialog, .dialog.wa-dialog { width: 100vw; }
   .dialog.wa-dialog[open] { grid-template-columns: minmax(0, 1fr); }
-  .wa-text { padding: 24px 20px calc(22px + env(safe-area-inset-bottom)); }
-  .wa-text h2 { font-size: 27px; padding-right: 40px; }
+  .wa-dialog .wa-text { padding: 24px 20px calc(22px + env(safe-area-inset-bottom)); }
+  .wa-dialog .wa-text h2 { font-size: 27px; padding-right: 40px; }
   .wa-buehne { order: 2; padding: 18px 20px 0; }
   .wa-handy { width: min(240px, 70vw); }
   .artikel-cta .knopf { width: 100%; }
@@ -1423,25 +1435,38 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
     <span class="vl-ikon"><svg aria-hidden="true"><use href="#i-etikett"/></svg></span>
     <p><b>Dauerhaft 10&nbsp;% auf Zubehör</b><span class="lang"> für dich als HiLo-Kunde. Der Code <span class="vl-code" data-code>HILO10</span> steckt schon in jedem Kassenlink.</span></p>
   </div>
-  <img class="start-logo" src="bilder/logo.webp" alt="HiLo sports" width="107" height="68">
-  <div class="start-mitte">
-    <p class="oberzeile" data-gruss hidden></p>
-    <h1 id="start-titel">Schön, dass du mit HiLo unterwegs bist</h1>
-    <p class="hub-unter">Dein Guide zu deinem Produkt: die Anleitung von HiLo, Touren für dich, dein E-Bike-Reiseplan und alles, was dazu passt.</p>
-    <section class="start-konto" aria-label="Mit deiner Bestellung starten" data-konto-start></section>
-    <section class="start-galerie" aria-labelledby="galerie-titel">
-      <h2 class="versteckt" id="galerie-titel">Das steckt in deinem Guide</h2>
-      <ul class="sg-liste" data-start-galerie tabindex="0" aria-label="Das steckt in deinem Guide"></ul>
-    </section>
-    <p class="start-oder"><span>oder ohne Anmeldung</span></p>
-    <h2 class="katalog-titel">Wähle dein Produkt aus dem Katalog</h2>
-    <div class="produkt-wahl">
-      <a class="wahl" href="#sattel"><span class="wahl-bild"><img src="bilder/sattel-trekking.webp" alt="" data-bild-sattel></span><span><b>KOMFORO™ Fahrradsattel</b><small>Einstellen, Reise-Plan, Touren in deiner Nähe</small></span><svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
-      <a class="wahl" href="#transport"><span class="wahl-bild"><img src="bilder/transport-set-blau.webp" alt="" data-bild-set></span><span><b>E-Bike Transportschutz-Set</b><small>Anlegen mit Videos, Reise-Plan, Touren finden</small></span><svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
+  <header class="start-kopf start-breite">
+    <img class="start-logo" src="bilder/logo.webp" alt="HiLo sports" width="107" height="68">
+    <a class="wa-kopf" href="https://wa.me/4367812516280" data-whatsapp target="_blank" rel="noopener" aria-label="HiLo auf WhatsApp schreiben"><span class="wa-logo"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="wa-text">WhatsApp</span></a>
+    <button class="team-knopf" type="button" data-team><span class="blase"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>Frag das Team</button>
+  </header>
+  <div class="start-held">
+    <div class="sh-raster start-breite">
+      <div class="sh-text">
+        <p class="oberzeile" data-gruss hidden></p>
+        <h1 id="start-titel">Schön, dass du mit HiLo unterwegs bist</h1>
+        <p class="hub-unter">Dein Guide zu deinem Produkt: die Anleitung von HiLo, Touren für dich, dein E-Bike-Reiseplan und alles, was dazu passt.</p>
+      </div>
+      <section class="start-konto" aria-label="Mit deiner Bestellung starten" data-konto-start></section>
+      <div class="sh-bild"><img src="bilder/stimmung-touren.webp" alt="" width="840" height="1080"></div>
     </div>
-    <p class="wahl-hinweis">Du hast mehr als ein Produkt? Über „Meine Bestellungen“ oder „Alle Produkte“ wechselst du jederzeit.</p>
-    <a class="wa-karte" href="https://wa.me/4367812516280" data-whatsapp target="_blank" rel="noopener"><span class="wa-logo"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><b>Fragen? Schreib HiLo auf WhatsApp</b><small>+43 678 12 51 628, Antwort werktags meist innerhalb von 24 Stunden</small></span><svg aria-hidden="true"><use href="#i-extern"/></svg></a>
   </div>
+  <section class="start-galerie start-breite" aria-labelledby="galerie-titel">
+    <h2 class="start-abschnitt" id="galerie-titel">Das steckt in deinem Guide</h2>
+    <ul class="sg-liste" data-start-galerie tabindex="0" aria-label="Das steckt in deinem Guide"></ul>
+  </section>
+  <section class="start-katalog" aria-labelledby="katalog-titel">
+    <div class="start-breite">
+      <div class="katalog-kopf">
+        <h2 class="start-abschnitt" id="katalog-titel">Ohne Anmeldung: Wähle dein Produkt</h2>
+        <p class="wahl-hinweis">Du hast mehr als ein Produkt? Über „Meine Bestellungen“ oder „Alle Produkte“ wechselst du jederzeit.</p>
+      </div>
+      <div class="produkt-wahl">
+        <a class="wahl" href="#sattel"><span class="wahl-bild"><img src="bilder/sattel-trekking.webp" alt="" data-bild-sattel></span><span><b>KOMFORO™ Fahrradsattel</b><small>Einstellen, Reise-Plan, Touren in deiner Nähe</small></span><svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
+        <a class="wahl" href="#transport"><span class="wahl-bild"><img src="bilder/transport-set-blau.webp" alt="" data-bild-set></span><span><b>E-Bike Transportschutz-Set</b><small>Anlegen mit Videos, Reise-Plan, Touren finden</small></span><svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
+      </div>
+    </div>
+  </section>
   <p class="start-recht"><a href="https://hilosports.de/policies/legal-notice" target="_blank" rel="noopener">Impressum</a><a href="https://hilosports.de/policies/privacy-policy" target="_blank" rel="noopener">Datenschutz</a><a href="https://hilosports.de/policies/refund-policy" target="_blank" rel="noopener">Widerruf</a><a href="https://hilosports.de/policies/terms-of-service" target="_blank" rel="noopener">AGB</a></p>
 </section>
 
@@ -3398,7 +3423,7 @@ const START_VORTEILE = [
 /* Statusleiste wie am iPhone über dem Bild: Uhrzeit, Empfang, WLAN, Akku */
 const STATUS_SVG = `<svg viewBox="0 0 68 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="5.5" width="3" height="6.5" rx="1"/><rect x="9" y="3" width="3" height="9" rx="1"/><rect x="13.5" y=".5" width="3" height="11.5" rx="1"/><path d="M29 11.6l-2.3-2.7a3.5 3.5 0 0 1 4.6 0zM24.6 6.4a6.8 6.8 0 0 1 8.8 0L32 8a4.6 4.6 0 0 0-6 0zM22.3 3.8a10.3 10.3 0 0 1 13.4 0l-1.4 1.6a8.1 8.1 0 0 0-10.6 0z"/><rect x="42.5" y="1" width="21" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="44.5" y="3" width="15" height="6.5" rx="1.6"/><path d="M65 4.4v3.7a2 2 0 0 0 0-3.7z" fill-opacity=".45"/></svg>`;
 function galerieBauen() {
-  $("[data-start-galerie]").innerHTML = START_VORTEILE.map(v => `<li class="sg-karte"><h3>${v.titel}</h3><p>${v.text}</p><div class="sg-handy" aria-hidden="true"><div class="sg-schirm"><span class="sg-status"><span>9:41</span>${STATUS_SVG}</span><img src="${BILD(v.bild)}" alt="" width="600" height="1000" loading="lazy"></div></div></li>`).join("");
+  $("[data-start-galerie]").innerHTML = START_VORTEILE.map(v => `<li class="sg-karte"><div class="sg-buehne" aria-hidden="true"><div class="sg-handy"><div class="sg-schirm"><span class="sg-status"><span>9:41</span>${STATUS_SVG}</span><img src="${BILD(v.bild)}" alt="" width="600" height="1000" loading="lazy"></div></div></div><h3>${v.titel}</h3><p>${v.text}</p></li>`).join("");
 }
 function kontoZeigen() {
   const karte = $("[data-konto-start]"), po = letzterGuide();
