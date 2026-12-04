@@ -25,7 +25,7 @@
   --flaeche: #f3f6f9; --grau: #eef2f5;
   --linie: #e1e7ec; --linie-hell: #edf1f4; --feld-linie: #c9d4dd;
   --text: #16232e; --text-2: #3b4a56; --muted: #556573; --leise: #8494a1;
-  --gruen: #3caf00; --rot: #c8102e;
+  --gruen: #3caf00; --gruen-hell: #e8f5e1; --gruen-tief: #2e7a0a; --rot: #c8102e;
   --radius: 4px;
   --tabbar: 64px;
   --schrift: "Archivo Narrow", "Arial Narrow", Arial, sans-serif;
@@ -801,24 +801,54 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .mail-danke { grid-column: 2; font-weight: 700; color: var(--navy); }
 .demo-notiz { padding: 12px 16px; border: 1.5px dashed var(--feld-linie); border-radius: 10px; font-size: 15px; color: var(--muted); }
 
-/* Meine Bestellungen: je Bestellung die Produkte, mit Guide ein Knopf dorthin */
+/* Meine Bestellungen (seit 04.12. mit Sendungsverfolgung): in der Liste je Bestellung Stand, Produkte und Betrag, je Bestellung eine
+   eigene Ansicht mit Verlauf, Artikeln und Hilfe. Die Marke zum Stand: grau wird gepackt, blau unterwegs, grün zugestellt */
 .bestell-inhalt { max-width: 900px; padding-top: 36px; padding-bottom: 56px; }
 .bestell-inhalt > * + * { margin-top: 18px; }
 .bestell-inhalt .konto-karte { max-width: none; margin-left: 0; margin-right: 0; }
 .bestell-wer { color: var(--text-2); }
 .bestellungen { list-style: none; display: grid; gap: 14px; }
-.bestellung { padding: 18px 20px 8px; border: 1px solid var(--linie); border-radius: 12px; background: #fff; }
-.bestell-datum { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.bestellung { padding: 18px 20px; border: 1px solid var(--linie); border-radius: 12px; background: #fff; }
+.bestell-oben { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; }
+.bestell-datum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
 .bestell-datum b { font-size: 18px; color: var(--navy); }
 .bestell-datum small { font-size: 15px; color: var(--muted); }
-.bestell-marke { padding: 2px 10px; border-radius: 999px; background: var(--blau-hell); font-size: 14px; font-weight: 700; color: var(--blau-tief); }
+.bestell-status { flex: none; padding: 3px 12px; border-radius: 999px; background: var(--grau); font-size: 14.5px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+.bestell-status.unterwegs { background: var(--blau-hell); color: var(--blau-tief); }
+.bestell-status.da { background: var(--gruen-hell); color: var(--gruen-tief); }
+.bestell-stand { margin-top: 6px; font-size: 16px; color: var(--text-2); }
 .bestell-posten { list-style: none; margin-top: 10px; }
 .bestell-posten li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--linie-hell); }
 .bestell-posten .mini { width: 56px; height: 56px; }
 .bestell-posten b { display: block; font-size: 17px; line-height: 1.25; color: var(--navy); }
 .bestell-posten small { display: block; font-size: 15px; color: var(--muted); }
-.bestell-ohne { font-size: 15px; color: var(--muted); }
+.bestell-posten .text-link { margin-top: 2px; font-size: 15.5px; }
+.bestell-fuss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-top: 12px; border-top: 1px solid var(--linie-hell); }
+.bestell-fuss > span { font-size: 16px; color: var(--text-2); }
 .bestell-inhalt .plan-offen { margin-bottom: 18px; }
+/* Eine Bestellung: Kopf mit Stand, dann Sendung (4 Schritte wie Shopifys Bestellstatus), Artikel mit Betrag, Hilfe */
+.bestell-detail .zurueck { margin-left: -8px; }
+.bestell-detail .knopf svg { width: 16px; height: 16px; }
+.bd-kopf { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 18px; }
+.bd-kopf p { margin-top: 6px; color: var(--muted); }
+.sendung-schritte { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 18px; }
+.sendung-schritte li { position: relative; padding-right: 14px; }
+.sendung-schritte li:not(:last-child)::after { content: ""; position: absolute; top: 15px; left: 40px; right: 8px; height: 2px; border-radius: 2px; background: var(--linie); }
+.sendung-schritte li.fertig:not(.jetzt)::after { background: var(--blau); }
+.sendung-punkt { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--feld-linie); color: #fff; }
+.sendung-punkt svg { width: 16px; height: 16px; }
+.fertig .sendung-punkt { background: var(--blau); box-shadow: none; }
+.jetzt .sendung-punkt { box-shadow: 0 0 0 5px var(--blau-hell); }
+.unbekannt .sendung-punkt { box-shadow: inset 0 0 0 2px var(--linie); }
+.sendung-schritte b { display: block; margin-top: 10px; font-size: 17px; line-height: 1.25; color: var(--navy); }
+.sendung-schritte li:not(.fertig) b { color: var(--muted); }
+.sendung-schritte small { display: block; font-size: 15px; color: var(--muted); }
+.sendung-schritte p { margin-top: 4px; font-size: 15px; line-height: 1.4; color: var(--text-2); }
+.sendung-info { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--linie-hell); font-size: 16px; color: var(--text-2); }
+.sendung-info b { color: var(--navy); }
+.bestell-summe { margin-top: 4px; }
+.bestell-summe div { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; font-size: 16.5px; color: var(--text-2); }
+.bestell-summe .gesamt { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--linie); font-size: 18px; font-weight: 700; color: var(--navy); }
 /* Nach der Anmeldung über den Link aus der Mail (_kx): Hinweis unten mit „Nicht du?“, bis zum Schließen oder Seitenwechsel */
 .mail-anmeldung { position: fixed; right: 24px; bottom: 24px; z-index: 30; display: grid; grid-template-columns: 36px minmax(0, 1fr) 32px; gap: 12px; align-items: start; width: min(560px, calc(100vw - 48px)); padding: 16px 10px 16px 18px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--linie), 0 24px 48px -24px rgba(22, 35, 46, .55); }
 .ma-ikon { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--gruen); color: #fff; }
@@ -1174,10 +1204,20 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .bestell-kopf + .wa-kopf { margin-left: 6px; }
   .konto-karte { padding: 16px; }
   .bestell-inhalt { padding-top: 22px; padding-bottom: 40px; }
-  .bestellung { padding: 14px 14px 6px; }
+  .bestellung { padding: 14px; }
   .bestell-posten li { grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; }
   .bestell-posten .mini { width: 48px; height: 48px; grid-row: span 2; }
   .bestell-posten li > :last-child { justify-self: start; }
+  /* Sendung am Handy untereinander, die Linie läuft links von Punkt zu Punkt */
+  .sendung-schritte { grid-template-columns: minmax(0, 1fr); }
+  .sendung-schritte li { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 14px; padding: 0 0 16px; }
+  .sendung-schritte li > :not(.sendung-punkt) { grid-column: 2; }
+  .sendung-punkt { grid-row: 1 / span 3; }
+  .sendung-schritte li:not(:last-child)::after { top: 38px; bottom: 6px; left: 15px; right: auto; width: 2px; height: auto; }
+  .sendung-schritte b { margin-top: 4px; }
+  /* In der Bestellung sagt der Zurück-Link, wohin er führt (oben in der Kopfzeile geht es zu allen Produkten) */
+  .bestell-detail .zurueck { width: auto; padding: 0 12px 0 8px; }
+  .bestell-detail .zurueck span { display: inline; }
   .mail-anmeldung { left: 12px; right: 12px; bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + 10px); width: auto; padding: 14px 6px 14px 14px; }
   .blase { width: 30px; height: 30px; }
   .app { padding: 18px 16px 96px; }
@@ -1456,10 +1496,10 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <div class="sh-text">
         <p class="oberzeile" data-gruss hidden></p>
         <h1 id="start-titel">Schön, dass du mit HiLo unterwegs bist</h1>
-        <p class="hub-unter">Dein Guide zu deinem Produkt: die Anleitung von HiLo, Touren für dich, dein E-Bike-Reiseplan und alles, was dazu passt.</p>
+        <p class="hub-unter">Dein Guide zu deinem Produkt: HiLos Anleitung, Touren für dich, dein E-Bike-Reiseplan und passendes Zubehör.</p>
         <div class="sh-gutschein">
           <span class="sh-prozent">−10&nbsp;%</span>
-          <p><b>Dauerhaft auf Zubehör</b>für dich als <span class="ohne-umbruch">HiLo-Kunde.</span><span class="lang"> Der Code <span class="vl-code" data-code>HILO10</span> steckt schon in jedem Kassenlink.</span></p>
+          <p><b>Dauerhaft auf Zubehör</b>für dich als <span class="ohne-umbruch">HiLo-Kunde.</span><span class="lang"> Der Code <span class="vl-code" data-code>HILO10</span> steht schon in jedem Link zur Kasse.</span></p>
         </div>
       </div>
       <section class="start-konto" aria-label="Mit deiner Bestellung starten" data-konto-start></section>
@@ -1508,14 +1548,14 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <p class="nav-saeule"><b>4</b>Zubehör</p>
       <a class="nav-punkt" href="#sattel-setup" data-ansicht="sattel-setup"><svg aria-hidden="true"><use href="#i-tasche"/></svg>Empfehlungen</a>
     </nav>
-    <button type="button" class="wa-punkt" data-wa-rabatt><span class="wa-logo"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><b>5&nbsp;€ auf WhatsApp</b><small>Dein Rabatt für die Anmeldung</small></span></button>
+    <button type="button" class="wa-punkt" data-wa-rabatt><span class="wa-logo"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><b>5&nbsp;€ Rabatt per WhatsApp</b><small>Als Dank für deine Anmeldung</small></span></button>
     <p class="leiste-recht"><a href="https://hilosports.de/policies/legal-notice" target="_blank" rel="noopener">Impressum</a><a href="https://hilosports.de/policies/privacy-policy" target="_blank" rel="noopener">Datenschutz</a><a href="https://hilosports.de/policies/refund-policy" target="_blank" rel="noopener">Widerruf</a><a href="https://hilosports.de/policies/terms-of-service" target="_blank" rel="noopener">AGB</a></p>
   </aside>
   <div class="hauptbereich">
     <div class="kopf">
       <div class="vorteil-leiste">
         <span class="vl-prozent">−10&nbsp;%</span>
-        <p><b>Dauerhaft auf Zubehör</b><span class="lang"> für dich als HiLo-Kunde. Der Code <span class="vl-code" data-code>HILO10</span> steckt schon in jedem Kassenlink.</span></p>
+        <p><b>Dauerhaft auf Zubehör</b><span class="lang"> für dich als HiLo-Kunde. Der Code <span class="vl-code" data-code>HILO10</span> steht schon in jedem Link zur Kasse.</span></p>
         <a class="vl-link" href="#sattel-setup">Zum Zubehör<svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
       </div>
       <header class="topleiste">
@@ -1552,7 +1592,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
           <ol class="schritte">
             <li><span class="schritt-nr">1</span><div><b>Höhe</b><p>Ferse aufs Pedal in der untersten Stellung. Das Bein ist „angenehm gestreckt, aber nicht komplett durchgestreckt“.</p></div></li>
             <li><span class="schritt-nr">2</span><div><b>Neigung</b><p>Wasserwaage auf den Sattel und ihn „komplett waagerecht“ stellen.</p></div></li>
-            <li><span class="schritt-nr">3</span><div><b>Vor oder zurück</b><p>Kurbel waagerecht, Pendel am Knie: Das Lot soll durch die Pedalachse gehen.</p></div></li>
+            <li><span class="schritt-nr">3</span><div><b>Vor oder zurück</b><p>Halte bei waagerechter Kurbel das Pendel ans Knie. Die Schnur soll genau durch die Pedalachse laufen.</p></div></li>
           </ol>
           <div class="knopf-reihe">
             <a class="knopf" href="#sattel-einstellen">Alle 6 Schritte</a>
@@ -1561,9 +1601,9 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
           </div>
         </section>
         <nav class="mehr-kacheln" aria-label="Mehr in deinem Guide">
-          <a class="mehr-kachel" href="#sattel-touren"><span class="erinnern-ikon"><svg aria-hidden="true"><use href="#i-route"/></svg></span><span><b>Touren in deiner Nähe</b><small>Rundtour ab der Haustür und 5 echte Touren</small></span></a>
+          <a class="mehr-kachel" href="#sattel-touren"><span class="erinnern-ikon"><svg aria-hidden="true"><use href="#i-route"/></svg></span><span><b>Touren in deiner Nähe</b><small>Rundtour ab der Haustür und 5 Touren zur Auswahl</small></span></a>
           <a class="mehr-kachel" href="#sattel-wissen"><span class="erinnern-ikon"><svg aria-hidden="true"><use href="#i-buch"/></svg></span><span><b>Ratgeber in Kurzform</b><small>12 Artikel aus HiLos Blog, je 1 Minute</small></span></a>
-          <button type="button" class="mehr-kachel wa" data-wa-rabatt><span class="wa-logo"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><b>5&nbsp;€ auf WhatsApp</b><small>Dein Code kommt direkt aufs Handy</small></span></button>
+          <button type="button" class="mehr-kachel wa" data-wa-rabatt><span class="wa-logo"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><b>5&nbsp;€ Rabatt per WhatsApp</b><small>Dein Code kommt direkt aufs Handy</small></span></button>
         </nav>
         <h2 class="stand-trenner">Passt zu deinem Sattel</h2>
         <div class="empfehlungen kurz" data-boxen="sattel-start"></div>
@@ -1573,22 +1613,22 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <!-- 1 Anleitung: Einbauen und einstellen -->
       <section class="ansicht" id="sattel-einstellen" data-saeule="sattel-sitzen">
         <nav class="saeule-nav" aria-label="Anleitung"><span class="saeule-name"><b>1</b>Anleitung</span><a href="#sattel-einstellen" data-ansicht="sattel-einstellen">Einbauen und einstellen</a><a href="#sattel-drueckt" data-ansicht="sattel-drueckt">Wenn's drückt</a><a href="#sattel-fragen" data-ansicht="sattel-fragen">Fragen und Hilfe</a></nav>
-        <header class="ansicht-kopf"><h1>Einbauen und einstellen</h1><p>So stellt HiLo einen Sattel ein. Nimm dir dafür etwas Zeit, die richtige Sitzposition macht den größten Unterschied.</p></header>
+        <header class="ansicht-kopf"><h1>Einbauen und einstellen</h1><p>So stellt HiLo einen Sattel ein. Nimm dir dafür etwas Zeit, auf die Sitzposition kommt es an.</p></header>
         <section class="block" aria-labelledby="einstellen-titel">
           <h2 id="einstellen-titel">In 6 Schritten</h2>
           <ol class="schritte liste">
             <li><span class="schritt-nr">1</span><div><b>Werkzeug bereitlegen</b><p>Inbusschlüssel, je nach Schraube Torx- oder Schraubenschlüssel. Mit Schnellspanner an der Sattelstütze brauchst du kein Werkzeug. Dazu Wasserwaage, Zollstock und eine Schnur mit Gewicht als Pendel. Zieh Kleidung und Schuhe an, mit denen du fährst.</p></div></li>
-            <li><span class="schritt-nr">2</span><div><b>Sattel auf die Sattelstütze setzen</b><p>Der KOMFORO™ passt laut HiLo auf alle gängigen Sattelstützen. Zieh die Klemmung erst nur locker an, damit du Neigung und Position noch verschieben kannst.</p></div></li>
+            <li><span class="schritt-nr">2</span><div><b>Sattel auf die Sattelstütze setzen</b><p>Der KOMFORO™ passt laut HiLo auf alle gängigen Sattelstützen. Zieh die Klemmung erst nur locker an, damit du Neigung und Position noch einstellen kannst.</p></div></li>
             <li><span class="schritt-nr">3</span><div><b>Höhe einstellen</b><p>Schrittlänge in cm mal 0,885 ergibt den Abstand von der Mitte des Tretlagers bis zur Oberkante des Sattels. Schneller geht die Fersenmethode: Ferse aufs Pedal in der untersten Stellung, das Bein ist „angenehm gestreckt, aber nicht komplett durchgestreckt“.</p></div></li>
             <li><span class="schritt-nr">4</span><div><b>Neigung waagerecht stellen</b><p>Wasserwaage auf den Sattel, Sattel „komplett waagerecht“ stellen, Klemmung festziehen.</p><p class="zitat">„Optional: Zur Entlastung des Dammbereichs die Sattelspitze etwas absenken.“</p></div></li>
-            <li><span class="schritt-nr">5</span><div><b>Vor oder zurück schieben</b><p>Kurbel waagerecht, Fußballen auf der Pedalachse, Pendel am Knie unter der Kniescheibe ansetzen. Das Lot soll durch die Pedalachse gehen. Hängt es davor, kommt der Sattel nach hinten, hängt es dahinter, nach vorn.</p></div></li>
+            <li><span class="schritt-nr">5</span><div><b>Vor oder zurück schieben</b><p>Stell die Kurbel waagerecht und setz den Fußballen auf die Pedalachse. Halte das Pendel am Knie unterhalb der Kniescheibe. Die Schnur soll genau durch die Pedalachse laufen. Hängt sie davor, schieb den Sattel nach hinten, hängt sie dahinter, nach vorn.</p></div></li>
             <li><span class="schritt-nr">6</span><div><b>Lenker anpassen und Probe fahren</b><p>Bei aufrechter Haltung „sollte der Lenker etwa auf Sattelhöhe oder leicht darüber sein“. Arme leicht angewinkelt, Handgelenke gerade. Alles festziehen, kurz Probe fahren und in kleinen Schritten nachstellen.</p></div></li>
           </ol>
           <p class="quelle">Aus HiLos Ratgebern <a href="https://hilosports.de/blogs/montage-anleitungen/fahrradsattel-einstellen" target="_blank" rel="noopener">Fahrradsattel einstellen</a> und <a href="https://hilosports.de/blogs/montage-anleitungen/richtige-sitzposition-auf-dem-fahrrad" target="_blank" rel="noopener">Richtige Sitzposition</a>. HiLo rät, die Sitzposition mindestens zweimal im Jahr zu prüfen.</p>
         </section>
         <section class="block" id="sattel-modell" aria-labelledby="modell-titel">
           <h2 id="modell-titel">Passt dein Modell zu deiner Haltung?</h2>
-          <p class="block-text">Die drei Modelle sind auf unterschiedliche Sitzhaltungen abgestimmt. Deine Haltung erkennst du am Lenker: deutlich höher als der Sattel heißt aufrecht, etwa auf Sattelhöhe heißt moderat.</p>
+          <p class="block-text">Die drei Modelle sind auf unterschiedliche Sitzhaltungen abgestimmt. Deine Haltung erkennst du am Lenker: deutlich höher als der Sattel heißt aufrecht, etwa auf Sattelhöhe heißt leicht nach vorn geneigt.</p>
           <div class="modelle" data-modelle>
             <div class="modell" data-modell="city"><div class="modell-bild"><img src="bilder/sattel-city.webp" alt=""><span class="marke" data-deins hidden>Dein Modell</span></div><b>City</b><span>für sehr aufrechte Haltung</span></div>
             <div class="modell" data-modell="trekking"><div class="modell-bild"><img src="bilder/sattel-trekking.webp" alt=""><span class="marke" data-deins hidden>Dein Modell</span></div><b>Trekking</b><span>für leicht nach vorn geneigte Haltung</span></div>
@@ -1602,7 +1642,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <!-- 1 Anleitung: Wenn's drückt -->
       <section class="ansicht" id="sattel-drueckt" data-saeule="sattel-sitzen">
         <nav class="saeule-nav" aria-label="Anleitung"><span class="saeule-name"><b>1</b>Anleitung</span><a href="#sattel-einstellen" data-ansicht="sattel-einstellen">Einbauen und einstellen</a><a href="#sattel-drueckt" data-ansicht="sattel-drueckt">Wenn's drückt</a><a href="#sattel-fragen" data-ansicht="sattel-fragen">Fragen und Hilfe</a></nav>
-        <header class="ansicht-kopf"><h1>Wenn's drückt</h1><p>Wähle, was du merkst. Du siehst, was HiLo dazu schreibt.</p></header>
+        <header class="ansicht-kopf"><h1>Wenn's drückt</h1><p>Wähle aus, was du spürst, und lies HiLos Tipps dazu.</p></header>
         <section class="block" aria-labelledby="drueckt-titel">
           <h2 id="drueckt-titel">Was merkst du?</h2>
           <div class="chips" role="group" aria-label="Was merkst du?" data-drueckt-chips></div>
@@ -1614,12 +1654,12 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <!-- 1 Anleitung: Fragen und Hilfe -->
       <section class="ansicht" id="sattel-fragen" data-saeule="sattel-sitzen">
         <nav class="saeule-nav" aria-label="Anleitung"><span class="saeule-name"><b>1</b>Anleitung</span><a href="#sattel-einstellen" data-ansicht="sattel-einstellen">Einbauen und einstellen</a><a href="#sattel-drueckt" data-ansicht="sattel-drueckt">Wenn's drückt</a><a href="#sattel-fragen" data-ansicht="sattel-fragen">Fragen und Hilfe</a></nav>
-        <header class="ansicht-kopf"><h1>Fragen und Hilfe</h1><p>Antworten aus HiLos FAQ, und das Team von HiLo, wenn du es brauchst.</p></header>
+        <header class="ansicht-kopf"><h1>Fragen und Hilfe</h1><p>Hier findest du HiLos Antworten auf häufige Fragen und Kontakt zum Team.</p></header>
         <section class="block" aria-labelledby="sattel-faq-titel">
           <h2 id="sattel-faq-titel">Häufige Fragen zum Sattel</h2>
           <details><summary>Passt der Sattel auf mein Rad?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>„Ja, der KOMFORO™ Fahrradsattel ist universell kompatibel und passt auf alle gängigen Sattelstützen.“ Egal ob E-Bike, City-, Trekking-, Gravel- oder Mountainbike.</p></div></details>
           <details><summary>Welches Modell brauche ich?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Das hängt von deiner Haltung ab: City für sehr aufrechte Haltung, Trekking für leicht nach vorn geneigte Haltung, Mountainbike für leicht sportliche Position.</p></div></details>
-          <details><summary>Wozu ist der Entlastungskanal?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>„Der integrierte KOMFORO™ Entlastungskanal reduziert Druck und verbessert die Durchblutung.“</p></div></details>
+          <details><summary>Wozu ist der Entlastungskanal?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>„Der integrierte KOMFORO™ Entlastungskanal reduziert Druck …“</p></div></details>
           <details><summary>Woraus ist die Polsterung?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Mehrlagig aus Memory Foam, beim City-Sattel aus Gel. Sie „passt sich deiner Körperform an und verteilt den Druck gleichmäßig“. Das stoßabsorbierende System „fängt Bodenunebenheiten effektiv ab“.</p></div></details>
           <details><summary>Wie oft soll ich die Sitzposition prüfen?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>HiLo rät: „mindestens zweimal im Jahr und/oder nach längeren Fahrpausen“.</p></div></details>
           <details><summary>Und wenn er mir nicht passt?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>„60 Tage testen oder Geld zurück“. Du sendest kostenlos über das Retourenportal zurück. Für einen Tausch bestellst du das passende Modell neu.</p></div></details>
@@ -1628,7 +1668,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
           <h2 id="sattel-team-titel">Schreib dem Team von HiLo</h2>
           <p class="block-text">Das Team von HiLo in Vorarlberg hilft dir.</p>
           <div class="hilfe-liste quer">
-            <a class="hilfe-zeile" href="https://wa.me/4367812516280" data-whatsapp target="_blank" rel="noopener"><span class="ikon wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><b>WhatsApp</b><small>+43 678 12 51 628, kein Telefon</small></span><svg aria-hidden="true"><use href="#i-extern"/></svg></a>
+            <a class="hilfe-zeile" href="https://wa.me/4367812516280" data-whatsapp target="_blank" rel="noopener"><span class="ikon wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><b>WhatsApp</b><small>+43 678 12 51 628, keine Anrufe</small></span><svg aria-hidden="true"><use href="#i-extern"/></svg></a>
             <a class="hilfe-zeile" href="mailto:info@hilosports.de" data-mail><span class="ikon"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span><b>info@hilosports.de</b><small>Dein Sattel steht schon in der Mail</small></span><svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
             <a class="hilfe-zeile" href="https://hilosports.de/pages/kundenservice-center-und-kontakt" target="_blank" rel="noopener"><span class="ikon"><svg aria-hidden="true"><use href="#i-formular"/></svg></span><span><b>Kontaktformular</b><small>Kundenservice-Center von HiLo</small></span><svg aria-hidden="true"><use href="#i-extern"/></svg></a>
           </div>
@@ -1648,7 +1688,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <!-- 2 Unterwegs: Touren in deiner Nähe -->
       <section class="ansicht" id="sattel-touren" data-saeule="sattel-unterwegs">
         <nav class="saeule-nav" aria-label="Unterwegs"><span class="saeule-name"><b>2</b>Unterwegs</span><a href="#sattel-reise" data-ansicht="sattel-reise">Reise-Plan</a><a href="#sattel-touren" data-ansicht="sattel-touren">Touren in deiner Nähe</a></nav>
-        <header class="ansicht-kopf"><h1>Touren in deiner Nähe</h1><p>Gib deinen Ort ein oder nimm deinen Standort. Sofort siehst du eine Rundtour ab deiner Haustür, nach etwa einer halben Minute fünf echte Touren aus Tourenportalen und von Tourismus-Seiten.</p></header>
+        <header class="ansicht-kopf"><h1>Touren in deiner Nähe</h1><p>Gib deinen Ort ein oder nutze deinen Standort. Sofort siehst du eine Rundtour ab deiner Haustür. Nach etwa einer halben Minute erscheinen fünf Touren aus Tourenportalen und von Tourismus-Seiten.</p></header>
         <a class="plan-banner" href="#sattel-reise" data-plan-banner="sattel" data-titel="Du fährst in den Urlaub?"><span class="erinnern-ikon"><svg aria-hidden="true"><use href="#i-koffer"/></svg></span><span><b>Du fährst in den Urlaub?</b><small>Dein Reise-Plan findet Touren am Ziel und zeigt, was du für die Fahrt mit dem E-Bike noch brauchst.</small></span><span class="knopf klein">Reise-Plan erstellen</span></a>
         <div data-finder="sattel" data-anlass="zuhause"></div>
         <div class="weiter"><a href="#sattel-wissen">Weiter: Ratgeber in Kurzform<svg aria-hidden="true"><use href="#i-weiter"/></svg></a></div>
@@ -1657,7 +1697,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <!-- 3 Ratgeber: Artikel aus HiLos Blog, jeder als Kurzfassung im Hub -->
       <section class="ansicht" id="sattel-wissen" data-saeule="sattel-wissen">
         <nav class="saeule-nav" aria-label="Ratgeber"><span class="saeule-name"><b>3</b>Ratgeber</span><a href="#sattel-wissen" data-ansicht="sattel-wissen">Artikel in Kurzform</a></nav>
-        <header class="ansicht-kopf"><h1>Ratgeber in Kurzform</h1><p>Das Wichtigste aus HiLos Blog. Öffne einen Artikel und lies ihn in einer Minute, den ganzen Artikel findest du bei HiLo.</p></header>
+        <header class="ansicht-kopf"><h1>Ratgeber in Kurzform</h1><p>Das Wichtigste aus HiLos Blog, jeder Artikel in einer Minute gelesen. Den ganzen Artikel findest du bei HiLo.</p></header>
         <div class="wissen" data-wissen="sattel"></div>
         <div class="weiter"><a href="#sattel-setup">Weiter: Was zu deinem Sattel passt<svg aria-hidden="true"><use href="#i-weiter"/></svg></a></div>
       </section>
@@ -1665,7 +1705,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <!-- 4 Zubehör: Empfehlungen -->
       <section class="ansicht" id="sattel-setup" data-saeule="sattel-zubehoer">
         <nav class="saeule-nav" aria-label="Zubehör"><span class="saeule-name"><b>4</b>Zubehör</span><a href="#sattel-setup" data-ansicht="sattel-setup">Empfehlungen</a></nav>
-        <header class="ansicht-kopf"><h1>Was zu deinem Sattel passt</h1><p>Vier Empfehlungen, jede mit dem Grund dafür. Als HiLo-Kunde zahlst du dauerhaft 10&nbsp;% weniger, alles geht mit einem Klick in die Kasse.</p></header>
+        <header class="ansicht-kopf"><h1>Was zu deinem Sattel passt</h1><p>Vier Empfehlungen, jede mit einer kurzen Begründung. Als HiLo-Kunde zahlst du dauerhaft 10&nbsp;% weniger und kommst mit einem Klick zur Kasse.</p></header>
         <div class="empfehlungen" data-boxen="sattel"></div>
       </section>
 
@@ -1702,14 +1742,14 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <p class="nav-saeule"><b>4</b>Zubehör</p>
       <a class="nav-punkt" href="#transport-setup" data-ansicht="transport-setup"><svg aria-hidden="true"><use href="#i-tasche"/></svg>Empfehlungen</a>
     </nav>
-    <button type="button" class="wa-punkt" data-wa-rabatt><span class="wa-logo"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><b>5&nbsp;€ auf WhatsApp</b><small>Dein Rabatt für die Anmeldung</small></span></button>
+    <button type="button" class="wa-punkt" data-wa-rabatt><span class="wa-logo"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><b>5&nbsp;€ Rabatt per WhatsApp</b><small>Als Dank für deine Anmeldung</small></span></button>
     <p class="leiste-recht"><a href="https://hilosports.de/policies/legal-notice" target="_blank" rel="noopener">Impressum</a><a href="https://hilosports.de/policies/privacy-policy" target="_blank" rel="noopener">Datenschutz</a><a href="https://hilosports.de/policies/refund-policy" target="_blank" rel="noopener">Widerruf</a><a href="https://hilosports.de/policies/terms-of-service" target="_blank" rel="noopener">AGB</a></p>
   </aside>
   <div class="hauptbereich">
     <div class="kopf">
       <div class="vorteil-leiste">
         <span class="vl-prozent">−10&nbsp;%</span>
-        <p><b>Dauerhaft auf Zubehör</b><span class="lang"> für dich als HiLo-Kunde. Der Code <span class="vl-code" data-code>HILO10</span> steckt schon in jedem Kassenlink.</span></p>
+        <p><b>Dauerhaft auf Zubehör</b><span class="lang"> für dich als HiLo-Kunde. Der Code <span class="vl-code" data-code>HILO10</span> steht schon in jedem Link zur Kasse.</span></p>
         <a class="vl-link" href="#transport-setup">Zum Zubehör<svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
       </div>
       <header class="topleiste">
@@ -1729,7 +1769,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
           <div>
             <p class="oberzeile" data-gruss data-standard="Dein Set">Dein Set</p>
             <h1>Dein E-Bike Transportschutz-Set</h1>
-            <p class="unter">Akku-Schacht, Motor und Lenker geschützt, laut HiLo auch bei Autobahntempo. Hier legst du das Set an, prüfst deine Reise und findest Touren an deinem Ziel.</p>
+            <p class="unter">Das Set schützt Akku-Schacht, Motor und Lenker, laut HiLo auch bei Autobahntempo. Hier legst du es Schritt für Schritt an, planst deine Reise und findest Touren an deinem Ziel.</p>
             <p class="fakten"><span><span class="sterne" aria-hidden="true">★★★★★</span> 4,7 aus 550 Bewertungen</span><span>Farbe <b data-farbe-name>Blau</b></span><span>60 Tage testen oder Geld zurück</span></p>
           </div>
           <div class="held-bild"><img src="bilder/transport-set-blau.webp" alt="E-Bike Transportschutz-Set" data-bild-set></div>
@@ -1744,7 +1784,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
           <h2 id="transport-kurz-titel">Vor der ersten Fahrt</h2>
           <p class="block-text">Drei Hüllen, zu jeder gibt es ein kurzes Video von HiLo.</p>
           <ol class="schritte">
-            <li><span class="schritt-nr">1</span><div><b>Akku raus, Akku-Hülle an</b><p>Auf dem Heckträger sollte der Akku laut HiLo immer raus. Die Hülle schützt dann den Akkuschacht und die Kontakte.</p></div></li>
+            <li><span class="schritt-nr">1</span><div><b>Akku raus, Akku-Hülle an</b><p>HiLo empfiehlt, den Akku auf dem Heckträger immer herauszunehmen. Die Hülle schützt dann den Akkuschacht und die Kontakte.</p></div></li>
             <li><span class="schritt-nr">2</span><div><b>Motor-Hülle</b><p>Erst die Stellung der Pedale wählen, dann die Hülle über den Motor ziehen und mit Klett schließen.</p></div></li>
             <li><span class="schritt-nr">3</span><div><b>Lenker-Hülle</b><p>Überziehen und mit den farbigen Klettverschlüssen befestigen. Display und Bedienteil sind darunter geschützt.</p></div></li>
           </ol>
@@ -1756,7 +1796,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
         <nav class="mehr-kacheln" aria-label="Mehr in deinem Guide">
           <a class="mehr-kachel" href="#transport-touren"><span class="erinnern-ikon"><svg aria-hidden="true"><use href="#i-route"/></svg></span><span><b>Touren finden</b><small>Ab deinem Standort oder jedem Ort</small></span></a>
           <a class="mehr-kachel" href="#transport-wissen"><span class="erinnern-ikon"><svg aria-hidden="true"><use href="#i-buch"/></svg></span><span><b>Ratgeber in Kurzform</b><small>12 Artikel aus HiLos Blog, je 1 Minute</small></span></a>
-          <button type="button" class="mehr-kachel wa" data-wa-rabatt><span class="wa-logo"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><b>5&nbsp;€ auf WhatsApp</b><small>Dein Code kommt direkt aufs Handy</small></span></button>
+          <button type="button" class="mehr-kachel wa" data-wa-rabatt><span class="wa-logo"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><b>5&nbsp;€ Rabatt per WhatsApp</b><small>Dein Code kommt direkt aufs Handy</small></span></button>
         </nav>
         <h2 class="stand-trenner">Passt zu deinem Set</h2>
         <div class="empfehlungen kurz" data-boxen="transport-start"></div>
@@ -1816,14 +1856,14 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
             <li><label><input type="checkbox"><span>Pedalstellung gewählt, Motor-Hülle angelegt und geschlossen</span></label></li>
             <li><label><input type="checkbox"><span>Lenker-Hülle übergezogen, alle Klettverschlüsse zu</span></label></li>
             <li><label><input type="checkbox"><span>Rückleuchten, Blinker, Kamera und Kennzeichen nicht verdeckt</span></label></li>
-            <li><label><input type="checkbox"><span>Unterwegs bei Pausen Spanngurte und Schutz prüfen und nachziehen</span></label></li>
+            <li><label><input type="checkbox"><span>Unterwegs bei Pausen Spanngurte und Hüllen prüfen und die Gurte nachziehen</span></label></li>
           </ul>
           <p class="check-stand" data-check-stand>0 von 5 erledigt</p>
         </section>
         <section class="tipp" aria-labelledby="tipp-titel">
           <span class="grad zahl" aria-hidden="true">16°</span>
           <div>
-            <h2 id="tipp-titel">Deine Akku-Hülle kann mehr</h2>
+            <h2 id="tipp-titel">Akku-Hülle für kühle Tage</h2>
             <p>Unter 16 °C kannst du sie auch beim Fahren nutzen. Das 5 mm dicke Neopren hält den Akku warm, laut HiLo verlängert das die Laufzeit. Darüber bitte abnehmen, nie als Sonnenschutz nutzen und den Akku nie in der Hülle laden.</p>
           </div>
         </section>
@@ -1833,21 +1873,21 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <!-- 1 Anleitung: Fragen und Hilfe -->
       <section class="ansicht" id="transport-fragen" data-saeule="transport-set">
         <nav class="saeule-nav" aria-label="Anleitung"><span class="saeule-name"><b>1</b>Anleitung</span><a href="#transport-anlegen" data-ansicht="transport-anlegen">Hüllen anlegen</a><a href="#transport-fragen" data-ansicht="transport-fragen">Fragen und Hilfe</a></nav>
-        <header class="ansicht-kopf"><h1>Fragen und Hilfe</h1><p>Antworten aus HiLos FAQ, und das Team von HiLo, wenn du es brauchst.</p></header>
+        <header class="ansicht-kopf"><h1>Fragen und Hilfe</h1><p>Hier findest du HiLos Antworten auf häufige Fragen und Kontakt zum Team.</p></header>
         <section class="block" aria-labelledby="transport-faq-titel">
           <h2 id="transport-faq-titel">Häufige Fragen zum Set</h2>
           <details><summary>Passt das Set zu meinem Akku?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>„Die Akku-Hülle ist für im Rahmen integrierte Akkus gemacht. … Sitzt dein Akku außen, auf dem Gepäckträger oder aufgesetzt am Unterrohr, deckt sie ihn nicht ab.“ Motor- und Lenker-Hülle passen unabhängig davon.</p></div></details>
           <details><summary>Hält das auf der Autobahn?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>„Ja. Genau dafür sind die Hüllen gemacht: Sie sitzen eng am Rad statt zu flattern und halten auch bei Autobahntempo.“</p></div></details>
           <details><summary>Sind die Hüllen wasserdicht?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Die Lenker-Hülle: „Das beschichtete Material ist komplett wasserdicht.“ Akku- und Motor-Hülle sind wasserabweisend. „Bei starkem Dauerregen ist die Hülle nicht wasserdicht.“</p></div></details>
           <details><summary>Kann ich mit den Hüllen fahren?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Die Motor-Hülle nicht: „zum Radfahren die Schutzhülle bitte immer abnehmen“. Die Akku-Hülle ja, aber nur unter 16 °C.</p></div></details>
-          <details><summary>Wie pflege ich die Hüllen?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Die Akku-Hülle kannst du bei 30 °C in der Waschmaschine waschen. Neopren ist leicht zu reinigen. Alle drei Hüllen eignen sich auch zum Überwintern gegen Staub.</p></div></details>
+          <details><summary>Wie pflege ich die Hüllen?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Die Akku-Hülle kannst du bei 30 °C in der Waschmaschine waschen. Neopren ist leicht zu reinigen. Alle drei Hüllen eignen sich beim Überwintern auch als Staubschutz.</p></div></details>
           <details><summary>Und wenn es nicht passt?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>„Du hast 60 Tage Zeit, das Set in Ruhe an deinem E-Bike auszuprobieren, auch montiert und unterwegs.“</p></div></details>
         </section>
         <section class="block" aria-labelledby="transport-team-titel">
           <h2 id="transport-team-titel">Schreib dem Team von HiLo</h2>
           <p class="block-text">Das Team von HiLo in Vorarlberg hilft dir.</p>
           <div class="hilfe-liste quer">
-            <a class="hilfe-zeile" href="https://wa.me/4367812516280" data-whatsapp target="_blank" rel="noopener"><span class="ikon wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><b>WhatsApp</b><small>+43 678 12 51 628, kein Telefon</small></span><svg aria-hidden="true"><use href="#i-extern"/></svg></a>
+            <a class="hilfe-zeile" href="https://wa.me/4367812516280" data-whatsapp target="_blank" rel="noopener"><span class="ikon wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><b>WhatsApp</b><small>+43 678 12 51 628, keine Anrufe</small></span><svg aria-hidden="true"><use href="#i-extern"/></svg></a>
             <a class="hilfe-zeile" href="mailto:info@hilosports.de" data-mail><span class="ikon"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span><b>info@hilosports.de</b><small>Dein Set steht schon in der Mail</small></span><svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
             <a class="hilfe-zeile" href="https://hilosports.de/pages/kundenservice-center-und-kontakt" target="_blank" rel="noopener"><span class="ikon"><svg aria-hidden="true"><use href="#i-formular"/></svg></span><span><b>Kontaktformular</b><small>Kundenservice-Center von HiLo</small></span><svg aria-hidden="true"><use href="#i-extern"/></svg></a>
           </div>
@@ -1867,7 +1907,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <!-- 2 Unterwegs: Touren finden, egal wo du bist (zuhause, unterwegs, im Urlaub). Die Touren am Reiseziel stehen im Reise-Plan -->
       <section class="ansicht" id="transport-touren" data-saeule="transport-reise">
         <nav class="saeule-nav" aria-label="Unterwegs"><span class="saeule-name"><b>2</b>Unterwegs</span><a href="#transport-reise" data-ansicht="transport-reise">Reise-Plan</a><a href="#transport-touren" data-ansicht="transport-touren">Touren finden</a></nav>
-        <header class="ansicht-kopf"><h1>Touren finden, egal wo du bist</h1><p>Zuhause, unterwegs oder im Urlaub: Gib einen Ort ein oder nimm deinen Standort. Sofort siehst du eine Rundtour ab dort, nach etwa einer halben Minute fünf echte Touren aus Tourenportalen und von Tourismus-Seiten.</p></header>
+        <header class="ansicht-kopf"><h1>Touren finden, egal wo du bist</h1><p>Zuhause, unterwegs oder im Urlaub: Gib einen Ort ein oder nutze deinen Standort. Du siehst sofort eine Rundtour ab diesem Ort und nach etwa einer halben Minute fünf Touren aus Tourenportalen und von Tourismus-Seiten.</p></header>
         <a class="plan-banner" href="#transport-reise" data-plan-banner="transport" data-titel="Du fährst in den Urlaub?"><span class="erinnern-ikon"><svg aria-hidden="true"><use href="#i-koffer"/></svg></span><span><b>Du fährst in den Urlaub?</b><small>Dein Reise-Plan findet Touren am Ziel und zeigt, was du für die Fahrt mit dem E-Bike noch brauchst.</small></span><span class="knopf klein">Reise-Plan erstellen</span></a>
         <div data-finder="transport" data-anlass="ueberall"></div>
         <div class="weiter"><a href="#transport-wissen">Weiter: Ratgeber in Kurzform<svg aria-hidden="true"><use href="#i-weiter"/></svg></a></div>
@@ -1876,7 +1916,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <!-- 3 Ratgeber: Artikel aus HiLos Blog, jeder als Kurzfassung im Hub -->
       <section class="ansicht" id="transport-wissen" data-saeule="transport-wissen">
         <nav class="saeule-nav" aria-label="Ratgeber"><span class="saeule-name"><b>3</b>Ratgeber</span><a href="#transport-wissen" data-ansicht="transport-wissen">Artikel in Kurzform</a></nav>
-        <header class="ansicht-kopf"><h1>Ratgeber in Kurzform</h1><p>Das Wichtigste aus HiLos Blog. Öffne einen Artikel und lies ihn in einer Minute, den ganzen Artikel findest du bei HiLo.</p></header>
+        <header class="ansicht-kopf"><h1>Ratgeber in Kurzform</h1><p>Das Wichtigste aus HiLos Blog, jeder Artikel in einer Minute gelesen. Den ganzen Artikel findest du bei HiLo.</p></header>
         <div class="wissen" data-wissen="transport"></div>
         <div class="weiter"><a href="#transport-setup">Weiter: Was zu deinem Set passt<svg aria-hidden="true"><use href="#i-weiter"/></svg></a></div>
       </section>
@@ -1884,7 +1924,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <!-- 4 Zubehör: Empfehlungen -->
       <section class="ansicht" id="transport-setup" data-saeule="transport-zubehoer">
         <nav class="saeule-nav" aria-label="Zubehör"><span class="saeule-name"><b>4</b>Zubehör</span><a href="#transport-setup" data-ansicht="transport-setup">Empfehlungen</a></nav>
-        <header class="ansicht-kopf"><h1>Was zu deinem Set passt</h1><p>Vier Empfehlungen, jede mit dem Grund dafür. Als HiLo-Kunde zahlst du dauerhaft 10&nbsp;% weniger, alles geht mit einem Klick in die Kasse.</p></header>
+        <header class="ansicht-kopf"><h1>Was zu deinem Set passt</h1><p>Vier Empfehlungen, jede mit einer kurzen Begründung. Als HiLo-Kunde zahlst du dauerhaft 10&nbsp;% weniger und kommst mit einem Klick zur Kasse.</p></header>
         <div class="empfehlungen" data-boxen="transport"></div>
       </section>
 
@@ -1905,7 +1945,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   <div class="kopf">
     <div class="vorteil-leiste">
       <span class="vl-prozent">−10&nbsp;%</span>
-      <p><b>Dauerhaft auf Zubehör</b><span class="lang"> für dich als HiLo-Kunde. Der Code <span class="vl-code" data-code>HILO10</span> steckt schon in jedem Kassenlink.</span></p>
+      <p><b>Dauerhaft auf Zubehör</b><span class="lang"> für dich als HiLo-Kunde. Der Code <span class="vl-code" data-code>HILO10</span> steht schon in jedem Link zur Kasse.</span></p>
       <a class="vl-link" href="#rp-fehlt" data-plan-vl>Was dir noch fehlt<svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
     </div>
     <header class="topleiste frei-top">
@@ -1939,8 +1979,9 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   </div>
 </section>
 
-<!-- Meine Bestellungen: Anmeldung mit Mail und Code wie im Kundenkonto von HiLo, dann alle Bestellungen. Ein Klick auf ein Produkt
-     mit Guide öffnet dessen Hub mit der bestellten Variante und dem Lieferdatum. Im Test-Hub mit Beispiel-Bestellungen -->
+<!-- Meine Bestellungen: Anmeldung mit Mail und Code wie im Kundenkonto von HiLo, dann alle Bestellungen mit ihrem Stand. Je Bestellung
+     legt das Skript eine eigene Ansicht #bestellung-<Nummer> an (Sendungsverlauf, Artikel, Betrag, Hilfe), siehe bestellAnsichtenBauen.
+     Ein Klick auf ein Produkt mit Guide öffnet dessen Hub mit der bestellten Variante. Im Test-Hub mit Beispiel-Bestellungen -->
 <section class="seite seite-frei" id="bestellungen" aria-labelledby="bestell-titel">
   <div class="kopf">
     <header class="topleiste frei-top">
@@ -1951,11 +1992,11 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <button class="team-knopf" type="button" data-team><span class="blase"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>Frag das Team</button>
     </header>
   </div>
-  <div class="frei-mitte bestell-inhalt">
+  <div class="frei-mitte bestell-inhalt ansicht erste">
     <h1 id="bestell-titel">Meine Bestellungen</h1>
     <p class="bestell-wer" data-bestell-wer></p>
     <div data-bestellungen></div>
-    <p class="demo-notiz">Test-Hub: Wir haben keinen Zugriff auf HiLos Shopify, deshalb siehst du Beispiel-Bestellungen. Im Shop meldest du dich mit HiLos Kundenkonto an (Mail und Einmal-Code), die Bestellungen kommen dann aus Shopify. Kommst du über einen Link aus HiLos Mails, bist du gleich angemeldet.</p>
+    <p class="demo-notiz">Test-Hub: Wir haben keinen Zugriff auf HiLos Shopify, deshalb siehst du Beispiel-Bestellungen. Im Shop meldest du dich mit HiLos Kundenkonto an (Mail und Einmal-Code), die Bestellungen kommen dann aus Shopify. Kommst du über einen Link aus HiLos Mails, bist du gleich angemeldet. Den Stand der Sendung zeigt der Hub bei DHL und GLS bis „Zugestellt“, bei DPD bis „Versendet“ und dann den Link zu DPD.</p>
   </div>
 </section>
 
@@ -1977,7 +2018,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   <div class="dialog-inhalt">
     <p>Das Team von HiLo in Vorarlberg hilft dir. Am schnellsten per WhatsApp, werktags meist innerhalb von 24 Stunden.</p>
     <div class="hilfe-liste">
-      <a class="hilfe-zeile wa-zeile" href="https://wa.me/4367812516280" data-whatsapp target="_blank" rel="noopener"><span class="ikon wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><b>WhatsApp an +43 678 12 51 628</b><small>Dein Produkt steht schon in der Nachricht. Nur Nachrichten, kein Telefon</small></span><svg aria-hidden="true"><use href="#i-extern"/></svg></a>
+      <a class="hilfe-zeile wa-zeile" href="https://wa.me/4367812516280" data-whatsapp target="_blank" rel="noopener"><span class="ikon wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><b>WhatsApp an +43 678 12 51 628</b><small>Dein Produkt steht schon in der Nachricht. Nur Nachrichten, keine Anrufe</small></span><svg aria-hidden="true"><use href="#i-extern"/></svg></a>
       <a class="hilfe-zeile" href="mailto:info@hilosports.de" data-mail><span class="ikon"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span><b>E-Mail an info@hilosports.de</b><small>Dein Produkt steht schon in der Mail</small></span><svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
       <a class="hilfe-zeile" href="https://hilosports.de/pages/kundenservice-center-und-kontakt" target="_blank" rel="noopener"><span class="ikon"><svg aria-hidden="true"><use href="#i-formular"/></svg></span><span><b>Kontaktformular</b><small>Kundenservice-Center von HiLo</small></span><svg aria-hidden="true"><use href="#i-extern"/></svg></a>
       <a class="hilfe-zeile" href="#sattel-fragen" data-fragen-link data-dialog-zu><span class="ikon"><svg aria-hidden="true"><use href="#i-hilfe"/></svg></span><span><b>Häufige Fragen</b><small>Antworten aus HiLos FAQ</small></span><svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
@@ -2005,7 +2046,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   <div class="wa-text">
     <p class="wa-marke"><span class="wa-logo"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span>HiLo sports auf WhatsApp</p>
     <h2 id="wa-titel">5&nbsp;€ für dich auf WhatsApp</h2>
-    <p class="wa-unter">Melde dich bei HiLo auf WhatsApp an: Neuigkeiten und Angebote kommen direkt aufs Handy. Als Dankeschön bekommst du 5&nbsp;€ auf deine nächste Bestellung.</p>
+    <p class="wa-unter">Melde dich bei HiLo auf WhatsApp an: Neuigkeiten und Angebote kommen direkt aufs Handy. Als Dankeschön bekommst du 5&nbsp;€ Rabatt auf deine nächste Bestellung.</p>
     <ol class="wa-schritte">
       <li><b>Tippe auf „5&nbsp;€ sichern“</b><span>WhatsApp öffnet sich mit einer fertigen Nachricht an HiLo.</span></li>
       <li><b>Schick die Nachricht ab</b><span>und bestätige mit „Ja“.</span></li>
@@ -2066,7 +2107,7 @@ const waLink = text => `https://wa.me/${WHATSAPP.nummer}?text=${encodeURICompone
 /* 5 € auf WhatsApp (Niklas am 26.11.): Anmeldung über ein Stichwort in einer fertigen Nachricht (Klaviyo „WhatsApp subscribe link“,
    mit Double-Opt-in), danach schickt Klaviyo den Code. Stichwort und Code sind Platzhalter [prüfen: HiLo legt beides an] */
 const WA_VORTEIL = { betrag: 5, stichwort: "GUIDE5", code: "WHATSAPP5" };
-const WA_NACHRICHT = `Ja, ich möchte 5 € von HiLo sports auf WhatsApp. ${WA_VORTEIL.stichwort}`;
+const WA_NACHRICHT = `Ja, ich möchte 5 € Rabatt von HiLo sports auf WhatsApp. ${WA_VORTEIL.stichwort}`;
 
 /* Ratgeber: Artikel aus HiLos Blog, ausgewählt aus der Liste „Content Blogs“ von HiLo (Stand 25.11.2026). Jeder Punkt
    steht so im verlinkten Artikel, bewusst ohne Aussagen zu Schmerzen oder Gesundheit. min = Lesezeit des ganzen Artikels,
@@ -2075,25 +2116,25 @@ const WISSEN_THEMEN = { sitzen: ["Richtig sitzen", "i-regler"], transport: ["Sic
 const BLOG = "https://hilosports.de/blogs/";
 const WISSEN = [
   { id: "sattel-guide", thema: "sitzen", titel: "E-Bike-Sattel: Breite, Polster, Neigung", von: "Rebekka und Sebastian", min: 17, pfad: "fahrrad-wissen-und-ratgeber/e-bike-sattel-guide",
-    punkte: ["Richtwerte für die Breite: etwa 23 cm City, 20 cm Trekking, 17 cm E-MTB.", "Zu weich ist nicht besser: Ein zu weiches Polster macht das Sitzen mit der Zeit unruhiger.", "Neigt die Spitze zu stark nach oben, drückt es. Zu stark nach unten, rutschst du."] },
+    punkte: ["Richtwerte für die Breite: etwa 23 cm City, 20 cm Trekking, 17 cm E-MTB.", "Zu weich ist nicht besser: Ein zu weiches Polster macht das Sitzen mit der Zeit unruhiger.", "Zeigt die Sattelspitze zu weit nach oben, drückt es. Zeigt sie zu weit nach unten, rutschst du."] },
   { id: "sitzposition", thema: "sitzen", titel: "Die richtige Sitzposition", von: "Sebastian", min: 14, pfad: "montage-anleitungen/richtige-sitzposition-auf-dem-fahrrad",
-    punkte: ["Sattel, Lenker und Pedale sind deine drei Kontaktpunkte zum Rad.", "Kurbeln waagerecht: Ein Lot von der Kniescheibe soll durch die Pedalachse gehen.", "Rutschst du ständig hin und her, stimmt etwas mit der Sitzposition nicht."] },
+    punkte: ["Sattel, Lenker und Pedale sind deine drei Kontaktpunkte zum Rad.", "Bei waagerechten Kurbeln soll deine Kniescheibe senkrecht über der Pedalachse liegen.", "Rutschst du ständig hin und her, stimmt etwas mit der Sitzposition nicht."] },
   { id: "sattel-einfahren", thema: "sitzen", titel: "Neuer Sattel: Sitzknochen und Eingewöhnung", von: "Rebekka und Sebastian", min: 17, pfad: "fahrrad-wissen-und-ratgeber/bequemer-fahrradsattel-herren-und-damen",
     punkte: ["Ein neuer Sattel braucht oft mehrere Fahrten. Urteile erst nach ein paar kurzen Touren.", "Sitzknochen messen: auf Wellpappe setzen, Abdrücke markieren, Abstand der Mitten messen.", "Miss zwei- bis dreimal und nimm den Mittelwert."] },
   { id: "hecktraeger", thema: "transport", titel: "Fahrrad sicher am Heckträger", von: "Sebastian", min: 22, pfad: "fahrrad-wissen-und-ratgeber/fahrrad-sicher-transportieren",
-    punkte: ["Träger und alle Räder zusammen dürfen die Stützlast nicht überschreiten.", "Akku und Display abnehmen, wenn es geht. Sie mögen keine Stöße und keine Nässe.", "Die meisten Kupplungsträger sind für höchstens 120 km/h freigegeben."] },
+    punkte: ["Träger und alle Räder zusammen dürfen die Stützlast nicht überschreiten.", "Nimm Akku und Display ab, wenn möglich. Sie sind empfindlich gegen Stöße und Nässe.", "Die meisten Kupplungsträger sind für höchstens 120 km/h freigegeben."] },
   { id: "test-set", thema: "transport", titel: "Komplett-Hülle oder Set? Der Test", von: "Hans, E-Bike-Experte", min: 12, pfad: "fahrrad-wissen-und-ratgeber/fahrradschutzhuelle-e-bike-hecktraeger-test",
     punkte: ["Das dreiteilige Set war im Test in rund 5 Minuten angebracht.", "Nimm den Akku ab und schütz den leeren Akkuschacht mit der Neoprenhülle.", "Neopren ist nicht ganz wasserdicht. Bei Starkregen kann Feuchtigkeit eindringen."] },
   { id: "wetterschutz", thema: "transport", titel: "Wetterschutz für dein E-Bike", von: "Sebastian", min: 17, pfad: "fahrrad-wissen-und-ratgeber/fahrrad-wetterschutz",
     punkte: ["Lager den Akku bei längerer Pause drinnen, ideal bei etwa 10 bis 20 °C.", "Lade den Akku nicht bei Temperaturen unter 0 °C.", "Pack ein nasses Rad nie direkt ein. Trockne es erst ab."] },
   { id: "radreise", thema: "touren", titel: "Radreise planen: Etappen und Packliste", von: null, min: 23, pfad: "radtouren-ratgeber/radtour-und-radreise-planen",
-    punkte: ["Mit dem E-Bike sind oft 80 bis 100 km am Tag möglich, je nach Akku und Fahrstil.", "Pflicht im Gepäck: Multitool, Ersatzschlauch, Reifenheber und Flickzeug.", "Schweres tief und mittig packen, dann bleibt das Rad stabil."] },
+    punkte: ["Mit dem E-Bike sind oft 80 bis 100 km am Tag möglich, je nach Akku und Fahrstil.", "Für kleine Pannen: Multitool, Ersatzschlauch, Reifenheber und Flickzeug.", "Schweres tief und mittig packen, dann bleibt das Rad stabil."] },
   { id: "bodensee", thema: "touren", titel: "Einmal um den Bodensee", von: "Rebekka und Sebastian", min: 28, pfad: "radtouren-ratgeber/radtour-bodensee",
     punkte: ["Rund 260 km um den See. Mit dem E-Bike sind 3 Tage machbar.", "Weniger Hitze und Trubel: im Juni oder September fahren.", "Akku über Nacht voll laden und den Dauer-Turbo meiden, er kostet viel Reichweite."] },
   { id: "donau", thema: "touren", titel: "Der Donauradweg im Überblick", von: "Rebekka", min: 16, pfad: "radtouren-ratgeber/donau-radweg",
     punkte: ["Am besten fährst du ihn von Mai bis September.", "Für Anfänger und Familien eignen sich vor allem die Etappen in Deutschland und Österreich.", "In der Hauptsaison Unterkünfte am besten vorher buchen."] },
   { id: "reifendruck", thema: "pflege", titel: "Reifendruck: So viel Luft gehört rein", von: "Sebastian", min: 13, pfad: "fahrrad-wissen-und-ratgeber/fahrrad-reifendruck",
-    punkte: ["Beim E-Bike gelten etwa 3 bis 5 bar als Ausgangswert, je nach Reifen und Gewicht.", "Jedes Ventil verliert mit der Zeit Luft. Prüf den Druck regelmäßig.", "Auf Tour zählt das Gepäck mit: Helm, Rucksack und Taschen ändern den richtigen Druck."] },
+    punkte: ["Beim E-Bike gelten etwa 3 bis 5 bar als Ausgangswert, je nach Reifen und Gewicht.", "Jedes Ventil verliert mit der Zeit Luft. Prüf den Druck regelmäßig.", "Auf Tour zählt das Gepäck mit: Berücksichtige Helm, Rucksack und Taschen beim Reifendruck."] },
   { id: "flicken", thema: "pflege", titel: "Platten unterwegs: Schlauch flicken", von: "Sebastian", min: 9, pfad: "montage-anleitungen/fahrradschlauch-flicken",
     punkte: ["Kein Wasserbad zur Hand? Mit Wasser aus der Trinkflasche findest du das Loch.", "Kleber etwa 5 Minuten trocknen lassen, dann den Flicken fest andrücken.", "Für unterwegs reichen ein kleines Flickset und eine kompakte Minipumpe."] },
   { id: "kette", thema: "pflege", titel: "Kette reinigen und ölen", von: "Sebastian", min: 12, pfad: "montage-anleitungen/fahrradkette-reinigen",
@@ -2104,11 +2145,11 @@ const WISSEN = [
    bleiben draußen. Je Abschnitt [Titel, Punkte] oder [Titel, kurzer Text] */
 const WISSEN_KURZ = {
   "sattel-guide": { einleitung: "Auf dem E-Bike sitzt du lange in fast gleicher Haltung. Ob ein Sattel passt, hängt von Breite, Polster und Sitzposition ab.",
-    abschnitte: [["Breite nach Haltung", ["Je aufrechter du sitzt, desto breiter darf der Sattel sein.", "Richtwerte: etwa 23 cm City, 20 cm Trekking, 17 cm E-MTB.", "Zu schmal drückt punktuell. Zu breit reibt an den Innenschenkeln."]],
-      ["Polster: nicht zu weich", ["Ein zu weiches Polster macht das Sitzen mit der Zeit unruhiger.", "Urteile nicht nur nach dem ersten Sitzgefühl.", "City eher weich bis moderat, Trekking ausgewogen und formstabil, E-MTB eher straff.", "Eine falsche Breite gleichst du mit weicherem Polster nicht dauerhaft aus."]],
-      ["Einstellung prüfen", ["Spitze zu stark nach oben drückt. Zu stark nach unten rutschst du.", "Sattel zu hoch: Das Becken pendelt. Zu niedrig: Der Druck steigt.", "Auch der Abstand zum Lenker verändert Haltung und Druckverteilung."]]] },
+    abschnitte: [["Breite nach Haltung", ["Je aufrechter du sitzt, desto breiter darf der Sattel sein.", "Richtwerte: etwa 23 cm City, 20 cm Trekking, 17 cm E-MTB.", "Zu schmal drückt der Sattel punktuell, zu breit reibt er an den Innenschenkeln."]],
+      ["Polster: nicht zu weich", ["Ein zu weiches Polster macht das Sitzen mit der Zeit unruhiger.", "Urteile nicht nur nach dem ersten Sitzgefühl.", "City eher weich bis mittelfest, Trekking ausgewogen und formstabil, E-MTB eher straff.", "Eine falsche Breite gleichst du mit weicherem Polster nicht dauerhaft aus."]],
+      ["Einstellung prüfen", ["Zeigt die Spitze zu weit nach oben, drückt es. Zeigt sie zu weit nach unten, rutschst du.", "Bei zu hohem Sattel pendelt dein Becken, bei zu niedrigem steigt der Druck.", "Auch der Abstand zum Lenker verändert Haltung und Druckverteilung."]]] },
   "sitzposition": { einleitung: "Sattel, Lenker und Pedale sind deine drei Kontaktpunkte zum Rad. So stellst du sie Schritt für Schritt ein.",
-    abschnitte: [["Sattel einstellen", ["Sattel mit einer Wasserwaage waagerecht ausrichten.", "Sitzhöhe: Schrittlänge mal 0,885 ergibt den Abstand Tretlagermitte bis Satteloberkante.", "Kurbeln waagerecht: Ein Lot von der Kniescheibe soll durch die Pedalachse gehen."]],
+    abschnitte: [["Sattel einstellen", ["Sattel mit einer Wasserwaage waagerecht ausrichten.", "Sitzhöhe: Schrittlänge mal 0,885 ergibt den Abstand von der Tretlagermitte zur Satteloberkante.", "Bei waagerechten Kurbeln soll deine Kniescheibe senkrecht über der Pedalachse liegen."]],
       ["Lenker und Hebel", ["Aufrecht sitzen: Lenker etwa auf Sattelhöhe oder leicht darüber.", "Arme leicht angewinkelt, Handgelenke gerade.", "Bremse und Schaltung erreichst du aus der Grundposition ohne Verrenken.", "Je tiefer der Lenker, desto sportlicher deine Haltung."]],
       ["Warnzeichen", "Rutschst du ständig hin und her oder musst du an der Ampel vom Sattel rutschen, um den Boden zu erreichen, stimmt die Sitzposition nicht."],
       ["Regelmäßig prüfen", "Prüf die Sitzposition mindestens zweimal im Jahr und nach längeren Fahrpausen. Fährst du statt kurzer Wege nun längere Touren, pass sie ebenfalls an."]] },
@@ -2117,8 +2158,8 @@ const WISSEN_KURZ = {
       ["Messwert und Haltung", "Die Breite ergibt sich aus Messwert und Haltung. Sitzt du sportlich, darf der Sattel schmaler sein."],
       ["Wenn es trotzdem drückt", "Oft liegt es nicht am Sattel. Prüf Sattelhöhe, Neigung und Sitzposition. Auch Reibung und Wärme spielen eine Rolle."],
       ["Eingewöhnung", "Ein neuer Sattel braucht oft mehrere Fahrten. Urteile erst nach ein paar kurzen Touren."]] },
-  "hecktraeger": { einleitung: "Für E-Bikes ist der Kupplungsträger an der Anhängerkupplung meist die sicherste Lösung. So bringst du deine Räder heil ans Ziel.",
-    abschnitte: [["Räder richtig aufstellen", ["Stell die Räder gegengleich auf, Lenker nach außen.", "Stell die Pedale versetzt oder nimm sie ab.", "Setz die Rahmenklemmen nur am stabilen Hauptrohr an, nie an Zügen oder Sensoren.", "Akku und Display abnehmen, wenn es geht. Sie mögen keine Stöße und keine Nässe."]],
+  "hecktraeger": { einleitung: "Du nimmst deine E-Bikes auf dem Kupplungsträger mit? Hier erfährst du, worauf du beim Befestigen und unterwegs achten solltest.",
+    abschnitte: [["Räder richtig aufstellen", ["Stell die Räder gegengleich auf, Lenker nach außen.", "Stell die Pedale versetzt oder nimm sie ab.", "Setz die Rahmenklemmen nur am stabilen Hauptrohr an, nie an Zügen oder Sensoren.", "Nimm Akku und Display ab, wenn möglich. Sie sind empfindlich gegen Stöße und Nässe."]],
       ["Regeln in Deutschland", ["Träger und alle Räder zusammen dürfen die Stützlast nicht überschreiten.", "Sind Kennzeichen oder Rückleuchten verdeckt, brauchst du ein drittes Kennzeichen und eine Lichtleiste.", "Die meisten Kupplungsträger sind für höchstens 120 km/h freigegeben."]],
       ["Unterwegs", "Halte alle 200 km kurz an. Zieh Spanngurte nach und prüf Hülle, Klemmen und Steckverbindungen."],
       ["Im Ausland", ["Italien: 50×50 cm Warntafel mit rot-weißen Streifen zwingend vorgeschrieben.", "Spanien: Bei zwei überstehenden Rädern zwei Warntafeln versetzt anbringen.", "Portugal: Warntafel auch bei nicht überstehender Ladung Pflicht."]]] },
@@ -2138,7 +2179,7 @@ const WISSEN_KURZ = {
       ["Vorher üben", "Fahre 4 bis 6 Wochen vorher 2 bis 3 Mal pro Woche. Teste dabei auch dein Gepäck."],
       ["Packliste", ["Pflicht: Multitool, Ersatzschlauch, Reifenheber und Flickzeug.", "Dazu Regenkleidung und ein Erste-Hilfe-Set.", "Schweres tief und mittig packen, dann bleibt das Rad stabil."]]] },
   "bodensee": { einleitung: "Einmal rund um den Bodensee: Die Strecke ist gut ausgeschildert und fast überall flach.",
-    abschnitte: [["Strecke und Dauer", ["Rund 260 km durch Deutschland, Österreich und die Schweiz.", "3 Tage für Sportliche oder mit dem E-Bike, 4 bis 5 Tage mit Besichtigungen.", "7 Tage für Familien und alle, die baden und entdecken wollen."]],
+    abschnitte: [["Strecke und Dauer", ["Rund 260 km durch Deutschland, Österreich und die Schweiz.", "3 Tage für Sportliche oder mit dem E-Bike, 4 bis 5 Tage mit Besichtigungen.", "7 Tage für Familien und alle, die baden und die Gegend erkunden wollen."]],
       ["Wie schwer ist es", "Die Tour ist leicht bis mittel. Für Familien und Freizeitfahrer sind 40 bis 60 km am Tag ideal."],
       ["Beste Reisezeit", ["Weniger Hitze und Trubel hast du im Juni oder September.", "Im Sommer sind die Wege voll und die Unterkünfte deutlich teurer."]],
       ["Mit dem E-Bike", ["Akku über Nacht voll laden.", "Dauer-Turbo meiden, er verkürzt die Reichweite stark.", "Viele Hotels, Cafés und Häfen bieten Steckdosen oder Ladepunkte."]]] },
@@ -2147,18 +2188,18 @@ const WISSEN_KURZ = {
       ["Beste Reisezeit", "Am besten fährst du von Mai bis September. In der kalten Zeit haben weniger Fähren, Biergärten und Unterkünfte offen."],
       ["Planung", ["Geübte schaffen etwa 70 km am Tag, die Strecke hat kaum Steigungen.", "Mit dem Zug erreichst du alle größeren Städte als Start oder Ziel.", "Passau–Wien und Wien–Budapest sind sehr voll. Unterkünfte am besten vorher buchen.", "Das Ufer kannst du meist alle 5 bis 10 km über eine Brücke wechseln."]]] },
   "reifendruck": { einleitung: "Der richtige Reifendruck sorgt für Sicherheit, Stabilität und Fahrkomfort. Wie viel Luft du brauchst, hängt von mehreren Dingen ab.",
-    abschnitte: [["Davon hängt der Druck ab", ["Reifengröße und Reifenbreite. Je breiter der Reifen, desto weniger Luft braucht er.", "Gewicht von dir und deinem Rad. Schwerere Fahrer und Räder brauchen mehr Luft.", "Der Untergrund: auf Asphalt mehr Druck, im Gelände und bei Schnee weniger."]],
+    abschnitte: [["Davon hängt der Druck ab", ["Reifengröße und Reifenbreite: Je breiter der Reifen, desto niedriger der nötige Luftdruck.", "Dein Gewicht und das deines Rads: Je schwerer, desto mehr Luftdruck.", "Der Untergrund: auf Asphalt mehr Druck, im Gelände und bei Schnee weniger."]],
       ["Richtwert für dein E-Bike", ["Als Ausgangswert gelten etwa 3 bis 5 bar, je nach Reifen, Gewicht und Fahrweise.", "Bleib immer zwischen dem Minimal- und Maximalwert, der auf der Seitenwand des Reifens steht.", "Vorne brauchst du weniger Luftdruck als hinten."]],
-      ["So prüfst du den Druck", ["Schnell: Drück den Reifen mit den Fingern zusammen.", "Genau: Miss mit einer Standpumpe mit Manometer. 1 bar entspricht 14,5 psi.", "Jedes Ventil verliert mit der Zeit Luft. Prüf den Druck deshalb regelmäßig."]],
-      ["Gepäck zählt mit", "Helm, Rucksack und Taschen ändern den richtigen Druck merklich. Rechne das Zusatzgewicht auf Tour mit ein."]] },
+      ["So prüfst du den Druck", ["Schnell: Drück den Reifen mit den Fingern zusammen.", "Genau: Nutze eine Standpumpe mit Druckanzeige. 1 bar entspricht 14,5 psi.", "Jedes Ventil verliert mit der Zeit Luft. Prüf den Druck deshalb regelmäßig."]],
+      ["Gepäck zählt mit", "Berücksichtige beim Reifendruck auf Tour auch das Gewicht von Helm, Rucksack und Taschen."]] },
   "flicken": { einleitung: "Ein Platten unterwegs und kein Ersatzschlauch dabei? Mit dem richtigen Material flickst du das Loch selbst.",
     abschnitte: [["Das brauchst du", "Flickset, Reifenheber und eine Pumpe. Für unterwegs reichen ein kleines Flickset und eine kompakte Minipumpe."],
-      ["Schlauch raus, Loch finden", ["Laufrad ausbauen, Reifen mit Reifenhebern von der Felge lösen, Schlauch herausziehen.", "Schlauch aufpumpen und das Loch hören oder fühlen.", "Kein Wasserbad zur Hand? Mit Wasser aus der Trinkflasche findest du das Loch."]],
+      ["Schlauch raus, Loch finden", ["Laufrad ausbauen, Reifen mit Reifenhebern von der Felge lösen, Schlauch herausziehen.", "Pumpe den Schlauch auf und hör oder fühl, wo Luft entweicht.", "Kein Wasserbad zur Hand? Mit Wasser aus der Trinkflasche findest du das Loch."]],
       ["Loch flicken", ["Stelle mit dem Stift markieren, Luft ablassen, mit Schleifpapier aufrauen.", "Kleber auftragen und etwa 5 Minuten trocknen lassen.", "Flicken fest andrücken und beschweren. Nach etwa 10 Minuten die Folie abziehen."]],
       ["Wieder einbauen", ["Aufpumpen und prüfen, ob noch Luft entweicht.", "Felge und Reifen innen auf spitze Gegenstände prüfen.", "Schlauch leicht aufgepumpt einlegen, Reifen aufziehen, voll aufpumpen, Laufrad einbauen."]]] },
   "kette": { einleitung: "Eine saubere, geölte Kette läuft leiser, nutzt sich weniger ab und rostet weniger. In ein paar Minuten bist du fertig.",
     abschnitte: [["Vorbereiten", ["Leg Zeitung oder Karton unter das Rad und zieh Handschuhe an.", "Ohne Montageständer stellst du das Rad stabil auf Sattel und Lenker.", "Schalte in einen mittleren Gang, damit die Kette nicht abspringt."]],
-      ["Reinigen", ["Grober Schmutz: Lappen um die Kette legen und die Kurbel rückwärts drehen.", "Dann Bremsreiniger als Spray auf ein Tuch sprühen und die Kette damit abziehen.", "Mit einer alten Zahnbürste die Zwischenräume säubern, dann trocknen lassen."]],
+      ["Reinigen", ["Grober Schmutz: Lappen um die Kette legen und die Kurbel rückwärts drehen.", "Dann Bremsreiniger als Spray auf ein Tuch sprühen und die Kette damit abwischen.", "Mit einer alten Zahnbürste die Zwischenräume säubern, dann trocknen lassen."]],
       ["Ölen", ["Auf jedes Kettenglied einen Tropfen Öl geben.", "Kurbel drehen, bis sich das Öl verteilt. Überschüssiges Öl mit einem Tuch abwischen."]],
       ["Wie oft?", "Als Hobbyfahrer ölst du etwa einmal im Monat. Reinige die Kette, wenn sie sichtlich schwarz ist."]] }
 };
@@ -2430,11 +2471,11 @@ function empfehlung(typ, k = {}) {
     warntafel: () => ({ typ, bild: BILD("empfehlung-warntafel.webp"), menge: k.land === "es" && bikes > 1 ? 2 : 1,
       anlass: land ? `Pflicht in ${land.name}` : "Fährst du nach Italien, Spanien oder Portugal?",
       gruende: [land ? land.regel : "Dort ist die Warntafel laut HiLo Pflicht, in Italien 50 × 50 cm mit rot-weißen Streifen.",
-        "Eine Tafel für drei Länder: eine Seite für Italien, gewendet für Spanien und Portugal.",
-        "4 Schnellspanner, hält am Spannseil der Heckträger-Hülle. Die Tasche schützt vor Kratzern zwischen Rädern und Tafel."] }),
+        "Eine Tafel für drei Länder: eine Seite für Italien, die andere für Spanien und Portugal.",
+        "4 Schnellspanner halten die Tafel am Spannseil der Heckträger-Hülle. Die Tasche schützt vor Kratzern zwischen Rädern und Tafel."] }),
     rahmenschutz: () => ({ typ, bild: BILD("empfehlung-rahmenschutz.webp"),
       anlass: bikes > 1 ? "Stehen zwei Räder auf dem Träger?" : "Hält der Träger dein Rad am Rahmen?",
-      gruende: ["2 Pedalschützer: Die Pedale zerkratzen den Lack des anderen Rads nicht.",
+      gruende: ["2 Pedalschützer schützen den Lack des anderen Rads vor Kratzern durch die Pedale.",
         "4 Rahmenschützer aus 3 mm Neopren für Rahmenrohre von 5 bis 28 cm.",
         "Passt unter den Haltearm des Heckträgers."] }),
     zweitesSet: () => ({ typ: "transport", start: { farbe: gegenfarbe(ZUSTAND.farbe) }, menge: Math.max(1, bikes - 1),
@@ -2443,20 +2484,20 @@ function empfehlung(typ, k = {}) {
         "In der anderen Farbe: Blau und Rot sind laut HiLo „perfekt für Paare, um die Hüllen auseinanderhalten zu können“.",
         "Hält laut HiLo auch bei Autobahntempo. 4,7 Sterne aus 550 Bewertungen."] }),
     heckhuelle: () => ({ typ, bild: BILD("empfehlung-heckhuelle.webp"),
-      anlass: "Fahren beide Räder hinten am Auto mit?",
-      gruende: ["Deckt zwei E-Bikes komplett ab, nur unten offen, 210 × 115 × 80 cm.",
+      anlass: "Reist du mit Kastenwagen oder Camper Van?",
+      gruende: ["Deckt zwei E-Bikes bis auf die Unterseite ab, 210 × 115 × 80 cm.",
         "Laut HiLo komplett wasserdicht: 600D Ripstop mit PU-Beschichtung.",
-        "6 m Spannseil mit Sicherheitskarabiner. HiLo empfiehlt sie, wenn dein Auto Träger und Räder im Windschatten verdeckt."] }),
+        "6 m Spannseil mit Sicherheitskarabiner. HiLo beschreibt sie für Kastenwagen und Camper Vans, nicht für den PKW."] }),
     wohnmobilhuelle: () => ({ typ,
-      anlass: "Reist ihr mit dem Wohnmobil?",
+      anlass: "Reist du mit dem Wohnmobil?",
       gruende: ["Für 2 bis 3 E-Bikes bis 29 Zoll am Wohnmobil.",
         "Aus 420D Ripstop.",
         "Nur fürs Wohnmobil: Sie ist hinten offen, am Auto wäre der Luftwiderstand laut HiLo zu hoch."] }),
     unterhose: () => ({ typ,
       anlass: land ? "Lange Touren am Ziel?" : "Drückt es nach längeren Touren?",
       gruende: ["„Das Polster fährt … direkt an deinem Körper mit“ und bleibt bei jeder Bewegung an der richtigen Stelle.",
-        "Laut HiLo „die wirksamste Lösung gegen Druckstellen und Sitzschmerzen“.",
-        "Unsichtbar unter jeder Hose, Größen S bis 3XL. Im 2+1-Paket hast du drei Hosen zum Wechseln."] }),
+        "Für mehr Sitzkomfort auf längeren Touren.",
+        "Unauffällig unter deiner Hose, Größen S bis 3XL. Im 2+1-Paket hast du drei Hosen zum Wechseln."] }),
     sattelbezug: () => ({ typ, menge: land && bikes > 2 ? 2 : 1,
       anlass: land ? "Stehen die Räder am Ziel draußen?" : "Steht dein Rad draußen?",
       gruende: ["Hält den Sattel beim Parken trocken: „Dein Hintern bleibt trocken“.",
@@ -2476,14 +2517,14 @@ function empfehlung(typ, k = {}) {
     /* Rucksäcke: Gründe aus HiLos FAQ und Produktbildern (Quellen in inhalte.md) */
     rucksack14: () => ({ typ,
       anlass: k.ort ? `Für deine Touren rund um ${k.ort}` : "Für Tagestouren am Ziel",
-      gruende: ["Nur 620 g. Das atmungsaktive System hält den Rücken trocken, dazu Helm- und Flaschenhalter.",
-        "In die Seitenfächer passen laut HiLo 2 Trinkflaschen. Innen ist Platz für Jause, T-Shirt und Regenjacke, oben ein Fach für Wertsachen.",
+      gruende: ["Wiegt 620 g und hat Helm- und Flaschenhalter. Das atmungsaktive System hilft, den Rücken trocken zu halten.",
+        "In die Seitenfächer passen laut HiLo 2 Trinkflaschen. Innen ist Platz für Proviant, T-Shirt und Regenjacke, oben ein Fach für Wertsachen.",
         "Bei leichtem Regen dicht. Für starken Dauerregen gibt es laut HiLo den gelben Neopren-Überzug."] }),
     rucksack25: () => ({ typ,
       anlass: k.ort ? `Für deine Touren rund um ${k.ort}` : "Für Touren bei jedem Wetter",
       gruende: ["Laut HiLo „absolut wasserdicht“: 600D Canvas und wasserdichte Reißverschlüsse.",
-        "Rolltop von 22 bis 27 Liter, mit Notebook-Fach bis 15,6 Zoll. Für Fahrrad, Büro und Freizeit.",
-        "Gepolsterter Rücken, Brust- und Hüftgurt einstellbar, den Hüftgurt kannst du abnehmen."] })
+        "22 bis 27 Liter Stauraum, Rollverschluss und Notebook-Fach bis 15,6 Zoll. Für Fahrrad, Büro und Freizeit.",
+        "Der Rücken ist gepolstert, Brust- und Hüftgurt sind einstellbar. Den Hüftgurt kannst du abnehmen."] })
   };
   return { klasse: "empfehlung", empf: typ, ...E[typ]() };
 }
@@ -2499,12 +2540,12 @@ function setupFuellen() {
 
 /* ---------- Wenn's drückt: nur HiLos eigene Aussagen ---------- */
 const DRUECKT = [
-  { id: "damm", label: "Druck im Dammbereich", text: "Stell die Neigung mit der Wasserwaage waagerecht ein (Schritt 4). Laut HiLo ist die richtige Neigung „entscheidend, um Druckstellen und Taubheitsgefühle im Dammbereich zu vermeiden“. Optional senkst du die Sattelspitze etwas ab.", quelle: ["Fahrradsattel einstellen", "https://hilosports.de/blogs/montage-anleitungen/fahrradsattel-einstellen"] },
-  { id: "sitzknochen", label: "Die Sitzknochen tun weh", text: "Prüf zuerst, ob dein Modell zu deiner Haltung passt. Über die Radunterhose schreibt HiLo: „Das ergonomische Sitzpolster der KOMFORO Radunterhose verteilt den Druck gleichmäßig. In Kombination mit einem passenden Sattel fährst du wieder schmerzfrei.“", box: true, quelle: ["Radunterhose Herren", "https://hilosports.de/products/komforo%E2%84%A2-radunterhose-herren-gepolstert"] },
-  { id: "wund", label: "Wunder Po nach der Tour", text: "„Die häufigste Ursache ist Reibung und Druck auf immer dieselben Stellen. Eine gepolsterte Radunterhose dämpft den Druck, die flachen Nähte verhindern das Scheuern – und das atmungsaktive Material hält die Haut trocken.“", box: true, quelle: ["Radunterhose Herren", "https://hilosports.de/products/komforo%E2%84%A2-radunterhose-herren-gepolstert"] },
-  { id: "druckstellen", label: "Druckstellen trotz gutem Sattel", text: "„Das Polster fährt im Gegensatz zu Sattelbezug oder Gel-Sattel direkt an deinem Körper mit und bleibt bei jeder Bewegung an der richtigen Stelle. Genau deshalb ist die Radunterhose die wirksamste Lösung gegen Druckstellen und Sitzschmerzen.“ Unter der Radunterhose trägst du keine normale Unterwäsche.", box: true, quelle: ["Radunterhose Herren", "https://hilosports.de/products/komforo%E2%84%A2-radunterhose-herren-gepolstert"] },
+  { id: "damm", label: "Druck im Dammbereich", text: "Richte den Sattel mit einer Wasserwaage waagerecht aus (Schritt 4). Laut HiLo ist die richtige Neigung „entscheidend, um Druckstellen und Taubheitsgefühle im Dammbereich zu vermeiden“. Optional senkst du die Sattelspitze etwas ab.", quelle: ["Fahrradsattel einstellen", "https://hilosports.de/blogs/montage-anleitungen/fahrradsattel-einstellen"] },
+  { id: "sitzknochen", label: "Die Sitzknochen tun weh", text: "Prüf zuerst, ob dein Sattelmodell zu deiner Sitzhaltung passt. Über die Radunterhose schreibt HiLo: „Das ergonomische Sitzpolster der KOMFORO Radunterhose verteilt den Druck gleichmäßig.“", box: true, quelle: ["Radunterhose Herren", "https://hilosports.de/products/komforo%E2%84%A2-radunterhose-herren-gepolstert"] },
+  { id: "wund", label: "Wunder Po nach der Tour", text: "„Die häufigste Ursache ist Reibung und Druck auf immer dieselben Stellen. Eine gepolsterte Radunterhose dämpft den Druck …“", box: true, quelle: ["Radunterhose Herren", "https://hilosports.de/products/komforo%E2%84%A2-radunterhose-herren-gepolstert"] },
+  { id: "druckstellen", label: "Druckstellen trotz gutem Sattel", text: "„Das Polster fährt im Gegensatz zu Sattelbezug oder Gel-Sattel direkt an deinem Körper mit und bleibt bei jeder Bewegung an der richtigen Stelle.“ Unter der Radunterhose trägst du keine normale Unterwäsche.", box: true, quelle: ["Radunterhose Herren", "https://hilosports.de/products/komforo%E2%84%A2-radunterhose-herren-gepolstert"] },
   { id: "knie", label: "Das Knie zwickt", text: "„Eine falsch eingestellte Sitzhöhe ist der häufigste Grund für Knieschmerzen beim Radfahren.“ Stell die Höhe neu ein (Schritt 3).", quelle: ["Richtige Sitzposition", "https://hilosports.de/blogs/montage-anleitungen/richtige-sitzposition-auf-dem-fahrrad"] },
-  { id: "rutschen", label: "Ich rutsche hin und her", text: "Laut HiLo ein Zeichen für eine falsche Sitzposition. Prüf die Höhe (Schritt 3) und die Position vor oder zurück (Schritt 5).", quelle: ["Richtige Sitzposition", "https://hilosports.de/blogs/montage-anleitungen/richtige-sitzposition-auf-dem-fahrrad"] },
+  { id: "rutschen", label: "Ich rutsche hin und her", text: "Laut HiLo deutet das auf eine falsche Sitzposition hin. Prüf die Sattelhöhe (Schritt 3) und ob der Sattel zu weit vorn oder hinten sitzt (Schritt 5).", quelle: ["Richtige Sitzposition", "https://hilosports.de/blogs/montage-anleitungen/richtige-sitzposition-auf-dem-fahrrad"] },
   { id: "haende", label: "Die Hände kribbeln", text: "Pass die Lenkerhöhe an: Arme leicht angewinkelt, Handgelenke gerade (Schritt 6).", quelle: ["Richtige Sitzposition", "https://hilosports.de/blogs/montage-anleitungen/richtige-sitzposition-auf-dem-fahrrad"] }
 ];
 function druecktBauen() {
@@ -2591,7 +2632,8 @@ function zielName(k) {
 
 /* Was im Plan als Erstes fehlt, je nach Guide. Sattel-Kunden brauchen für die Fahrt zuerst den Schutz: laut HiLos Hilfe-Center am Auto
    das Transportschutz-Set (eins je E-Bike), am Wohnmobil die Wohnmobil-Hülle für 2 bis 3 E-Bikes. Set-Kunden bekommen, was zum Set
-   noch fehlt. Je Plan die 2 wichtigsten */
+   noch fehlt. Die Heckträger-Hülle nie für „Heckträger am Auto“: HiLo beschreibt sie für Kastenwagen und Camper Vans, nicht für den
+   PKW (Copy-Anweisung von HiLo, 04.12.). Je Plan die 2 wichtigsten */
 function reiseEmpfehlungen(k) {
   const typen = [], pflicht = LAENDER[k.land].art === "pflicht";
   if (k.produkt === "sattel") {
@@ -2602,8 +2644,7 @@ function reiseEmpfehlungen(k) {
   }
   if (pflicht) typen.push("warntafel");
   if (k.bikes > 1) typen.push("zweitesSet");
-  if (k.fahrzeug === "auto" && k.bikes === 2) typen.push("heckhuelle");
-  else if (k.fahrzeug === "wohnmobil" && k.bikes > 1) typen.push("wohnmobilhuelle");
+  if (k.fahrzeug === "wohnmobil" && k.bikes > 1) typen.push("wohnmobilhuelle");
   typen.push("rahmenschutz", "sattelbezug");
   return typen.slice(0, 2);
 }
@@ -2622,16 +2663,16 @@ function fahrplan(k) {
   if (!frueh) { tourTag = plusTage(heute(), 1); while (belegt.includes(isoTag(tourTag))) tourTag = plusTage(tourTag, 1); }
   const schritte = [
     { tag: heute(), kurz: "Bestellen", ikon: "i-korb", titel: "Fehlendes Zubehör bestellen", text: `${tageBis(bestellBis) > 0 ? `Am besten bis ${datumKurz(bestellBis)}.` : "Am besten heute."} ${LIEFERUNG}`, mail: { id: "plan", kurz: "Dein Reise-Plan mit allem, was dir noch fehlt", wann: "sofort nach dem Plan" } },
-    tourTag < packen && { tag: tourTag, kurz: "Touren", ikon: "i-route", titel: `Touren ${amZiel} aussuchen`, text: "Schau dir die Touren auf der Karte an und schick dir deine Favoriten aufs Handy. Dann ist am Ziel alles bereit.", link: ["#rp-touren", "Zu deinen Touren"], mail: { id: "touren", kurz: `Deine Touren ${amZiel}`, wann: frueh ? "21 Tage vor der Abfahrt" : "kurz nach dem Plan" } },
+    tourTag < packen && { tag: tourTag, kurz: "Touren", ikon: "i-route", titel: `Touren ${amZiel} aussuchen`, text: "Schau dir die Touren auf der Karte an und schick dir deine Favoriten aufs Handy. So hast du sie am Ziel griffbereit.", link: ["#rp-touren", "Zu deinen Touren"], mail: { id: "touren", kurz: `Deine Touren ${amZiel}`, wann: frueh ? "21 Tage vor der Abfahrt" : "kurz nach dem Plan" } },
     { tag: plusTage(k.abfahrt, -14), kurz: "Ist alles da?", ikon: "i-glocke", titel: "Noch 2 Wochen: Ist alles da?", text: "Fehlt noch etwas, ist jetzt ein guter Zeitpunkt zum Bestellen.", mail: { id: "erinnerung", kurz: "Erinnerung, nur wenn noch etwas fehlt", wann: "14 Tage vor der Abfahrt" } },
-    { tag: packen, kurz: "Packliste", ikon: "i-rucksack", titel: "Packliste für die Touren", text: "Multitool, Ersatzschlauch, Reifenheber und Flickzeug sind laut HiLo Pflicht im Gepäck. Dazu der passende Rucksack für die Touren am Ziel.", link: ["#rp-rucksack", "Zum Rucksack für deine Touren"], mail: { id: "rucksack", kurz: "Packliste und dein Rucksack mit 10\u00a0% Rabatt", wann: "10 Tage vor der Abfahrt" } },
+    { tag: packen, kurz: "Packliste", ikon: "i-rucksack", titel: "Packliste für die Touren", text: "Multitool, Ersatzschlauch, Reifenheber und Flickzeug sind laut HiLo Pflicht im Gepäck. Wähle dazu einen passenden Rucksack für deine Touren am Ziel.", link: ["#rp-rucksack", "Zum Rucksack für deine Touren"], mail: { id: "rucksack", kurz: "Packliste und dein Rucksack mit 10\u00a0% Rabatt", wann: "10 Tage vor der Abfahrt" } },
     set
-      ? { tag: bestellBis, kurz: "Probe anlegen", ikon: "i-video", titel: "Einmal zur Probe anlegen", text: `Akku-, Motor- und Lenker-Hülle mit HiLos Videos${tafel ? ", dazu die Warntafel am Träger testen" : ""}.`, link: ["#transport-anlegen", "Zur Anleitung mit Videos"], mail: { id: "anlegen", kurz: "Die 3 Videos zum Anlegen", wann: "7 Tage vor der Abfahrt" } }
+      ? { tag: bestellBis, kurz: "Probe anlegen", ikon: "i-video", titel: "Einmal zur Probe anlegen", text: `Akku-, Motor- und Lenker-Hülle nach HiLos Videos anlegen${tafel ? ", dazu die Warntafel am Träger testen" : ""}.`, link: ["#transport-anlegen", "Zur Anleitung mit Videos"], mail: { id: "anlegen", kurz: "Die 3 Videos zum Anlegen", wann: "7 Tage vor der Abfahrt" } }
       : { tag: bestellBis, kurz: "Sattel prüfen", ikon: "i-regler", titel: "Bereit für lange Tourentage", text: "Prüf in Ruhe Höhe, Neigung und Position deines Sattels nach HiLos Anleitung. Für lange Touren empfiehlt HiLo im Ratgeber eine gepolsterte Radunterhose.", link: ["#sattel-einstellen", "Zur Anleitung in 6 Schritten"], mail: { id: "sitzen", kurz: "Bereit für lange Tourentage", wann: "7 Tage vor der Abfahrt" } },
     { tag: plusTage(k.abfahrt, -1), kurz: "Check", ikon: "i-liste", titel: "Morgen geht's los", text: `Akku raus${set ? ", Hüllen an" : ""}${tafel ? ", Warntafel dran" : ""}, Rückleuchten und Kennzeichen frei.`, link: set ? ["#transport-check", "Zum Check vor der Abfahrt"] : ["#rp-regeln", "Was am Ziel gilt"], mail: { id: "check", kurz: "Dein Check vor der Abfahrt", wann: "1 Tag vor der Abfahrt" } },
-    { tag: k.abfahrt, kurz: "Abfahrt", ikon: FAHRZEUG_IKON[k.fahrzeug], abfahrt: true, titel: "Abfahrt", text: `Bei Pausen Spanngurte und Schutz prüfen und nachziehen.${set ? " Die Hüllen halten laut HiLo auch bei Autobahntempo." : ""}` },
+    { tag: k.abfahrt, kurz: "Abfahrt", ikon: FAHRZEUG_IKON[k.fahrzeug], abfahrt: true, titel: "Abfahrt", text: `Bei Pausen Spanngurte und Schutz prüfen und die Gurte nachziehen.${set ? " Die Hüllen halten laut HiLo auch bei Autobahntempo." : ""}` },
     { tag: plusTage(k.abfahrt, 1), kurz: "Ankunft", ikon: "i-pin", titel: `Angekommen${k.ort ? " in " + k.ort : ""}`, text: set ? "Vor der ersten Fahrt die Motor-Hülle abnehmen. Unter 16 °C kann die Akku-Hülle laut HiLo auch beim Fahren dranbleiben." : "Steht dein Rad draußen, hält der Sattelbezug den Sattel laut HiLo beim Parken trocken.", touren: true, mail: { id: "ankunft", kurz: k.ort ? `Willkommen in ${k.ort}` : "Willkommen am Ziel", wann: "1 Tag nach der Abfahrt" } },
-    { tag: plusTage(k.abfahrt, k.tage + 1), kurz: "Zuhause", ikon: "i-haus", titel: "Wieder zuhause", text: set ? "Akku-Hülle bei 30 °C in der Waschmaschine waschen. Alle drei Hüllen eignen sich auch zum Überwintern gegen Staub." : "Zuhause geht's weiter: Touren in deiner Nähe findest du im HiLo Guide.", link: set ? null : ["#sattel-touren", "Touren in deiner Nähe"], mail: { id: "zuhause", kurz: set ? "Pflege und deine Meinung zur Reise" : "Wie war's? Und Touren in deiner Nähe", wann: "1 Tag nach der Rückkehr" } }
+    { tag: plusTage(k.abfahrt, k.tage + 1), kurz: "Zuhause", ikon: "i-haus", titel: "Wieder zuhause", text: set ? "Akku-Hülle bei 30 °C in der Waschmaschine waschen. Alle drei Hüllen eignen sich beim Überwintern auch als Staubschutz." : "Zuhause geht's weiter: Touren in deiner Nähe findest du im HiLo Guide.", link: set ? null : ["#sattel-touren", "Touren in deiner Nähe"], mail: { id: "zuhause", kurz: set ? "Pflege und deine Meinung zur Reise" : "Deine Meinung und Touren in deiner Nähe", wann: "1 Tag nach der Rückkehr" } }
   ].filter(Boolean);
   /* Unterwegs ohne das Bestellen, ab heute (am Abfahrtstag die Abfahrt). Nach Datum: bei kurzfristigen Reisen kann der Touren-Tag
      hinter die Erinnerung rutschen */
@@ -2731,11 +2772,11 @@ function planStartZeigen(k) {
   const seite = $("#reiseplan"), start = planStart && planStart.search === location.search ? planStart : null;
   const oben = $("[data-plan-start]", seite), feld = $("[data-plan-mail-feld]", seite);
   oben.hidden = !start;
-  oben.innerHTML = start ? `<span class="rp-g-ikon">${ikon("i-haken")}</span><div><b>Dein Reise-Plan ist gestartet</b><p>Den Link zum Plan bekommst du gleich an ${esc(start.mail)}, danach erinnern wir dich bis nach der Reise, jeweils zum richtigen Tag.</p><button type="button" class="text-link" data-mail-zeigen="plan">Mail 1 ansehen${ikon("i-weiter")}</button></div>
+  oben.innerHTML = start ? `<span class="rp-g-ikon">${ikon("i-haken")}</span><div><b>Dein Reise-Plan ist gestartet</b><p>Den Link zum Plan bekommst du gleich an ${esc(start.mail)}. Danach erinnert dich HiLo bis nach der Reise jeweils am geplanten Tag.</p><button type="button" class="text-link" data-mail-zeigen="plan">Mail 1 ansehen${ikon("i-weiter")}</button></div>
     <details class="rp-klaviyo"><summary>Test-Hub: Das ginge jetzt an Klaviyo${ikon("i-runter")}</summary><pre>${esc(JSON.stringify(klaviyoDaten(k, start.mail), null, 2))}</pre><p>Im Shop schickt der Hub diese Daten mit dem öffentlichen Schlüssel von HiLos Klaviyo. Ein Flow startet mit „Reise-Plan erstellt“, die übrigen Mails richten sich nach dem Abfahrtsdatum im Profil. Hier geht nichts raus.</p></details>` : "";
   feld.innerHTML = start
-    ? `<span class="erinnern-ikon">${ikon("i-haken")}</span><div><h2 id="plan-mail-titel">Deine Erinnerungen laufen</h2><p>Jede kommt zum richtigen Tag, bis nach der Reise. Abmelden geht jederzeit.</p></div>`
-    : `<span class="erinnern-ikon">${ikon("i-glocke")}</span><div><h2 id="plan-mail-titel">Lass dich erinnern</h2><p>Wir erinnern dich an jeden Schritt aus dem Fahrplan, jeweils zum richtigen Tag.</p></div>
+    ? `<span class="erinnern-ikon">${ikon("i-haken")}</span><div><h2 id="plan-mail-titel">Deine Erinnerungen laufen</h2><p>Bis nach der Reise kommt jede Erinnerung am geplanten Tag. Abmelden geht jederzeit.</p></div>`
+    : `<span class="erinnern-ikon">${ikon("i-glocke")}</span><div><h2 id="plan-mail-titel">Lass dich erinnern</h2><p>HiLo erinnert dich an jeden Schritt aus dem Fahrplan, jeweils am geplanten Tag.</p></div>
       ${KONTO ? `<div class="mail-form"><button class="knopf" type="button" data-plan-go>Erinnerungen starten</button></div>` : `<form class="mail-form" data-plan-mail novalidate><input type="email" name="mail" placeholder="deine@email.de" autocomplete="email" aria-label="Deine E-Mail-Adresse"><button class="knopf" type="submit">Erinnern lassen</button></form><p class="mail-danke" data-mail-danke hidden role="alert"></p>`}`;
 }
 
@@ -2748,7 +2789,7 @@ function planZeigen(k) {
   const tage = tageBis(k.abfahrt), aufReise = istUnterwegs(k), typen = reiseEmpfehlungen(k), bestellBis = plusTage(k.abfahrt, -7), plan = fahrplan(k);
   const bikes = `${k.bikes} E-Bike${k.bikes > 1 ? "s" : ""}`;
   const mails = plan.filter(s => s.mail), kurzTag = d => d.toLocaleDateString("de-DE", { day: "numeric", month: "short" });
-  const bestellText = tageBis(bestellBis) > 0 ? `Bestell am besten bis ${datumKurz(bestellBis)}, dann ist alles rechtzeitig da.` : "Bestell am besten heute, dann ist alles rechtzeitig da.";
+  const bestellText = tageBis(bestellBis) > 0 ? `Bestell am besten bis ${datumKurz(bestellBis)}, dann bleibt genug Zeit für den Versand.` : "Bestell am besten heute, damit genug Zeit für den Versand bleibt.";
   const kopf = (nr, id, titel, text, aktion = "") => `<div class="rp-kopf"><span class="rp-nr" aria-hidden="true">${nr}</span><div><h2 id="${id}">${titel}</h2>${text ? `<p>${text}</p>` : ""}</div>${aktion}</div>`;
   const schritt = s => {
     const t = tageBis(s.tag);
@@ -2801,10 +2842,10 @@ function planZeigen(k) {
   $("[data-plan-blick]", seite).innerHTML = [
     kachel("#rp-touren", "", "i-route", "Touren am Ziel", k.ort ? "Rundtour und 5 Touren" : "Touren finden", k.ort ? `rund um ${esc(k.ort)}` : "Urlaubsort eingeben"),
     kachel("#rp-regeln", land.art, land.art === "pflicht" ? "i-warnung" : "i-info", land.art === "info" ? "Dein Reiseland" : imLand(land).replace(/^i/, "I"), land.art === "pflicht" ? "Warntafel ist Pflicht" : land.art === "gut" ? "Keine Warntafel nötig" : "Regeln prüfen", "Was dort gilt"),
-    kachel("#rp-fehlt", "", "i-korb", aufReise ? "Für die nächste Reise" : "Das fehlt dir noch", `${typen.length} ${typen.length === 1 ? "Produkt" : "Produkte"}`, aufReise ? `Dauerhaft ${VORTEIL.prozent}\u00a0% für dich` : tageBis(bestellBis) > 0 ? `Bestell bis ${kurzTag(bestellBis)}` : "Bestell am besten heute"),
+    kachel("#rp-fehlt", "", "i-korb", aufReise ? "Für die nächste Reise" : "Das fehlt dir noch", `${typen.length} ${typen.length === 1 ? "Produkt" : "Produkte"}`, aufReise ? `Dauerhaft ${VORTEIL.prozent}\u00a0% Rabatt` : tageBis(bestellBis) > 0 ? `Bestell bis ${kurzTag(bestellBis)}` : "Bestell am besten heute"),
     kachel("#rp-fahrplan", "", "i-kalender", "Dein Fahrplan", `${plan.length} ${plan.length === 1 ? "Schritt" : "Schritte"}`, mails.length === 1 ? "1 Mail erinnert dich" : `${mails.length} Mails erinnern dich`)
   ].join("");
-  $("[data-plan-touren]", seite).innerHTML = `${kopf(1, "rp-touren-titel", k.ort ? `Deine Touren rund um ${esc(k.ort)}` : "Touren am Ziel", k.ort ? "Sofort eine Rundtour ab deinem Urlaubsort, nach etwa einer halben Minute fünf echte Touren aus Tourenportalen. Jede mit Länge und Höhenmetern, so planst du die Tage mit dem E-Bike." : "Gib deinen Urlaubsort ein, dann findest du hier Touren für die Tage am Ziel.")}
+  $("[data-plan-touren]", seite).innerHTML = `${kopf(1, "rp-touren-titel", k.ort ? `Deine Touren rund um ${esc(k.ort)}` : "Touren am Ziel", k.ort ? "Du siehst sofort eine Rundtour ab deinem Urlaubsort und nach etwa einer halben Minute fünf echte Touren aus Tourenportalen. Länge und Höhenmeter jeder Tour helfen dir, deine E-Bike-Tage zu planen." : "Gib deinen Urlaubsort ein, dann findest du hier Touren für die Tage am Ziel.")}
     <div data-finder="plan" data-anlass="reise"${k.ort ? ` class="still"` : ""}></div>`;
   rucksackZeigen(k, rucksackTyp(k));
   $("[data-plan-regeln]", seite).innerHTML = `${kopf(2, "rp-regeln-titel", `Was ${imZiel} gilt`, "Die Regeln für den Fahrradträger und HiLos Tipps für dein E-Bike unterwegs.")}
@@ -2813,7 +2854,7 @@ function planZeigen(k) {
         <p class="rh-marke">${ikon(land.art === "pflicht" ? "i-warnung" : "i-info")}${land.art === "pflicht" ? "Wichtig für deine Reise" : "Hinweis für deine Reise"}</p>
         <h3>${land.art === "pflicht" ? `Warntafel ist Pflicht ${imLand(land)}` : land.art === "gut" ? `Keine Warntafel nötig ${imLand(land)}` : "Regeln vor der Abfahrt prüfen"}</h3>
         <p>${land.regel}</p>${land.tipp ? `<p>${land.tipp}</p>` : ""}
-        <p class="rh-ueberall"><b>Überall gilt:</b> Rückleuchten, Blinker, Kamera und Kennzeichen dürfen nicht verdeckt sein. Auf dem Heckträger sollte der Akku laut HiLo immer raus.</p>
+        <p class="rh-ueberall"><b>Überall gilt:</b> Rückleuchten, Blinker, Kamera und Kennzeichen dürfen nicht verdeckt sein. HiLo empfiehlt, den Akku auf dem Heckträger immer herauszunehmen.</p>
         <p class="quelle">Aus HiLos Ratgeber <a href="https://hilosports.de/blogs/fahrrad-wissen-und-ratgeber/fahrrad-sicher-transportieren" target="_blank" rel="noopener">Fahrrad sicher transportieren</a>.</p>
       </div>
       <div class="rp-ebike">
@@ -2826,7 +2867,7 @@ function planZeigen(k) {
     <div class="empfehlungen rp-boxen" data-plan-boxen></div>`;
   $("[data-plan-boxen]", seite).replaceChildren(...typen.map(t => kaufbox(empfehlung(t, k))));
   const vorher = plan.filter(s => s.tag < k.abfahrt), unterwegs = plan.filter(s => s.tag >= k.abfahrt);
-  $("[data-plan-fahrplan]", seite).innerHTML = `${kopf(4, "rp-fahrplan-titel", "Dein Fahrplan bis nach der Reise", `Jeder Schritt mit Datum. Zu ${mails.length === 1 ? "einem Schritt" : `${mails.length} Schritten`} kommt eine Mail, die dich erinnert.`, `<button type="button" class="knopf hell klein" data-mail-zeigen="${mails[0].mail.id}">${ikon("i-mail")}${mails.length === 1 ? "Mail ansehen" : `Alle ${mails.length} Mails ansehen`}</button>`)}
+  $("[data-plan-fahrplan]", seite).innerHTML = `${kopf(4, "rp-fahrplan-titel", "Dein Fahrplan bis nach der Reise", `Jeder Schritt steht mit Datum im Plan. Zu ${mails.length === 1 ? "einem Schritt" : `${mails.length} Schritten`} bekommst du eine Erinnerung per Mail.`, `<button type="button" class="knopf hell klein" data-mail-zeigen="${mails[0].mail.id}">${ikon("i-mail")}${mails.length === 1 ? "Mail ansehen" : `Alle ${mails.length} Mails ansehen`}</button>`)}
     <div class="rp-zeitleiste${vorher.length ? "" : " eine"}">
       ${vorher.length ? `<div class="rp-spalte"><h3>Vor der Abfahrt</h3><ol class="rp-schritte">${vorher.map(schritt).join("")}</ol></div>` : ""}
       <div class="rp-spalte unterwegs"><h3>Unterwegs und danach</h3><ol class="rp-schritte">${unterwegs.map(schritt).join("")}</ol></div>
@@ -2835,7 +2876,7 @@ function planZeigen(k) {
   $("[data-plan-kontakt]", seite).innerHTML = `
     <div class="plan-kontakt">
       <section class="plan-mail" aria-labelledby="plan-mail-titel" data-plan-mail-feld></section>
-      <a class="wa-karte plan-wa" href="https://wa.me/${WHATSAPP.nummer}" data-whatsapp="${esc(waText)}" target="_blank" rel="noopener"><span class="wa-logo">${ikon("i-whatsapp")}</span><span><b>Fragen zur Reise? Schreib HiLo auf WhatsApp</b><small>${WHATSAPP.anzeige}, ${WHATSAPP.antwort}. Deine Reise steht schon in der Nachricht.</small></span>${ikon("i-extern")}</a>
+      <a class="wa-karte plan-wa" href="https://wa.me/${WHATSAPP.nummer}" data-whatsapp="${esc(waText)}" target="_blank" rel="noopener"><span class="wa-logo">${ikon("i-whatsapp")}</span><span><b>Fragen zur Reise? Schreib HiLo auf WhatsApp</b><small>${WHATSAPP.anzeige}, ${WHATSAPP.antwort}. Deine Reisedaten stehen schon in der Nachricht.</small></span>${ikon("i-extern")}</a>
     </div>
     <p class="demo-notiz">Test-Hub: Hier wird nichts verschickt und nichts gespeichert. Der Plan steht nur im Link dieser Seite. Im Shop gehen Plan und Einwilligung mit dem Start an Klaviyo, ein Flow mit dem Abfahrtsdatum schickt die Mails aus dem Fahrplan zum richtigen Tag, jede mit dem Link zu diesem Plan.</p>`;
   planStartZeigen(k);
@@ -2895,9 +2936,10 @@ function planHinweisSetzen() {
   });
 }
 
-/* HiLos Vorteile wie im Block „Deine Vorteile bei HiLo sports“ auf hilosports.de (Stand 25.11.2026, Quelle in inhalte.md). Stehen am
-   Ende jeder Mail ohne Kundenstimme. „Gratis Expressversand“ steht so nirgends bei HiLo: Versand ist erst ab 49 € frei */
-const USPS = [["i-paket", "Kostenloser Versand", "ab 49 € nach DE und AT"], ["i-lkw", "Express Lieferung", "in 2 bis 3 Werktagen bei dir"], ["i-retoure", "Kostenlose Retoure", "60 Tage Geld-zurück-Garantie"], ["i-hand", "Seit 2017 für dich da", "über 100.000 zufriedene Kunden"]];
+/* HiLos Vorteile am Ende jeder Mail ohne Kundenstimme, nur belegte Konditionen (HiLos Copy-Anweisung, 04.12.: Express, Geld-zurück-
+   Garantie und „über 100.000 Kunden“ sind nicht freigegeben). Versand laut hilosports.de/pages/versand-retouren, 60 Tage und das
+   kostenlose Rücksendelabel laut Widerrufsrecht (hilosports.de/policies/refund-policy, Stand 04.12.2026), Team in Dornbirn */
+const USPS = [["i-paket", "Kostenloser Versand", "ab 49 € nach DE und AT"], ["i-lkw", "Am selben Werktag verschickt", "bei Bestellung vor 10 Uhr"], ["i-retoure", "60 Tage Rückgabe", "mit kostenlosem Rücksendelabel"], ["i-chat", "Persönliche Hilfe", "vom Team in Vorarlberg"]];
 /* Kundenstimme zum Produkt (ohne Eintrag: HiLos Versprechen), Mail-Bild zum Produkt (HiLos Fotos in bilder/mail/, sonst das
    Produktbild auf heller Fläche) und der Name mit Artikel für „3 Gründe für …“ */
 const STIMME_ZU = { warntafel: "warntafel", transport: "anlegen", zweitesSet: "anlegen", rahmenschutz: "rahmenschutz" };
@@ -2966,10 +3008,10 @@ function reiseMails(k, boxen, rucksackBox) {
       const n = tageBis(k.abfahrt);
       return { betreff: `Dein E-Bike-Reiseplan: ${zielName(k)}`, vorschau: `${nochTage(n)}. Touren, Regeln und was dir noch fehlt.`,
         titel: `Dein Reiseplan für ${k.ort ? ort : k.land === "anders" ? "dein Ziel" : landName}`, bild: reiseBild(k.land, "ziel"),
-        copy: `${n === 1 ? "morgen" : `in ${n} Tagen`} geht's los ${nachZiel}. In deinem Reise-Plan steht alles für die Reise mit dem E-Bike: Touren am Ziel, was ${imZiel} gilt und was dir noch fehlt.`,
+        copy: `${n === 1 ? "morgen" : `in ${n} Tagen`} geht's los ${nachZiel}. In deinem Reise-Plan findest du Touren am Ziel, Hinweise zu den Regeln ${imZiel} und Zubehör, das dir noch fehlt.`,
         cta: guide("Deinen Reise-Plan öffnen", "#reiseplan"),
         blockTitel: `Das fehlt dir noch für ${k.land === "anders" ? "die Reise" : landName}`,
-        block: `${produkte(posten)}${vorteilText}<p class="mv-mitte"><a class="mv-link" ${kasse(posten, "mail-reise-plan")}>${posten.length === 2 ? "Beide in den Warenkorb" : "In den Warenkorb"}</a></p><p class="mv-klein mv-mitte">${tageBis(bestellBis) > 0 ? `Bestell am besten bis ${datumKurz(bestellBis)}, dann ist alles rechtzeitig da.` : "Bestell am besten heute, dann ist alles rechtzeitig da."}</p>`,
+        block: `${produkte(posten)}${vorteilText}<p class="mv-mitte"><a class="mv-link" ${kasse(posten, "mail-reise-plan")}>${posten.length === 2 ? "Beide in den Warenkorb" : "In den Warenkorb"}</a></p><p class="mv-klein mv-mitte">${tageBis(bestellBis) > 0 ? `Bestell am besten bis ${datumKurz(bestellBis)}, dann bleibt genug Zeit für den Versand.` : "Bestell am besten heute, damit genug Zeit für den Versand bleibt."}</p>`,
         stimme: STIMME_ZU[posten[0].cfg.empf] };
     },
     touren: s => ({ betreff: k.ort ? `Deine Touren rund um ${k.ort}` : "Deine Touren für die Reise", vorschau: "Eine Rundtour ab deinem Urlaubsort und fünf echte Touren, mit Karte und Strecke.",
@@ -2981,9 +3023,9 @@ function reiseMails(k, boxen, rucksackBox) {
       stimme: rucksackTyp(k) }),
     erinnerung: s => {
       const p = posten[0];
-      return { betreff: "Noch 2 Wochen bis zur Abfahrt: Ist alles da?", bedingung: "aus dem Plan noch nichts bestellt ist", vorschau: `Bestell bis ${datumKurz(bestellBis)}, dann ist alles rechtzeitig da.`,
+      return { betreff: "Noch 2 Wochen bis zur Abfahrt: Ist alles da?", bedingung: "aus dem Plan noch nichts bestellt ist", vorschau: `Bestell bis ${datumKurz(bestellBis)}, dann bleibt genug Zeit für den Versand.`,
         titel: "Noch 2 Wochen: Ist alles da?", bild: produktBild(p),
-        copy: `in zwei Wochen geht's los ${nachZiel}, und aus deinem Reise-Plan fehlt noch etwas. Bestellst du bis ${datumLang(bestellBis)}, ist alles rechtzeitig bei dir.`,
+        copy: `in zwei Wochen geht's los ${nachZiel}, und aus deinem Reise-Plan fehlt noch etwas. Bestellst du bis ${datumLang(bestellBis)}, bleibt genug Zeit für den Versand.`,
         cta: knopf(posten.length === 2 ? "Beide jetzt bestellen" : "Jetzt bestellen", kasse(posten, "mail-erinnerung"), true),
         blockTitel: `3 Gründe für ${GRUND_NAME[p.cfg.empf] || esc(p.name)}`,
         block: `${gruende(p)}${vorteilText}`,
@@ -2994,19 +3036,19 @@ function reiseMails(k, boxen, rucksackBox) {
     rucksack: () => {
       const typ = rucksack.cfg.typ;
       return { betreff: k.ort ? `Was kommt für ${k.ort} in den Rucksack?` : "Was kommt für die Touren in den Rucksack?", bedingung: "noch kein Rucksack von HiLo bestellt ist",
-        vorschau: "Drei Tipps zum Packen, dazu dein Rucksack mit 10 % für HiLo-Kunden.",
+        vorschau: "Drei Tipps zum Packen und dein Rucksack mit 10 % Rabatt für HiLo-Kunden.",
         titel: "Was kommt in den Rucksack?", bild: mailBild(typ),
-        copy: `in 10 Tagen geht's los. Für die Touren ${k.ort ? `rund um ${ort}` : "am Ziel"} passt ${RUCKSACK_KURZ[typ]}. Und weil du schon HiLo-Kunde bist, bekommst du 10&nbsp;% auf deinen Rucksack.`,
-        cta: knopf("Rucksack mit 10\u00a0% bestellen", kasse([rucksack], "mail-rucksack"), true),
+        copy: `in 10 Tagen geht's los. Für die Touren ${k.ort ? `rund um ${ort}` : "am Ziel"} passt ${RUCKSACK_KURZ[typ]}. Und weil du schon HiLo-Kunde bist, bekommst du 10&nbsp;% Rabatt auf deinen Rucksack.`,
+        cta: knopf("Rucksack mit 10\u00a0% Rabatt bestellen", kasse([rucksack], "mail-rucksack"), true),
         blockTitel: "3 Tipps fürs Packen",
-        block: punkte([["i-werkzeug", "Pflicht im Gepäck:", "Multitool, Ersatzschlauch, Reifenheber und Flickzeug, schreibt HiLo."], ["i-rucksack", "Klein reicht:", "Für unterwegs reichen laut HiLo ein kleines Flickset und eine kompakte Minipumpe."], ["i-rad", "Reifendruck mit Gepäck:", "Helm, Rucksack und Taschen ändern laut HiLo den richtigen Druck."]]),
+        block: punkte([["i-werkzeug", "Für kleine Pannen:", "Multitool, Ersatzschlauch, Reifenheber und Flickzeug, schreibt HiLo."], ["i-rucksack", "Klein reicht:", "Für unterwegs reichen laut HiLo ein kleines Flickset und eine kompakte Minipumpe."], ["i-rad", "Reifendruck mit Gepäck:", "Laut HiLo zählen Helm, Rucksack und Taschen beim Reifendruck mit."]]),
         stimme: typ };
     },
     anlegen: () => {
       const bilder = ["transport-akku.webp", "transport-motor.webp", "transport-lenker.webp"];
       return { betreff: "Einmal zur Probe anlegen, bevor es losgeht", vorschau: "Akku-, Motor- und Lenker-Hülle: zu jeder gibt es ein kurzes Video von HiLo.",
         titel: "Einmal zur Probe anlegen", bild: mailBild("set"),
-        copy: `noch eine Woche bis zur Abfahrt. Leg das Set jetzt einmal in Ruhe an, dann sitzt am Abfahrtstag jeder Handgriff.${tafel ? " Teste dabei auch gleich die Warntafel am Träger." : ""}`,
+        copy: `noch eine Woche bis zur Abfahrt. Leg das Set jetzt einmal in Ruhe an, damit du am Abfahrtstag die Handgriffe schon kennst.${tafel ? " Teste dabei auch gleich die Warntafel am Träger." : ""}`,
         cta: guide(`${ikon("i-video")}Zu den 3 Videos`, "#transport-anlegen"),
         blockTitel: "In 3 Schritten angelegt",
         block: `<ol class="mv-schritte">${$$("#transport-start .schritte li").map((li, i) => `<li><img src="${BILD(bilder[i])}" alt="" width="84" height="84"><span class="mv-nr">${i + 1}</span><div><b>${esc($("b", li).textContent)}</b><p>${esc($("p", li).textContent)}</p></div></li>`).join("")}</ol>`,
@@ -3018,7 +3060,7 @@ function reiseMails(k, boxen, rucksackBox) {
       return { betreff: "Bereit für lange Tourentage?", vorschau: "Drei Tipps für deine Sitzposition, dazu die gepolsterte Radunterhose.",
         titel: `Bereit für lange Tourentage ${imZiel}?`, bild: mailBild("unterhose"),
         copy: "noch eine Woche bis zur Abfahrt. Prüf jetzt in Ruhe, ob dein KOMFORO™ Sattel richtig eingestellt ist: Höhe, Neigung und Position. Für lange Touren empfiehlt HiLo im Ratgeber eine gepolsterte Radunterhose.",
-        cta: knopf("Zur Radunterhose mit 10\u00a0%", produktSeite(`komforo%E2%84%A2-radunterhose-${ZUSTAND.fuer}-gepolstert`, "mail-sitzen"), true),
+        cta: knopf("Radunterhose mit 10\u00a0% Rabatt ansehen", produktSeite(`komforo%E2%84%A2-radunterhose-${ZUSTAND.fuer}-gepolstert`, "mail-sitzen"), true),
         blockTitel: "3 Tipps für deine Sitzposition",
         block: `${punkte([["i-regler", "", tipp("sitzposition", 1)], ["i-ziel", "", tipp("sattel-guide", 2)], ["i-rad", "", tipp("sitzposition", 2)]])}<p class="mv-mitte"><a class="mv-link" href="#sattel-einstellen" data-dialog-zu>Zur Anleitung in 6 Schritten</a></p>`,
         stimme: "sattel" };
@@ -3034,27 +3076,27 @@ function reiseMails(k, boxen, rucksackBox) {
     ankunft: () => ({ betreff: k.ort ? `Willkommen in ${k.ort}! Deine Touren warten` : "Gut angekommen? Deine Touren warten",
       vorschau: "Deine Touren mit Karte, dazu drei Tipps für die erste Fahrt.",
       titel: k.ort ? `Willkommen in ${ort}` : "Willkommen am Ziel", bild: reiseBild(k.land, "ankunft"),
-      copy: `wir hoffen, ihr seid gut angekommen. Jetzt geht's aufs Rad: Deine Touren ${k.ort ? `rund um ${ort}` : "am Ziel"} warten im HiLo Guide, mit Karte und Strecke.`,
+      copy: `wir hoffen, du bist gut angekommen. Jetzt geht's aufs Rad: Deine Touren ${k.ort ? `rund um ${ort}` : "am Ziel"} warten im HiLo Guide, mit Karte und Strecke.`,
       cta: guide(`${ikon("i-pin")}Zu deinen Touren`, "#rp-touren"),
       blockTitel: "3 Tipps für die erste Tour",
       block: punkte(set
         ? [["i-schild", "Motor-Hülle ab.", "Zum Radfahren nimmst du sie laut HiLo immer ab."], ["i-akku", "Akku-Hülle bei Kälte.", "Unter 16 °C kann sie laut HiLo auch beim Fahren dranbleiben."], ["i-handy", "Tour aufs Handy.", "Im HiLo Guide schickst du dir jede Tour mit einem Klick aufs Handy."]]
-        : [["i-handy", "Tour aufs Handy.", "Im HiLo Guide schickst du dir jede Tour mit einem Klick aufs Handy."], ["i-rad", "Reifendruck mit Gepäck.", "Helm, Rucksack und Taschen ändern laut HiLo den richtigen Druck."], ["i-schild", "Sattel trocken halten.", "Steht dein Rad draußen, hält der Sattelbezug den Sattel laut HiLo beim Parken trocken."]]),
+        : [["i-handy", "Tour aufs Handy.", "Im HiLo Guide schickst du dir jede Tour mit einem Klick aufs Handy."], ["i-rad", "Reifendruck mit Gepäck.", "Laut HiLo zählen Helm, Rucksack und Taschen beim Reifendruck mit."], ["i-schild", "Sattel trocken halten.", "Steht dein Rad draußen, hält der Sattelbezug den Sattel laut HiLo beim Parken trocken."]]),
       stimme: set ? "zuhause" : null }),
     zuhause: () => (set
-      ? { betreff: "Wieder zuhause? So bleibt dein Set in Form", vorschau: "Drei Handgriffe für dein Set. Und: Wie war die Reise?",
+      ? { betreff: "Wieder zuhause? So pflegst du dein Set", vorschau: "Drei Handgriffe für dein Set und eine Frage: Wie war die Reise?",
         titel: `Wie war's ${k.ort ? `in ${ort}` : imZiel}?`, bild: mailBild("pflege"),
-        copy: "willkommen zurück! Wir hoffen, du hattest eine schöne Reise. Mit drei Handgriffen bleibt dein Set in Form für die nächste Tour. Und wenn du magst: Erzähl anderen E-Bike-Fahrern, wie die Reise mit dem Set war.",
+        copy: "willkommen zurück! Wir hoffen, du hattest eine schöne Reise. Mit drei Handgriffen ist dein Set bereit für die nächste Reise. Und wenn du magst: Erzähl anderen E-Bike-Fahrern, wie die Reise mit dem Set war.",
         cta: knopf("Set bewerten", `href="${SHOP}/products/transportschutz-set" target="_blank" rel="noopener"`),
         blockTitel: "3 Tipps für die Pflege",
-        block: punkte([["i-werkzeug", "Akku-Hülle waschen:", "laut HiLo „bei 30°C in der Waschmaschine waschen“."], ["i-akku", "Zum Laden abnehmen:", "Die Akku-Hülle beim Laden des Akkus immer abnehmen."], ["i-haus", "Über den Winter:", "Alle drei Hüllen schützen dein E-Bike auch vor Staub."]]),
+        block: punkte([["i-werkzeug", "Akku-Hülle waschen:", "laut HiLo „bei 30°C in der Waschmaschine waschen“."], ["i-akku", "Zum Laden abnehmen:", "Die Akku-Hülle beim Laden des Akkus immer abnehmen."], ["i-haus", "Über den Winter:", "Die drei Hüllen halten auch Staub von Akku, Motor und Lenker fern."]]),
         stimme: null }
-      : { betreff: "Wieder zuhause? Touren in deiner Nähe warten", vorschau: "Wie war die Reise? Und: Touren ab deiner Haustür.",
+      : { betreff: "Wieder zuhause? Touren in deiner Nähe warten", vorschau: "Wie war die Reise? Hier sind Touren ab deiner Haustür.",
         titel: `Wie war's ${k.ort ? `in ${ort}` : imZiel}?`, bild: reiseBild("de", "touren"),
         copy: "willkommen zurück! Wir hoffen, du hattest eine schöne Reise. Zuhause geht's weiter: Im HiLo Guide findest du Touren in deiner Nähe, mit einer Rundtour ab deiner Haustür. Und wenn du magst: Erzähl anderen, wie du auf deinem KOMFORO™ Sattel sitzt.",
         cta: guide(`${ikon("i-route")}Touren in deiner Nähe`, "#sattel-touren"),
         blockTitel: "3 Tipps für deine nächste E-Bike-Tour",
-        block: `${punkte([["i-route", "Weit kommen:", "Mit dem E-Bike sind laut HiLo oft 80 bis 100\u00a0km am Tag möglich, je nach Akku und Fahrstil."], ["i-akku", "Reichweite sparen:", "Akku über Nacht voll laden und den Dauer-Turbo meiden, er kostet viel Reichweite."], ["i-rucksack", "Stabil packen:", "Schweres tief und mittig packen, dann bleibt das Rad stabil."]])}<p class="mv-mitte"><a class="mv-link" href="${SHOP}/products/komforo-fahrradsattel" target="_blank" rel="noopener">Sattel bewerten</a></p>`,
+        block: `${punkte([["i-route", "Weit kommen:", "Mit dem E-Bike sind laut HiLo oft 80 bis 100\u00a0km am Tag möglich, je nach Akku und Fahrstil."], ["i-akku", "Mehr Reichweite:", "Akku über Nacht voll laden und den Dauer-Turbo meiden, er kostet viel Reichweite."], ["i-rucksack", "Stabil packen:", "Schweres tief und mittig packen, dann bleibt das Rad stabil."]])}<p class="mv-mitte"><a class="mv-link" href="${SHOP}/products/komforo-fahrradsattel" target="_blank" rel="noopener">Sattel bewerten</a></p>`,
         stimme: null })
   };
   return plan.filter(s => s.mail).map(s => {
@@ -3082,13 +3124,13 @@ function umfrageHtml() {
         <div class="kacheln laender">${LAENDER_FOLGE.map(l => kachel(l, `${flaggeHtml(l)}${landKurz(l)}`)).join("")}</div>
       </fieldset>
       <fieldset class="frage" data-frage="ort" hidden>
-        <legend>Wo genau macht ihr Urlaub?</legend>
+        <legend>Wo genau machst du Urlaub?</legend>
         <p class="frage-hilfe">Für die Touren am Ziel. Du kannst die Frage auch überspringen.</p>
         <div class="ort-feld">${ikon("i-pin")}<input name="ort" type="text" placeholder="z. B. Riva del Garda" autocomplete="off" aria-label="Ort am Ziel"></div>
         <div class="frage-knoepfe"><button type="button" class="knopf" data-weiter>Weiter</button><button type="button" class="text-link" data-ohne-ort>Ohne Ort weiter</button></div>
       </fieldset>
       <fieldset class="frage" data-frage="wann" hidden>
-        <legend>Wann geht's los, und wie lange bleibt ihr?</legend>
+        <legend>Wann geht's los, und wie lange bleibst du?</legend>
         <div class="wann-zeile">
           <label class="datum-feld"><span>Abfahrt</span><input name="abfahrt" type="date"></label>
           <div class="schnell" role="group" aria-label="Abfahrt schnell wählen"><button type="button" data-in="14">in 2 Wochen</button><button type="button" data-in="28">in 4 Wochen</button><button type="button" data-in="56">in 8 Wochen</button></div>
@@ -3101,7 +3143,7 @@ function umfrageHtml() {
         <div class="kacheln drei">${Object.keys(FAHRZEUG_NAME).map(f => kachel(f, `${symbol(FAHRZEUG_IKON[f])}${FAHRZEUG_NAME[f]}`, " gross")).join("")}</div>
       </fieldset>
       <fieldset class="frage" data-frage="bikes" hidden>
-        <legend>Wie viele E-Bikes nehmt ihr mit?</legend>
+        <legend>Wie viele E-Bikes nimmst du mit?</legend>
         <div class="kacheln drei">${[1, 2, 3].map(n => kachel(n, `${raeder(n)}${n} E-Bike${n > 1 ? "s" : ""}`, " gross")).join("")}</div>
       </fieldset>
       <div class="frage los" data-los hidden></div>
@@ -3170,7 +3212,7 @@ function umfrageBauen(feld) {
       </ul>
       ${KONTO ? `<p class="los-an">${ikon("i-haken")}<span>Du bist angemeldet als <b>${esc(KONTO.mail)}</b>.</span></p>` : `<label class="los-feld"><span>Deine E-Mail für den Plan</span><input type="email" name="losmail" autocomplete="email" placeholder="deine@email.de"></label>`}
       <button type="submit" class="knopf kauf los-knopf">Plan erstellen</button>
-      <p class="los-klein">Zum Plan bekommst du Erinnerungen zum richtigen Tag, abmelden geht jederzeit.${KONTO ? "" : ` <button type="button" class="inline-link" data-ohne-mail>Nur ansehen, ohne E-Mail</button>`}</p>
+      <p class="los-klein">Zum Plan bekommst du Erinnerungen am passenden Tag. Du kannst dich jederzeit abmelden.${KONTO ? "" : ` <button type="button" class="inline-link" data-ohne-mail>Nur ansehen, ohne E-Mail</button>`}</p>
       <p class="demo-notiz">Test-Hub: Es geht nichts raus. Im Shop ist dieser Knopf das Go für Klaviyo: Plan und Einwilligung gehen an HiLos Klaviyo, und der Flow startet.</p>`;
     los.hidden = false;
     (KONTO ? $(".los-knopf", los) : form.losmail).focus({ preventScroll: true });
@@ -3336,14 +3378,93 @@ function kontoAbmelden() {
 }
 /* Produkte mit Guide und der Link-Wert, der ihre Variante trägt */
 const GUIDE = { sattel: { seite: "sattel", wert: "modell" }, transport: { seite: "transport", wert: "farbe" } };
-/* Beispiel-Bestellungen, neueste zuerst: echte Produkte und Varianten von HiLo, Daten ab heute gerechnet */
+/* ---------- Bestellungen mit Sendungsverfolgung (Niklas am 04.12.: „im hub die kunden bestellungen verwalten/ einsehen … ausgehend
+   davob wenn wir eine shopify anbindung haben , inkl. Bestelltracking so gut wie möglich einbauen“). Woher die Daten im Shop kommen [Vorschlag]:
+   - Liquid auf der Hub-Seite (customer.orders): Nummer, Datum, Artikel mit Variante und Preis, Beträge, Rabattcode, Lieferland und je
+     Sendung (line_item.fulfillment) Datum, Versanddienst, Sendungsnummer und Link. Das trägt „Bestellt“ und „Versendet“.
+   - „In Zustellung“ und „Zugestellt“ (Fulfillment.latestShipmentStatus und events) kennt Liquid nicht. Die liefert die Customer Account
+     API oder ein Worker hinter einem App Proxy, der die Admin API fragt. Den Stand holt Shopify selbst nur bei einigen Versanddiensten,
+     bei HiLo DHL und GLS [prüfen]; bei DPD bleibt es bei „Versendet“ und dem Link zu DPD.
+   - Ändern, Stornieren und Rücksenden laufen wie bei HiLo über Mail, WhatsApp und das Retourenportal. Eine Stornierung sagt der Hub nie
+     zu: Laut HiLos Copy-Anweisung (04.12.) gibt es dafür nur ein kurzes Zeitfenster ---------- */
+/* n Werktage (Montag bis Freitag) vor heute: HiLo verschickt nur werktags */
+function werktageVor(n) {
+  let d = heute();
+  while (n > 0) { d = plusTage(d, -1); if (d.getDay() % 6) n -= 1; }
+  return d;
+}
+/* Beispiel-Bestellungen der Beispiel-Kundin, neueste zuerst. Produkte, Varianten und Preise sind echt (PRODUKTE), Bestell- und
+   Sendungsnummern erfunden. Die Felder entsprechen Shopify: name = order.name, bestellt = created_at, land = shipping_address.country_code,
+   code = discount_applications (HILO10 aus dem Kassenlink des Hubs), versand = shipping_lines, posten = line_items, sendung = fulfillment
+   (created_at, tracking_number, tracking_url), stand und ereignisse = latestShipmentStatus und events */
 function beispielBestellungen() {
-  const vor = n => plusTage(heute(), -n);
+  const w = werktageVor;
   return [
-    { bestellt: vor(5), zugestellt: vor(2), posten: [{ produkt: "transport", variante: ZUSTAND.farbe }, { produkt: "rahmenschutz", variante: "standard" }] },
-    { bestellt: vor(98), zugestellt: vor(95), posten: [{ produkt: "sattel", variante: ZUSTAND.modell }, { produkt: "sattelbezug", variante: ZUSTAND.modell === "mtb" ? "schmal" : "breit" }] },
-    { bestellt: vor(380), zugestellt: vor(377), posten: [{ produkt: "rucksack14", variante: "navy" }] }
+    { name: "#10847", bestellt: heute(), land: "DE", code: VORTEIL.code, versand: "DPD", sendung: null,
+      posten: [{ produkt: "warntafel", variante: "standard", menge: 1 }] },
+    { name: "#10839", bestellt: w(1), land: "DE", code: VORTEIL.code, versand: "DHL",
+      sendung: { versendet: w(1), nummer: "00340434127381926450", stand: "in_transit", ereignisse: {} },
+      posten: [{ produkt: "rucksack25", variante: "navy", menge: 1 }, { produkt: "rahmenschutz", variante: "standard", menge: 1 }] },
+    { name: "#10812", bestellt: w(6), land: "DE", code: null, versand: "DHL",
+      sendung: { versendet: w(6), nummer: "00340434127355180724", stand: "delivered", ereignisse: { out_for_delivery: w(4), delivered: w(4) } },
+      posten: [{ produkt: "transport", variante: ZUSTAND.farbe, menge: 1 }] },
+    { name: "#9871", bestellt: w(70), land: "DE", code: null, versand: "DPD",
+      sendung: { versendet: w(70), nummer: "01505083954712", stand: null, ereignisse: {} },
+      posten: [{ produkt: "sattel", variante: ZUSTAND.modell, menge: 1 }, { produkt: "sattelbezug", variante: ZUSTAND.modell === "mtb" ? "schmal" : "breit", menge: 1 }] },
+    { name: "#8264", bestellt: w(271), land: "DE", code: null, versand: "DHL",
+      sendung: { versendet: w(271), nummer: "00340434126901544318", stand: "delivered", ereignisse: { out_for_delivery: w(269), delivered: w(269) } },
+      posten: [{ produkt: "rucksack14", variante: "navy", menge: 1 }] }
   ];
+}
+/* Versand nach Deutschland laut hilosports.de/pages/versand-retouren (Stand 04.12.2026): DPD ab 49 € kostenlos, sonst 5,40 €; DHL ab
+   69 €, sonst 6,90 €. verlauf: Shopify kennt den Stand bis „Zugestellt“. link: wie Shopifys tracking_url */
+const VERSAND = {
+  DPD: { ab: 49, preis: 5.4, verlauf: false, link: nr => `https://tracking.dpd.de/status/de_DE/parcel/${nr}` },
+  DHL: { ab: 69, preis: 6.9, verlauf: true, link: nr => `https://www.dhl.de/de/privatkunden/pakete-empfangen/verfolgen.html?piececode=${nr}` }
+};
+/* Retourenportal je Lieferland laut HiLos Seite Versand und Retouren; die Niederlande, Belgien und Dänemark haben eigene DHL-Links [prüfen] */
+const RETOURE = { DE: "https://hilosports.returnsportal.online/", AT: "https://returns.gls-group.com/hilo", CH: "https://hilosports.de/pages/return-label" };
+const LIEFERLAND = { DE: "nach Deutschland", AT: "nach Österreich", CH: "in die Schweiz" };
+/* Widerrufsrecht von HiLo: 60 Tage ab Erhalt der letzten Ware, das Rücksendelabel ist kostenlos (hilosports.de/policies/refund-policy) */
+const RUECKGABE_TAGE = 60;
+/* Stand einer Bestellung: Text der Marke, ihre Farbe und der Satz für die Startseite. Ohne Verlauf (DPD) bleibt es bei „Versendet“ */
+const STAND = {
+  gepackt: ["Wird gepackt", "", "wird gepackt"],
+  versendet: ["Versendet", "unterwegs", "ist versendet"],
+  in_transit: ["Unterwegs", "unterwegs", "ist unterwegs"],
+  out_for_delivery: ["In Zustellung", "unterwegs", "ist heute in Zustellung"],
+  delivered: ["Zugestellt", "da", "ist zugestellt"]
+};
+const standVon = b => (!b.sendung ? "gepackt" : b.sendung.stand || "versendet");
+const bestellId = b => "bestellung-" + b.name.slice(1);
+const bestellMarke = b => { const [text, art] = STAND[standVon(b)]; return `<span class="bestell-status${art ? " " + art : ""}">${text}</span>`; };
+/* Unterwegs und im Hub verfolgbar: versendet, noch nicht zugestellt, mit Verlauf */
+const imHubVerfolgbar = b => !!b.sendung && VERSAND[b.versand].verlauf && !b.sendung.ereignisse.delivered;
+/* Datum für den Verlauf: heute, gestern, sonst mit Wochentag, aus einem anderen Jahr mit Jahr */
+function tagText(d) {
+  const t = tageBis(d);
+  if (t === 0) return "heute";
+  if (t === -1) return "gestern";
+  return d.getFullYear() === heute().getFullYear() ? d.toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "long" }) : datumMitJahr(d);
+}
+const amTag = d => (Math.abs(tageBis(d)) < 2 ? tagText(d) : "am " + tagText(d));
+/* Beträge wie in Shopify: Rabatt je Zeile (HILO10 gilt für alles in diesen Bestellungen), Versand nach dem Betrag nach Rabatt */
+function bestellBetrag(b) {
+  const zeilen = b.posten.map(po => {
+    const summe = rund2(PRODUKTE[po.produkt].varianten[po.variante][1] * po.menge);
+    return { po, summe, rabatt: b.code ? rund2(summe * VORTEIL.prozent / 100) : 0 };
+  });
+  const zwischen = rund2(zeilen.reduce((s, z) => s + z.summe, 0)), rabatt = rund2(zeilen.reduce((s, z) => s + z.rabatt, 0));
+  const v = VERSAND[b.versand], versand = zwischen - rabatt >= v.ab ? 0 : v.preis;
+  return { zeilen, zwischen, rabatt, versand, gesamt: rund2(zwischen - rabatt + versand) };
+}
+/* Bis wann zurücksenden: 60 Tage ab Zustellung. Ohne Zustelldatum (DPD) „60 Tage ab Erhalt“, solange der Versand keine 60 Tage her ist */
+function rueckgabeFrist(b) {
+  const s = b.sendung, da = s && s.ereignisse.delivered;
+  if (!s || (!da && VERSAND[b.versand].verlauf)) return null;
+  const bis = plusTage(da || s.versendet, RUECKGABE_TAGE);
+  if (tageBis(bis) < 0) return null;
+  return da ? `möglich bis ${datumMitJahr(bis)}` : `${RUECKGABE_TAGE} Tage ab Erhalt`;
 }
 /* Link in den Guide eines bestellten Produkts, mit der bestellten Variante (davon hängen die Bilder ab). Den Vornamen gibt im Shop
    das Kundenkonto, hier die Beispiel-Kundin. kapitel: z. B. "reise" für den Reise-Plan im Guide */
@@ -3401,10 +3522,10 @@ function anmeldenBauen(ziel, { titel, text, fertig, kopf: mitKopf = true, label 
   let mail = "";
   const kopf = () => (mitKopf ? `<div class="konto-kopf"><span class="erinnern-ikon">${ikon("i-mail")}</span><div><h2>${titel}</h2><p>${text}</p></div></div>` : "");
   const mailSchritt = () => {
-    feld.innerHTML = `${kopf()}<form class="konto-form" data-konto-mail novalidate>${label ? `<p class="konto-label">${label}</p>` : ""}<div class="konto-zeile"><input type="email" name="mail" autocomplete="email" placeholder="deine@email.de" aria-label="E-Mail deiner Bestellung" value="${esc(mail)}"><button class="knopf" type="submit">Code anfordern</button></div><p class="konto-hinweis">Wie im Kundenkonto von HiLo bekommst du einen Code per Mail. So sieht niemand sonst deine Bestellungen.</p></form><p class="finder-fehler" role="alert"></p>`;
+    feld.innerHTML = `${kopf()}<form class="konto-form" data-konto-mail novalidate>${label ? `<p class="konto-label">${label}</p>` : ""}<div class="konto-zeile"><input type="email" name="mail" autocomplete="email" placeholder="deine@email.de" aria-label="E-Mail deiner Bestellung" value="${esc(mail)}"><button class="knopf" type="submit">Code anfordern</button></div><p class="konto-hinweis">Wie im Kundenkonto von HiLo bekommst du einen Code per Mail. Damit meldest du dich an und siehst deine Bestellungen.</p></form><p class="finder-fehler" role="alert"></p>`;
   };
   const codeSchritt = () => {
-    feld.innerHTML = `${kopf()}<form class="konto-form" data-konto-code novalidate><p class="konto-hinweis">Wir haben dir einen 6-stelligen Code an <b>${esc(mail)}</b> geschickt.</p><div class="konto-zeile"><input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-stelliger Code" aria-label="Code aus der Mail"><button class="knopf kauf" type="submit">Anmelden</button></div><p class="konto-hinweis"><button type="button" class="inline-link" data-konto-zurueck>Andere E-Mail</button></p><p class="demo-notiz">Test-Hub: Es geht keine Mail raus. Jeder 6-stellige Code meldet dich an, danach siehst du Beispiel-Bestellungen.</p></form><p class="finder-fehler" role="alert"></p>`;
+    feld.innerHTML = `${kopf()}<form class="konto-form" data-konto-code novalidate><p class="konto-hinweis">HiLo hat dir einen 6-stelligen Code an <b>${esc(mail)}</b> geschickt.</p><div class="konto-zeile"><input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-stelliger Code" aria-label="Code aus der Mail"><button class="knopf kauf" type="submit">Anmelden</button></div><p class="konto-hinweis"><button type="button" class="inline-link" data-konto-zurueck>Andere E-Mail</button></p><p class="demo-notiz">Test-Hub: Es geht keine Mail raus. Jeder 6-stellige Code meldet dich an, danach siehst du Beispiel-Bestellungen.</p></form><p class="finder-fehler" role="alert"></p>`;
     $("input", feld).focus();
   };
   feld.addEventListener("submit", e => {
@@ -3430,10 +3551,10 @@ function anmeldenBauen(ziel, { titel, text, fertig, kopf: mitKopf = true, label 
 /* Je Vorteil der Nutzen als Titel, darunter wie der Hub ihn liefert, dazu ein echtes Bild aus dem Hub (bilder/vorteil-*.webp, am
    Handy mit 390 px Breite aufgenommen, ohne Demo-Leiste). Gilt für Sattel und Set, deshalb im Text ohne Videos (nur beim Set) */
 const START_VORTEILE = [
-  { bild: "vorteil-anleitung.webp", titel: "Alles richtig ab der ersten Fahrt", text: "HiLos Anleitung und Tipps Schritt für Schritt, passend zu genau deinem Produkt." },
+  { bild: "vorteil-anleitung.webp", titel: "Gut vorbereitet auf die erste Fahrt", text: "HiLos Anleitung und Tipps führen dich Schritt für Schritt, passend zu deinem Produkt." },
   { bild: "vorteil-reise.webp", titel: "Entspannt in den Urlaub", text: "Dein Reise-Plan zeigt, was im Reiseland gilt, und erinnert dich rechtzeitig vor der Abfahrt." },
-  { bild: "vorteil-touren.webp", titel: "Neue Touren für dein E-Bike", text: "Am Urlaubsort oder ab deiner Haustür, die Strecke direkt aufs Handy." },
-  { bild: "vorteil-zubehoer.webp", titel: "Günstiger nachrüsten", text: `Als HiLo-Kunde dauerhaft ${VORTEIL.prozent}\u00a0% auf Zubehör. Der Code steht schon in jedem Kassenlink.` }
+  { bild: "vorteil-touren.webp", titel: "Neue Touren für dein E-Bike", text: "Am Urlaubsort oder ab deiner Haustür: Hol dir die Strecke direkt aufs Handy." },
+  { bild: "vorteil-zubehoer.webp", titel: "Günstiger nachrüsten", text: `Als HiLo-Kunde sparst du dauerhaft ${VORTEIL.prozent}\u00a0% auf Zubehör. Der Code steht schon in jedem Link zur Kasse.` }
 ];
 /* Statusleiste wie am iPhone über dem Bild: Uhrzeit, Empfang, WLAN, Akku */
 const STATUS_SVG = `<svg viewBox="0 0 68 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="5.5" width="3" height="6.5" rx="1"/><rect x="9" y="3" width="3" height="9" rx="1"/><rect x="13.5" y=".5" width="3" height="11.5" rx="1"/><path d="M29 11.6l-2.3-2.7a3.5 3.5 0 0 1 4.6 0zM24.6 6.4a6.8 6.8 0 0 1 8.8 0L32 8a4.6 4.6 0 0 0-6 0zM22.3 3.8a10.3 10.3 0 0 1 13.4 0l-1.4 1.6a8.1 8.1 0 0 0-10.6 0z"/><rect x="42.5" y="1" width="21" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="44.5" y="3" width="15" height="6.5" rx="1.6"/><path d="M65 4.4v3.7a2 2 0 0 0 0-3.7z" fill-opacity=".45"/></svg>`;
@@ -3448,15 +3569,19 @@ function kontoZeigen() {
     return;
   }
   const plan = reiseAusLink().status === "ok" ? `<a class="knopf kauf" href="#reiseplan">Deinen Reise-Plan öffnen</a>` : po ? `<a class="knopf kauf" href="${esc(guideLink(po, "reise"))}">Reise-Plan erstellen</a>` : "";
-  karte.innerHTML = `<div class="sk-text"><h2>Willkommen zurück</h2><p>Angemeldet als <b>${esc(KONTO.mail)}</b>${KONTO.ausMail ? " über den Link aus deiner Mail" : ""}.${po ? ` Deine letzte Bestellung: ${esc(PRODUKTE[po.produkt].name)}.` : ""}</p></div>
+  /* Die neueste Bestellung, die noch nicht da ist, mit ihrem Stand; versendete zuerst, weil man ihren Weg verfolgen kann */
+  const offen = beispielBestellungen().filter(b => !b.sendung || imHubVerfolgbar(b)), neu = offen.find(b => b.sendung) || offen[0];
+  const stand = neu ? ` <a class="inline-link" href="#${bestellId(neu)}">Deine Bestellung ${neu.name} ${STAND[standVon(neu)][2]}</a>.` : "";
+  karte.innerHTML = `<div class="sk-text"><h2>Willkommen zurück</h2><p>Angemeldet als <b>${esc(KONTO.mail)}</b>${KONTO.ausMail ? " über den Link aus deiner Mail" : ""}.${stand}</p></div>
     <div class="sk-form"><div class="sk-knoepfe">${po ? `<a class="knopf" href="${esc(guideLink(po))}">Weiter zu deinem Guide</a>` : ""}${plan}<a class="knopf hell" href="#bestellungen">Meine Bestellungen</a><button type="button" class="inline-link" data-abmelden>Abmelden</button></div></div>`;
 }
 
-/* Seite Meine Bestellungen */
+/* Seite Meine Bestellungen: die Liste und, wenn eine Bestellung aufgerufen ist, deren Ansicht */
 function bestellungenZeigen() {
-  const wer = $("[data-bestell-wer]"), feld = $("[data-bestellungen]");
+  const wer = $("[data-bestell-wer]"), feld = $("[data-bestellungen]"), z = ziel();
+  if (z && z.classList.contains("bestell-detail")) bestellungZeigen(z);
   if (!KONTO) {
-    wer.textContent = "Melde dich mit der E-Mail deiner Bestellung an. Dann siehst du alle Bestellungen und wechselst mit einem Klick zum passenden Guide.";
+    wer.textContent = "Melde dich mit der E-Mail deiner Bestellung an. Dann siehst du alle Bestellungen mit dem Stand der Sendung und wechselst mit einem Klick zum passenden Guide.";
     const karte = document.createElement("section");
     karte.className = "konto-karte";
     karte.setAttribute("aria-label", "Anmelden");
@@ -3467,12 +3592,88 @@ function bestellungenZeigen() {
   wer.innerHTML = `Angemeldet als <b>${esc(KONTO.mail)}</b>${KONTO.ausMail ? " über den Link aus deiner Mail" : ""} · <button type="button" class="inline-link" data-abmelden>Abmelden</button>`;
   const zeile = po => {
     const p = PRODUKTE[po.produkt], variante = p.varianten[po.variante][2] || "";
-    return `<li><span class="mini"><img src="${p.bild(po.variante)}" alt=""></span><span><b>${esc(p.name)}</b>${variante ? `<small>${esc(variante)}</small>` : ""}</span>${GUIDE[po.produkt] ? `<a class="knopf klein" href="${esc(guideLink(po))}">Zum Guide</a>` : `<span class="bestell-ohne">Noch ohne Guide</span>`}</li>`;
+    return `<li><span class="mini"><img src="${p.bild(po.variante)}" alt=""></span><span><b>${esc(p.name)}</b>${variante ? `<small>${esc(variante)}</small>` : ""}</span>${GUIDE[po.produkt] ? `<a class="knopf klein hell" href="${esc(guideLink(po))}">Zum Guide</a>` : ""}</li>`;
   };
+  const satz = b => {
+    const s = b.sendung, stand = standVon(b);
+    if (stand === "gepackt") return "HiLo packt deine Bestellung. Danach kommt die Versandbestätigung mit der Sendungsnummer.";
+    if (stand === "delivered") return `Mit ${b.versand} zugestellt ${amTag(s.ereignisse.delivered)}.`;
+    return `Mit ${b.versand} ${stand === "versendet" ? "versendet" : "unterwegs, versendet"} ${amTag(s.versendet)}.`;
+  };
+  const karte = b => `<li class="bestellung"><div class="bestell-oben"><p class="bestell-datum"><b>Bestellung ${b.name}</b><small>${tageBis(b.bestellt) === 0 ? "heute bestellt" : `bestellt am ${datumMitJahr(b.bestellt)}`}</small></p>${bestellMarke(b)}</div><p class="bestell-stand">${satz(b)}</p><ul class="bestell-posten">${b.posten.map(zeile).join("")}</ul><div class="bestell-fuss"><span>Gesamt <b class="zahl">${euro(bestellBetrag(b).gesamt)}</b></span><a class="knopf klein${imHubVerfolgbar(b) ? "" : " hell"}" href="#${bestellId(b)}">${imHubVerfolgbar(b) ? "Sendung verfolgen" : "Bestellung ansehen"}</a></div></li>`;
   /* Die Reise aus dem Profil steht über den Bestellungen (im Shop von Klaviyo, siehe ausMailAnmelden) */
   const r = reiseAusLink();
   const reise = r.status === "ok" ? `<a class="plan-offen" href="#reiseplan"><span class="erinnern-ikon">${ikon("i-koffer")}</span><span><small>Dein Reise-Plan</small><b>${esc(planWann(r.k))}</b></span><span class="knopf">Plan öffnen</span></a>` : "";
-  feld.innerHTML = `${reise}<ol class="bestellungen">${beispielBestellungen().map((b, i) => `<li class="bestellung"><p class="bestell-datum"><b>Bestellung vom ${datumMitJahr(b.bestellt)}</b><small>zugestellt am ${datumMitJahr(b.zugestellt)}</small>${i === 0 ? `<span class="bestell-marke">Letzte Bestellung</span>` : ""}</p><ul class="bestell-posten">${b.posten.map(zeile).join("")}</ul></li>`).join("")}</ol>`;
+  feld.innerHTML = `${reise}<ol class="bestellungen">${beispielBestellungen().map(karte).join("")}</ol>`;
+}
+
+/* Lieferzeit laut HiLo je Lieferland, in Werktagen (hilosports.de/pages/versand-retouren) */
+const LIEFERZEIT = { DE: "2 bis 3", AT: "1 bis 2", CH: "2 bis 4" };
+/* Eine Bestellung: Kopf mit Stand, die Sendung in 4 Schritten wie Shopifys Bestellstatus, Artikel mit Betrag, Hilfe zur Bestellung.
+   Bestell- und Versandbestätigung stehen als eigene Schritte da, damit niemand die zweite Mail für eine doppelte Bestellung hält */
+function bestellungZeigen(ansicht) {
+  const b = beispielBestellungen().find(x => bestellId(x) === ansicht.id), id = ansicht.id;
+  const zurueck = `<a class="zurueck" href="#bestellungen">${ikon("i-zurueck")}<span>Alle Bestellungen</span></a>`;
+  if (!KONTO) {
+    ansicht.innerHTML = `${zurueck}<header class="bd-kopf"><div><h1 id="${id}-titel">Bestellung ${b.name}</h1><p>Melde dich an, dann siehst du hier den Stand deiner Sendung.</p></div></header><section class="konto-karte" aria-label="Anmelden"></section>`;
+    anmeldenBauen($(".konto-karte", ansicht), { titel: "Anmelden", text: "Mit deiner E-Mail und dem Code aus der Mail, wie im Kundenkonto von HiLo.", fertig: () => { kontoZeigen(); bestellungenZeigen(); } });
+    return;
+  }
+  const s = b.sendung, v = VERSAND[b.versand], ev = s ? s.ereignisse : {}, ohneVerlauf = !!s && !v.verlauf, betrag = bestellBetrag(b);
+  const schritte = [
+    { titel: "Bestellt", tag: b.bestellt, text: "Die Bestellbestätigung kam per Mail." },
+    { titel: "Versendet", tag: s && s.versendet, text: s ? "Mit der Versandbestätigung kamen Sendungsnummer und Rechnung." : "Ist das Paket unterwegs, kommt die Versandbestätigung mit Sendungsnummer und Rechnung." },
+    { titel: "In Zustellung", tag: ev.out_for_delivery },
+    { titel: "Zugestellt", tag: ev.delivered }
+  ];
+  const jetzt = schritte.reduce((j, x, i) => (x.tag ? i : j), 0);
+  const schritt = (x, i) => {
+    const unbekannt = ohneVerlauf && i > 1;
+    return `<li class="${[x.tag && "fertig", i === jetzt && "jetzt", unbekannt && "unbekannt"].filter(Boolean).join(" ")}"><span class="sendung-punkt">${x.tag ? ikon("i-haken") : ""}</span><b>${x.titel}</b>${x.tag ? `<small>${tagText(x.tag)}</small>` : unbekannt ? `<small>Stand bei ${b.versand}</small>` : ""}${x.text ? `<p>${x.text}</p>` : ""}</li>`;
+  };
+  /* Den Link zum Versanddienst gibt es, solange das Paket unterwegs sein kann; ohne Verlauf ist er der Weg zum Stand */
+  const aktuell = !!s && !ev.delivered && tageBis(s.versendet) > -30;
+  const lieferzeit = `HiLo liefert ${LIEFERLAND[b.land]} in ${LIEFERZEIT[b.land]} Werktagen`;
+  const info = !s ? `<p class="sendung-info">Versand mit <b>${b.versand}</b>. ${lieferzeit}, „bestellst du vor 10 Uhr, versenden wir noch am selben Werktag“.</p>`
+    : `<p class="sendung-info">${b.versand}, Sendungsnummer <b class="zahl">${s.nummer}</b>.${!aktuell ? "" : ohneVerlauf ? ` Den Stand der Zustellung zeigt ${b.versand} auf der eigenen Seite.` : ` ${lieferzeit}.`}</p>${aktuell ? `<div class="knopf-reihe"><a class="knopf${ohneVerlauf ? "" : " hell"}" href="${esc(v.link(s.nummer))}" target="_blank" rel="noopener">Sendung bei ${b.versand} ${ohneVerlauf ? "verfolgen" : "ansehen"}${ikon("i-extern")}</a></div>` : ""}`;
+  const posten = betrag.zeilen.map(({ po, summe }) => {
+    const p = PRODUKTE[po.produkt], variante = p.varianten[po.variante][2];
+    return `<li><span class="mini"><img src="${p.bild(po.variante)}" alt=""></span><span><b>${esc(p.name)}</b><small>${variante ? `${esc(variante)}, ` : ""}Menge ${po.menge}</small>${GUIDE[po.produkt] ? `<a class="text-link" href="${esc(guideLink(po))}">Zum Guide${ikon("i-weiter")}</a>` : ""}</span><span class="zahl">${euro(summe)}</span></li>`;
+  }).join("");
+  const summe = `<dl class="bestell-summe"><div><dt>Zwischensumme</dt><dd class="zahl">${euro(betrag.zwischen)}</dd></div>${betrag.rabatt ? `<div><dt>${VORTEIL.prozent}\u00a0% mit ${b.code}</dt><dd class="zahl">−${euro(betrag.rabatt)}</dd></div>` : ""}<div><dt>Versand mit ${b.versand}</dt><dd class="zahl">${betrag.versand ? euro(betrag.versand) : "kostenlos"}</dd></div><div class="gesamt"><dt>Gesamt</dt><dd class="zahl">${euro(betrag.gesamt)}</dd></div></dl>`;
+  const rechnung = s ? `Die Rechnung hängt als PDF an der Versandbestätigung vom ${datumMitJahr(s.versendet)}.` : "Die Rechnung kommt als PDF mit der Versandbestätigung.";
+  const nochmal = kassenLink(b.posten.map(po => ({ id: PRODUKTE[po.produkt].varianten[po.variante][0], menge: po.menge })), "bestellung-nochmal");
+  /* Hilfe: vor dem Versand ändern oder stornieren (ohne Zusage), sonst WhatsApp mit der Bestellnummer und das Retourenportal des Lieferlands */
+  const wa = (titel, text) => `<a class="hilfe-zeile wa-zeile" href="${esc(waLink(text))}" data-whatsapp="${esc(text)}" target="_blank" rel="noopener"><span class="ikon wa">${ikon("i-whatsapp")}</span><span><b>${titel}</b><small>Per WhatsApp, deine Bestellnummer steht schon drin</small></span>${ikon("i-extern")}</a>`;
+  const hilfe = [];
+  if (!s) {
+    const mail = `mailto:info@hilosports.de?subject=${encodeURIComponent(`Bestellung ${b.name} ändern oder stornieren`)}&body=${encodeURIComponent(`Hallo HiLo-Team,\n\nes geht um meine Bestellung ${b.name}. Ich möchte Folgendes ändern oder stornieren:\n\n\nViele Grüße`)}`;
+    hilfe.push(`<a class="hilfe-zeile" href="${esc(mail)}"><span class="ikon">${ikon("i-mail")}</span><span><b>Ändern oder stornieren?</b><small>Schreib am besten gleich. Ob es noch geht, sagt dir das Team.</small></span>${ikon("i-weiter")}</a>`);
+  }
+  hilfe.push(wa(!s ? "Frage zur Bestellung" : aktuell ? "Frage zur Lieferung" : "Etwas fehlt oder ist beschädigt?", `Hallo HiLo-Team, es geht um meine Bestellung ${b.name}: `));
+  const frist = rueckgabeFrist(b);
+  if (frist && RETOURE[b.land]) hilfe.push(`<a class="hilfe-zeile" href="${RETOURE[b.land]}" target="_blank" rel="noopener"><span class="ikon">${ikon("i-retoure")}</span><span><b>Zurücksenden</b><small>Kostenloses Rücksendelabel im Retourenportal, ${frist}</small></span>${ikon("i-extern")}</a>`);
+  ansicht.innerHTML = `${zurueck}<header class="bd-kopf"><div><h1 id="${id}-titel">Bestellung ${b.name}</h1><p>${tageBis(b.bestellt) === 0 ? "Heute bestellt" : `Bestellt am ${datumMitJahr(b.bestellt)}`}, Lieferung ${LIEFERLAND[b.land]}</p></div>${bestellMarke(b)}</header>
+    <section class="block" aria-labelledby="${id}-sendung"><h2 id="${id}-sendung">Sendung</h2><ol class="sendung-schritte">${schritte.map(schritt).join("")}</ol>${info}</section>
+    <section class="block" aria-labelledby="${id}-artikel"><h2 id="${id}-artikel">${b.posten.length > 1 ? "Deine Artikel" : "Dein Artikel"}</h2><ul class="bestell-posten">${posten}</ul>${summe}<p class="hinweis">${ikon("i-info")}<span>${rechnung}</span></p><div class="knopf-reihe"><a class="knopf hell kauf-zweit" href="${esc(nochmal)}">Nochmal bestellen</a></div></section>
+    <section class="block" aria-labelledby="${id}-hilfe"><h2 id="${id}-hilfe">Hilfe zu dieser Bestellung</h2><div class="hilfe-liste">${hilfe.join("")}</div></section>
+    <p class="demo-notiz">Test-Hub: Beispiel-Bestellung. Im Shop kommen Nummer, Artikel, Beträge, Versanddienst, Sendungsnummer und Link aus Shopify. Den Stand bis „Zugestellt“ gibt Shopify nur über das Kundenkonto oder einen eigenen Server weiter, und nur bei Versanddiensten wie DHL und GLS. Die Sendungsnummern sind Beispiele, DHL und DPD finden sie nicht.</p>`;
+}
+/* Je Bestellung eine Ansicht, beim Start angelegt wie die Artikel-Seiten, damit #bestellung-… schon beim ersten Laden trifft. Den
+   Inhalt schreibt bestellungZeigen bei jedem Aufruf neu, die Sektion selbst bleibt (sonst verliert :target sie) */
+function bestellAnsichtenBauen() {
+  $("#bestellungen").append(...beispielBestellungen().map(b => {
+    const s = document.createElement("section");
+    s.className = "frei-mitte bestell-inhalt ansicht bestell-detail";
+    s.id = bestellId(b);
+    s.setAttribute("aria-labelledby", s.id + "-titel");
+    return s;
+  }));
+}
+/* Auf der Ansicht einer Bestellung (angemeldet) die Bestellung, sonst null: Mail und WhatsApp an das Team nennen dann ihre Nummer */
+function bestellungJetzt() {
+  const z = ziel();
+  return KONTO && z && z.classList.contains("bestell-detail") ? beispielBestellungen().find(b => bestellId(b) === z.id) || null : null;
 }
 
 function kontoBauen() {
@@ -3482,6 +3683,7 @@ function kontoBauen() {
     kontoZeigen();
     if (aktiveSeite().id === "bestellungen") bestellungenZeigen();
   });
+  bestellAnsichtenBauen();
   kontoZeigen();
 }
 
@@ -3624,7 +3826,7 @@ function finderBauen(feld) {
     </form>
     <p class="finder-fehler" role="alert"></p>
     <div class="karte-feld"><div class="karte-rahmen"><div class="karte" role="region" aria-label="Karte mit Touren"></div><button type="button" class="karte-alle" hidden>${ikon("i-zurueck")}Alle Touren zeigen</button><p class="karte-hinweis" role="status" hidden></p></div><div class="runde"></div></div>
-    <div class="block laden" hidden><h3><span>Wir suchen echte Touren für dich</span><span class="zahl" data-sek aria-hidden="true">0 s</span></h3><div class="balken" aria-hidden="true"><span></span></div><ol>${SUCH_SCHRITTE.map(s => `<li>${s}</li>`).join("")}</ol><p class="versteckt" aria-live="polite" data-schritt-text></p></div>
+    <div class="block laden" hidden><h3><span>Der Guide sucht passende Touren</span><span class="zahl" data-sek aria-hidden="true">0 s</span></h3><div class="balken" aria-hidden="true"><span></span></div><ol>${SUCH_SCHRITTE.map(s => `<li>${s}</li>`).join("")}</ol><p class="versteckt" aria-live="polite" data-schritt-text></p></div>
     <div class="touren-ergebnis" aria-live="polite"></div>`;
   const form = $("form", feld);
   f.ortFeld = form.ort;
@@ -3713,10 +3915,10 @@ async function tourenSuchen(f, standort) {
     if (!t) { runde.innerHTML = `<p class="leise">Eine Rundtour ab ${esc(geo.name)} ließ sich gerade nicht berechnen.</p>`; return; }
     f.rundeLinie = L.featureGroup([L.polyline(t.punkte, { color: "#fff", weight: 8, opacity: .85 }), L.polyline(t.punkte, { color: "#0e6fb8", weight: 5, opacity: .9 })]).addTo(f.ebene);
     if (f.aktiv) f.rundeLinie.remove(); else karteEinpassen(f);
-    const bergig = flach && t.hm > 400 ? ` Rund um ${esc(geo.name)} ist kaum eine Rundtour flach, schau dir auch die Touren aus der Suche unten an.` : "";
+    const bergig = flach && t.hm > 400 ? ` Rund um ${esc(geo.name)} gibt es kaum flache Rundtouren. Schau dir auch die Touren aus der Suche unten an.` : "";
     const rundeName = `Deine Rundtour ab ${f.anlass === "zuhause" ? "Haustür" : geo.name}`;
     f.runde = { titel: rundeName, km: Math.round(t.m / 100) / 10, hm: Math.round(t.hm), gpx: t.gpx, lat: geo.lat, lon: geo.lon };
-    runde.innerHTML = `<span class="linie" aria-hidden="true"></span><div><h3>${esc(rundeName)}: ${kmText(f.runde.km)}, ${f.runde.hm} Höhenmeter</h3><p>${t.wege ? `${t.wege.wege} % auf Rad- und Feldwegen, ${t.wege.asphalt} % asphaltiert. ` : ""}Berechnet mit BRouter über Radwege und ruhige Straßen, vor der Fahrt kurz prüfen.${bergig}</p></div><div class="runde-knoepfe"><a class="knopf hell klein" href="${t.gpx}" download="hilo-rundtour.gpx">GPX laden</a><button class="knopf klein" type="button" data-handy="runde">${ikon("i-handy")}<span class="bei-desktop">Aufs Handy</span><span class="bei-handy">Teilen</span></button></div>`;
+    runde.innerHTML = `<span class="linie" aria-hidden="true"></span><div><h3>${esc(rundeName)}: ${kmText(f.runde.km)}, ${f.runde.hm} Höhenmeter</h3><p>${t.wege ? `${t.wege.wege} % auf Rad- und Feldwegen, ${t.wege.asphalt} % asphaltiert. ` : ""}BRouter hat die Tour über Radwege und ruhige Straßen berechnet. Prüf sie vor der Fahrt.${bergig}</p></div><div class="runde-knoepfe"><a class="knopf hell klein" href="${t.gpx}" download="hilo-rundtour.gpx">GPX laden</a><button class="knopf klein" type="button" data-handy="runde">${ikon("i-handy")}<span class="bei-desktop">Aufs Handy</span><span class="bei-handy">Teilen</span></button></div>`;
   });
 
   const laden = $(".laden", f.feld);
@@ -3769,7 +3971,7 @@ function tourenZeigen(f, daten, art, ortName, laenge) {
   const ergebnis = $(".touren-ergebnis", f.feld);
   const block = document.createElement("section");
   block.className = "block";
-  block.innerHTML = `${art === "beispiel" ? `<p class="beispiel">Die Tourensuche ist gerade nicht erreichbar. So sieht ein echtes Ergebnis für ${esc(ortName)} aus.</p>` : ""}<h2 class="touren-titel">${esc(daten.einleitung)}</h2>`;
+  block.innerHTML = `${art === "beispiel" ? `<p class="beispiel">Die Tourensuche ist gerade nicht erreichbar. Hier siehst du als Beispiel ein echtes Ergebnis für ${esc(ortName)}.</p>` : ""}<h2 class="touren-titel">${esc(daten.einleitung)}</h2>`;
   const liste = document.createElement("ol");
   liste.className = "touren";
   daten.touren.forEach((t, i) => {
@@ -3799,7 +4001,7 @@ function tourenZeigen(f, daten, art, ortName, laenge) {
   karteEinpassen(f);
   const fuss = document.createElement("p");
   fuss.className = "touren-fuss";
-  fuss.textContent = "Gefunden mit ChatGPT und Websuche. Länge, Höhenmeter und Strecken stammen aus den verlinkten Seiten. Steht „Ungefähre Strecke“ dran, hat der Hub den Verlauf aus der Beschreibung der Tour mit BRouter berechnet (gestrichelt). Klick auf eine Tour, dann zeigt die Karte nur sie. Prüf die Tour vor der Fahrt.";
+  fuss.textContent = "Gefunden mit ChatGPT und Websuche. Länge, Höhenmeter und Strecken stammen aus den verlinkten Seiten. Bei „Ungefähre Strecke“ hat der Guide den Verlauf mit BRouter aus der Tourbeschreibung berechnet. Die Karte zeigt ihn gestrichelt. Klick auf eine Tour, dann zeigt die Karte nur sie. Prüf die Tour vor der Fahrt.";
   block.append(liste, fuss);
   f.ergebnis = { daten, art, ortName };
   /* Im Reise-Plan bleibt es bei den 2 Empfehlungen, dort kommt keine weitere Kaufbox dazu */
@@ -3810,7 +4012,7 @@ function tourenZeigen(f, daten, art, ortName, laenge) {
   passend.innerHTML = `<h2>${f.id === "sattel" ? (lang ? "Für längere Touren" : "Für unterwegs") : "Für deine Touren"}</h2>`;
   /* Beim Set der Rucksack nach dem Monat, in dem du fährst: also heute (Oktober bis April der wasserdichte Urban 25) */
   passend.append(f.id === "sattel"
-    ? (lang ? kaufbox({ typ: "unterhose", klasse: "kompakt", anlass: "Das Polster fährt mit" }) : kaufbox({ typ: "sattelbezug", klasse: "kompakt", anlass: "Beim Einkehren draußen geparkt" }))
+    ? (lang ? kaufbox({ typ: "unterhose", klasse: "kompakt", anlass: "Für längere Touren" }) : kaufbox({ typ: "sattelbezug", klasse: "kompakt", anlass: "Beim Einkehren draußen geparkt" }))
     : kaufbox({ typ: rucksackTyp({ abfahrt: heute() }), klasse: "kompakt", anlass: "Für deine Touren" }));
   if (f.id !== "sattel") passend.append(kaufbox({ typ: "sattelbezug", klasse: "kompakt", anlass: "Räder stehen draußen" }));
   ergebnis.replaceChildren(block, passend);
@@ -3870,7 +4072,7 @@ function qrSvg(text) {
 function handyZiel(f, wer) {
   if (wer === "runde") {
     const r = f.runde;
-    return r && { titel: r.titel, oberzeile: "Berechnet mit BRouter", fakten: [kmText(r.km), `${r.hm} Höhenmeter`, "Rundtour"], link: r.gpx, linkName: "GPX-Datei der Strecke", qrText: "Die GPX-Datei lädt auf dein Handy. Öffne sie dort in deiner Navi-App.", start: { lat: r.lat, lon: r.lon } };
+    return r && { titel: r.titel, oberzeile: "Berechnet mit BRouter", fakten: [kmText(r.km), `${r.hm} Höhenmeter`, "Rundtour"], link: r.gpx, linkName: "GPX-Datei der Strecke", qrText: "Die GPX-Datei wird auf dein Handy geladen. Öffne sie in deiner Navi-App.", start: { lat: r.lat, lon: r.lon } };
   }
   const nr = Number(wer), t = f.ergebnis?.daten?.touren?.[nr - 1];
   if (!t) return null;
@@ -3978,7 +4180,7 @@ function wissenBauen() {
     feld.innerHTML = WISSEN_FOLGE[p].map(th => `<section class="wissen-reihe" aria-labelledby="wissen-${p}-${th}"><h2 id="wissen-${p}-${th}">${ikon(WISSEN_THEMEN[th][1])}${WISSEN_THEMEN[th][0]}</h2><div class="wissen-karten">${WISSEN.filter(w => w.thema === th).map(wissenKarte(p)).join("")}</div></section>`).join("");
     const passend = document.createElement("section");
     passend.className = "passend";
-    passend.innerHTML = "<h2>Empfiehlt HiLo im Ratgeber</h2>";
+    passend.innerHTML = "<h2>Von HiLo im Ratgeber empfohlen</h2>";
     passend.append(p === "sattel"
       ? kaufbox({ typ: "unterhose", klasse: "kompakt", anlass: "Steht im E-Bike-Sattel-Guide" })
       : kaufbox({ typ: "rahmenschutz", klasse: "kompakt", anlass: "Nutzt Sebastian laut Transport-Ratgeber gern" }));
@@ -4006,7 +4208,7 @@ function allgemeinFuellen() {
 /* ---------- 5 € auf WhatsApp: Pop-up mit Anmeldung, rechts der Ablauf als WhatsApp-Chat ---------- */
 const WA_CHAT = [
   ["raus", WA_NACHRICHT],
-  ["rein", "Fast geschafft! Antworte mit Ja, damit wir dir auf WhatsApp schreiben dürfen."],
+  ["rein", "Fast geschafft! Antworte mit Ja, damit HiLo dir auf WhatsApp schreiben darf."],
   ["raus", "Ja"],
   ["rein", `Willkommen bei HiLo sports. Dein Code für ${WA_VORTEIL.betrag} € auf deine nächste Bestellung: <b class="wa-code">${WA_VORTEIL.code}</b>`]
 ];
@@ -4034,21 +4236,21 @@ function waRabattBauen() {
   d.addEventListener("close", () => { zeit.forEach(clearTimeout); zeit = []; });
 }
 
-/* ---------- Team von HiLo: Produkt und Variante stehen schon in der Mail ---------- */
+/* ---------- Team von HiLo: Produkt und Variante stehen schon in der Mail, auf der Ansicht einer Bestellung ihre Nummer ---------- */
 /* Die Seite Reise-Plan gehört zum Guide, aus dem der Plan kommt */
 function produktJetzt() { const s = aktiveSeite().id; return s === "start" || s === "bestellungen" ? null : s === "reiseplan" ? (planJetzt ? planJetzt.produkt : "transport") : s; }
 function mailLink() {
-  const p = produktJetzt();
+  const p = produktJetzt(), b = bestellungJetzt();
   const produkt = p === "sattel" ? `KOMFORO™ Fahrradsattel, Modell ${MODELL_NAME[ZUSTAND.modell]}` : p === "transport" ? `E-Bike Transportschutz-Set, Farbe ${FARBE_NAME[ZUSTAND.farbe]}` : "";
-  const betreff = p === "sattel" ? "Frage zu meinem KOMFORO Fahrradsattel" : p === "transport" ? "Frage zu meinem Transportschutz-Set" : "Frage an HiLo";
-  const text = `Hallo HiLo-Team,\n\n\n\n${produkt ? `Mein Produkt: ${produkt}\n` : ""}Bestellnummer, falls zur Hand:\n\nViele Grüße`;
+  const betreff = b ? `Frage zu meiner Bestellung ${b.name}` : p === "sattel" ? "Frage zu meinem KOMFORO Fahrradsattel" : p === "transport" ? "Frage zu meinem Transportschutz-Set" : "Frage an HiLo";
+  const text = `Hallo HiLo-Team,\n\n\n\n${produkt ? `Mein Produkt: ${produkt}\n` : ""}${b ? `Bestellnummer: ${b.name}` : "Bestellnummer, falls zur Hand:"}\n\nViele Grüße`;
   return `mailto:info@hilosports.de?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(text)}`;
 }
-/* WhatsApp: data-whatsapp leer = Frage zum Produkt der Seite, sonst steht der Text im Attribut (z. B. im Reise-Plan) */
+/* WhatsApp: data-whatsapp leer = Frage zum Produkt der Seite oder zur Bestellung, sonst steht der Text im Attribut (z. B. im Reise-Plan) */
 function waText(a) {
   if (a.dataset.whatsapp) return a.dataset.whatsapp;
-  const p = produktJetzt();
-  const produkt = p === "sattel" ? `meinem KOMFORO™ Fahrradsattel (Modell ${MODELL_NAME[ZUSTAND.modell]})` : p === "transport" ? `meinem E-Bike Transportschutz-Set (Farbe ${FARBE_NAME[ZUSTAND.farbe]})` : "";
+  const p = produktJetzt(), b = bestellungJetzt();
+  const produkt = b ? `meiner Bestellung ${b.name}` : p === "sattel" ? `meinem KOMFORO™ Fahrradsattel (Modell ${MODELL_NAME[ZUSTAND.modell]})` : p === "transport" ? `meinem E-Bike Transportschutz-Set (Farbe ${FARBE_NAME[ZUSTAND.farbe]})` : "";
   return `Hallo HiLo-Team, ich habe eine Frage${produkt ? ` zu ${produkt}` : ""}: `;
 }
 function hilfeSetzen() {
@@ -4081,7 +4283,7 @@ function seiteWechseln(ersterAufruf) {
   if (seite.id === "bestellungen") bestellungenZeigen();
   planHinweisSetzen();
   navMarkieren();
-  document.title = z && z.classList.contains("artikel-seite") ? `${$("h1", z).textContent} | HiLo Guide` : SEITEN_TITEL[seite.id] || SEITEN_TITEL.start;
+  document.title = z && (z.classList.contains("artikel-seite") || z.classList.contains("bestell-detail")) ? `${$("h1", z).textContent} | HiLo Guide` : SEITEN_TITEL[seite.id] || SEITEN_TITEL.start;
   if (seite !== seiteVorher) { ($(".hauptbereich", seite) || seite).append($("#auswahl")); seiteVorher = seite; }
   auswahlZeigen();
   hilfeSetzen();
