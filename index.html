@@ -46,6 +46,7 @@ h3 { font-size: 19px; line-height: 1.25; }
 .leise { color: var(--muted); }
 .zahl { font-variant-numeric: tabular-nums; }
 .sterne { color: #f5a623; letter-spacing: 1px; }
+.ohne-umbruch { white-space: nowrap; } /* z. B. „HiLo-Kunde“, damit der Bindestrich nicht am Zeilenende trennt */
 .versteckt { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Demo-Leiste: nur im Test-Hub, zum Vorführen der Zustände */
@@ -65,7 +66,7 @@ h3 { font-size: 19px; line-height: 1.25; }
 #start, .seite:target, .seite:has(:target) { display: grid; }
 body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target) #start { display: none; }
 
-/* Vorteil: oben auf jeder Seite, am Handy beim Scrollen sichtbar. Seit 25.11. dauerhaft und auffälliger (Niklas): HiLo-Blau,
+/* Vorteil: oben auf jeder Seite außer der Startseite, am Handy beim Scrollen sichtbar. Seit 25.11. dauerhaft und auffälliger (Niklas): HiLo-Blau,
    der Code als Gutschein, rechts der Weg zum Zubehör. Seit 04.12. sticht der Rabatt heraus (Niklas: „ich finde dass der 10% Rabatt
    noch deutlicher heruvorstechen muss“): „−10 %“ groß auf einem weißen Gutschein mit Kerben (Maske), rot wie der Rabatt an jedem Preis */
 .vorteil-leiste { display: flex; align-items: center; gap: 12px 18px; padding: 9px 40px 9px 34px; background: var(--blau); color: #fff; font-size: 16.5px; line-height: 1.4; }
@@ -73,8 +74,6 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
   mask: radial-gradient(circle var(--kerbe) at 0 50%, transparent 96%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--kerbe) at 100% 50%, transparent 96%, #000) 100% 0 / 51% 100% no-repeat; }
 .vorteil-leiste p { flex: 1; min-width: 0; }
 .vorteil-leiste b { font-size: 19px; }
-/* Auf der Startseite beginnt die Leiste auf derselben Linie wie Logo und Begrüßung (.start-breite) */
-.start > .vorteil-leiste { padding-inline: max(48px, calc((100% - 1536px) / 2 + 48px)); }
 .vl-code { display: inline-block; margin: 0 2px; padding: 0 8px; border: 1.5px dashed rgba(255, 255, 255, .85); border-radius: 4px; font-weight: 700; letter-spacing: .04em; }
 .vl-link { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 16px; border-radius: 999px; background: #fff; color: var(--blau-tief); font-size: 15.5px; font-weight: 700; white-space: nowrap; transition: background .15s; }
 .vl-link svg { width: 12px; height: 12px; }
@@ -84,7 +83,7 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
    bisschen breiter und schiönr designen“): gebaut wie hilosports.de, linksbündig bis 1440 px Breite, ohne senkrechtes Zentrieren.
    Oben die Kopfzeile mit Logo, WhatsApp und „Frag das Team“, darunter ein Navy-Band mit Begrüßung, Anmeldung und einem Foto von
    HiLo, dann die 4 Vorteile als Handy-Bilder und auf grauer Fläche ohne Anmeldung die beiden Produkte */
-.start { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto auto 1fr; background: #fff; }
+.start { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; background: #fff; }
 .start > * { min-width: 0; }
 .start-breite { width: 100%; max-width: 1536px; margin-inline: auto; padding-inline: 48px; }
 .start-kopf { display: flex; align-items: center; padding-block: 14px; }
@@ -94,6 +93,10 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .sh-text .oberzeile { color: #9cc6ea; }
 .start h1 { margin-top: 2px; font-size: 50px; line-height: 1.04; color: #fff; }
 .hub-unter { max-width: 32em; margin-top: 14px; font-size: 19px; line-height: 1.45; color: rgba(255, 255, 255, .82); }
+/* Seit 04.12. ohne Vorteil-Leiste (Niklas: „ne dr banner oben soll auf der startseite weg, die 10% trotzdem einbauen“): der Gutschein
+   steht im Navy-Band unter der Begrüßung */
+.sh-vorteil { display: flex; align-items: center; gap: 16px; max-width: 32em; margin-top: 26px; font-size: 17px; line-height: 1.4; color: rgba(255, 255, 255, .82); }
+.sh-vorteil b { color: #fff; }
 .start-konto { padding: 24px 26px; border-radius: 8px; background: #fff; color: var(--text); }
 .sk-text h2 { font-size: 24px; }
 .sk-text > p { margin-top: 6px; color: var(--text-2); }
@@ -1110,7 +1113,6 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .demo-gruppe button { white-space: nowrap; }
   .rahmen { width: auto; max-width: none; min-height: 100vh; margin: 0; border-radius: 0; box-shadow: none; overflow: visible; }
   .vorteil-leiste { gap: 8px; padding: 7px 10px 7px 12px; font-size: 15.5px; }
-  .start > .vorteil-leiste { padding-inline: 18px; }
   .vorteil-leiste p { line-height: 1.15; } /* auf schmalen Handys zwei kurze Zeilen statt einer höheren Leiste */
   .vorteil-leiste b { font-size: 16px; }
   .vl-prozent { --kerbe: 5px; padding: 3px 10px 4px; font-size: 20px; }
@@ -1122,6 +1124,9 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .sh-raster { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 24px; }
   .start h1 { font-size: 32px; }
   .hub-unter { font-size: 17px; }
+  .sh-vorteil { gap: 12px; margin-top: 20px; font-size: 16px; }
+  .sh-vorteil .vl-prozent { font-size: 24px; }
+  .sh-vorteil .lang { display: none; }
   .start-konto { padding: 20px 18px; }
   .sk-text h2 { font-size: 22px; }
   .start-abschnitt { font-size: 24px; }
@@ -1434,10 +1439,6 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 
 <!-- Start: welches Produkt? -->
 <section class="seite start" id="start" aria-labelledby="start-titel">
-  <div class="vorteil-leiste">
-    <span class="vl-prozent">−10&nbsp;%</span>
-    <p><b>Dauerhaft auf Zubehör</b><span class="lang"> für dich als HiLo-Kunde. Der Code <span class="vl-code" data-code>HILO10</span> steckt schon in jedem Kassenlink.</span></p>
-  </div>
   <header class="start-kopf start-breite">
     <img class="start-logo" src="bilder/logo.webp" alt="HiLo sports" width="107" height="68">
     <a class="wa-kopf" href="https://wa.me/4367812516280" data-whatsapp target="_blank" rel="noopener" aria-label="HiLo auf WhatsApp schreiben"><span class="wa-logo"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="wa-text">WhatsApp</span></a>
@@ -1449,6 +1450,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
         <p class="oberzeile" data-gruss hidden></p>
         <h1 id="start-titel">Schön, dass du mit HiLo unterwegs bist</h1>
         <p class="hub-unter">Dein Guide zu deinem Produkt: die Anleitung von HiLo, Touren für dich, dein E-Bike-Reiseplan und alles, was dazu passt.</p>
+        <p class="sh-vorteil"><span class="vl-prozent">−10&nbsp;%</span><span><b>Dauerhaft auf Zubehör</b> für dich als <span class="ohne-umbruch">HiLo-Kunde.</span><span class="lang"> Der Code <span class="vl-code" data-code>HILO10</span> steckt schon in jedem Kassenlink.</span></span></p>
       </div>
       <section class="start-konto" aria-label="Mit deiner Bestellung starten" data-konto-start></section>
       <div class="sh-bild"><img src="bilder/stimmung-touren.webp" alt="" width="840" height="1080"></div>
