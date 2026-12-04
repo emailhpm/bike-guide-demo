@@ -1484,7 +1484,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <a class="nav-punkt" href="#sattel-reise" data-ansicht="sattel-reise"><svg aria-hidden="true"><use href="#i-koffer"/></svg>Reise-Plan</a>
       <a class="nav-punkt" href="#sattel-touren" data-ansicht="sattel-touren"><svg aria-hidden="true"><use href="#i-route"/></svg>Touren in deiner Nähe</a>
       <p class="nav-saeule"><b>3</b>Ratgeber</p>
-      <a class="nav-punkt" href="#sattel-wissen" data-ansicht="sattel-wissen"><svg aria-hidden="true"><use href="#i-buch"/></svg>Artikel in Kurzform</a>
+      <a class="nav-punkt" href="#sattel-wissen" data-ansicht="sattel-wissen"><svg aria-hidden="true"><use href="#i-buch"/></svg>Ratgeber</a>
       <p class="nav-saeule"><b>4</b>Zubehör</p>
       <a class="nav-punkt" href="#sattel-setup" data-ansicht="sattel-setup"><svg aria-hidden="true"><use href="#i-tasche"/></svg>Empfehlungen</a>
     </nav>
@@ -1636,7 +1636,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 
       <!-- 3 Ratgeber: Artikel aus HiLos Blog, jeder als Kurzfassung im Hub -->
       <section class="ansicht" id="sattel-wissen" data-saeule="sattel-wissen">
-        <nav class="saeule-nav" aria-label="Ratgeber"><span class="saeule-name"><b>3</b>Ratgeber</span><a href="#sattel-wissen" data-ansicht="sattel-wissen">Artikel in Kurzform</a></nav>
+        <nav class="saeule-nav" aria-label="Ratgeber"><span class="saeule-name"><b>3</b>Ratgeber</span><a href="#sattel-wissen" data-ansicht="sattel-wissen">Ratgeber</a></nav>
         <header class="ansicht-kopf"><h1>Ratgeber in Kurzform</h1><p>Das Wichtigste aus HiLos Blog, jeder Artikel in einer Minute gelesen. Den ganzen Artikel findest du bei HiLo.</p></header>
         <div class="wissen" data-wissen="sattel"></div>
         <div class="weiter"><a href="#sattel-setup">Weiter: Was zu deinem Sattel passt<svg aria-hidden="true"><use href="#i-weiter"/></svg></a></div>
@@ -1678,7 +1678,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <a class="nav-punkt" href="#transport-reise" data-ansicht="transport-reise"><svg aria-hidden="true"><use href="#i-koffer"/></svg>Reise-Plan</a>
       <a class="nav-punkt" href="#transport-touren" data-ansicht="transport-touren"><svg aria-hidden="true"><use href="#i-route"/></svg>Touren finden</a>
       <p class="nav-saeule"><b>3</b>Ratgeber</p>
-      <a class="nav-punkt" href="#transport-wissen" data-ansicht="transport-wissen"><svg aria-hidden="true"><use href="#i-buch"/></svg>Artikel in Kurzform</a>
+      <a class="nav-punkt" href="#transport-wissen" data-ansicht="transport-wissen"><svg aria-hidden="true"><use href="#i-buch"/></svg>Ratgeber</a>
       <p class="nav-saeule"><b>4</b>Zubehör</p>
       <a class="nav-punkt" href="#transport-setup" data-ansicht="transport-setup"><svg aria-hidden="true"><use href="#i-tasche"/></svg>Empfehlungen</a>
     </nav>
@@ -1855,7 +1855,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 
       <!-- 3 Ratgeber: Artikel aus HiLos Blog, jeder als Kurzfassung im Hub -->
       <section class="ansicht" id="transport-wissen" data-saeule="transport-wissen">
-        <nav class="saeule-nav" aria-label="Ratgeber"><span class="saeule-name"><b>3</b>Ratgeber</span><a href="#transport-wissen" data-ansicht="transport-wissen">Artikel in Kurzform</a></nav>
+        <nav class="saeule-nav" aria-label="Ratgeber"><span class="saeule-name"><b>3</b>Ratgeber</span><a href="#transport-wissen" data-ansicht="transport-wissen">Ratgeber</a></nav>
         <header class="ansicht-kopf"><h1>Ratgeber in Kurzform</h1><p>Das Wichtigste aus HiLos Blog, jeder Artikel in einer Minute gelesen. Den ganzen Artikel findest du bei HiLo.</p></header>
         <div class="wissen" data-wissen="transport"></div>
         <div class="weiter"><a href="#transport-setup">Weiter: Was zu deinem Set passt<svg aria-hidden="true"><use href="#i-weiter"/></svg></a></div>
@@ -2296,7 +2296,7 @@ function navMarkieren() {
   const z = ziel();
   const kapitel = !z ? null : z.classList.contains("seite") ? $(".ansicht.erste", z) : z.closest(".ansicht");
   const saeule = kapitel ? kapitel.dataset.saeule : null;
-  /* Artikel-Seiten gehören im Menü zu „Artikel in Kurzform“ (data-nav) */
+  /* Artikel-Seiten gehören im Menü zu „Ratgeber“ (data-nav) */
   const menue = kapitel ? kapitel.dataset.nav || kapitel.id : null;
   $$("[data-ansicht], [data-saeule-tab]").forEach(n => {
     const an = !!kapitel && (n.dataset.ansicht ? n.dataset.ansicht === menue : n.dataset.saeuleTab === saeule);
@@ -4072,7 +4072,7 @@ function lesezeit(k) {
   return Math.max(1, Math.round(text.split(/\s+/).length / 200));
 }
 /* Jeder Artikel ist eine eigene Seite im Guide (Niklas am 26.11.: „die artikel sollen bitte auf jeweils eine eigene seite leiten nicht
-   als pop up“): #sattel-artikel-<id> und #transport-artikel-<id>, im Menü unter „Artikel in Kurzform“ */
+   als pop up“): #sattel-artikel-<id> und #transport-artikel-<id>, im Menü unter „Ratgeber“ */
 const artikelId = (p, w) => `${p}-artikel-${w.id}`;
 const wissenKarte = p => w => `<article class="wissen-karte"><img src="${BILD(`wissen-${w.id}.webp`)}" alt="" width="640" height="400" loading="lazy"><div><h3><a class="wissen-oeffnen" href="#${artikelId(p, w)}">${w.titel}</a></h3><ul>${w.punkte.map(x => `<li>${zahlEinheit(x)}</li>`).join("")}</ul><p class="wissen-link"><span>Weiterlesen${ikon("i-weiter")}</span><small>${lesezeit(WISSEN_KURZ[w.id])} Min.</small></p></div></article>`;
 function artikelSeite(p, w) {
@@ -4084,7 +4084,7 @@ function artikelSeite(p, w) {
   s.dataset.nav = `${p}-wissen`;
   s.setAttribute("aria-labelledby", `${s.id}-titel`);
   const mehr = WISSEN.filter(x => x.thema === w.thema && x.id !== w.id);
-  s.innerHTML = `<nav class="saeule-nav" aria-label="Ratgeber"><span class="saeule-name"><b>3</b>Ratgeber</span><a href="#${p}-wissen">Artikel in Kurzform</a></nav>
+  s.innerHTML = `<nav class="saeule-nav" aria-label="Ratgeber"><span class="saeule-name"><b>3</b>Ratgeber</span><a href="#${p}-wissen">Ratgeber</a></nav>
     <a class="text-link artikel-zurueck" href="#${p}-wissen">${ikon("i-zurueck")}Alle Artikel</a>
     <article class="artikel">
       <img class="artikel-bild" src="${BILD(`wissen-${w.id}.webp`)}" alt="" width="640" height="400" loading="lazy">
