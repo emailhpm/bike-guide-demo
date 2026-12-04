@@ -66,12 +66,15 @@ h3 { font-size: 19px; line-height: 1.25; }
 body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target) #start { display: none; }
 
 /* Vorteil: oben auf jeder Seite, am Handy beim Scrollen sichtbar. Seit 25.11. dauerhaft und auffälliger (Niklas): HiLo-Blau,
-   der Code als Gutschein, rechts der Weg zum Zubehör */
-.vorteil-leiste { display: flex; align-items: center; gap: 12px 14px; padding: 10px 40px 10px 34px; background: var(--blau); color: #fff; font-size: 16.5px; line-height: 1.4; }
-.vl-ikon { flex: none; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--blau); }
-.vl-ikon svg { width: 18px; height: 18px; }
+   der Code als Gutschein, rechts der Weg zum Zubehör. Seit 04.12. sticht der Rabatt heraus (Niklas: „ich finde dass der 10% Rabatt
+   noch deutlicher heruvorstechen muss“): „−10 %“ groß auf einem weißen Gutschein mit Kerben (Maske), rot wie der Rabatt an jedem Preis */
+.vorteil-leiste { display: flex; align-items: center; gap: 12px 18px; padding: 9px 40px 9px 34px; background: var(--blau); color: #fff; font-size: 16.5px; line-height: 1.4; }
+.vl-prozent { --kerbe: 6px; flex: none; padding: 4px 16px 5px; border-radius: 6px; background: #fff; color: var(--rot); font-size: 30px; font-weight: 700; line-height: 1; white-space: nowrap;
+  mask: radial-gradient(circle var(--kerbe) at 0 50%, transparent 96%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--kerbe) at 100% 50%, transparent 96%, #000) 100% 0 / 51% 100% no-repeat; }
 .vorteil-leiste p { flex: 1; min-width: 0; }
-.vorteil-leiste b { font-size: 17.5px; }
+.vorteil-leiste b { font-size: 19px; }
+/* Auf der Startseite beginnt die Leiste auf derselben Linie wie Logo und Begrüßung (.start-breite) */
+.start > .vorteil-leiste { padding-inline: max(48px, calc((100% - 1536px) / 2 + 48px)); }
 .vl-code { display: inline-block; margin: 0 2px; padding: 0 8px; border: 1.5px dashed rgba(255, 255, 255, .85); border-radius: 4px; font-weight: 700; letter-spacing: .04em; }
 .vl-link { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 16px; border-radius: 999px; background: #fff; color: var(--blau-tief); font-size: 15.5px; font-weight: 700; white-space: nowrap; transition: background .15s; }
 .vl-link svg { width: 12px; height: 12px; }
@@ -1106,10 +1109,11 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .demo-gruppe { flex-wrap: nowrap; }
   .demo-gruppe button { white-space: nowrap; }
   .rahmen { width: auto; max-width: none; min-height: 100vh; margin: 0; border-radius: 0; box-shadow: none; overflow: visible; }
-  .vorteil-leiste { gap: 10px; padding: 7px 10px 7px 12px; font-size: 15.5px; }
+  .vorteil-leiste { gap: 8px; padding: 7px 10px 7px 12px; font-size: 15.5px; }
+  .start > .vorteil-leiste { padding-inline: 18px; }
+  .vorteil-leiste p { line-height: 1.15; } /* auf schmalen Handys zwei kurze Zeilen statt einer höheren Leiste */
   .vorteil-leiste b { font-size: 16px; }
-  .vl-ikon { width: 28px; height: 28px; }
-  .vl-ikon svg { width: 15px; height: 15px; }
+  .vl-prozent { --kerbe: 5px; padding: 3px 10px 4px; font-size: 20px; }
   .vorteil-leiste .lang { display: none; }
   .vl-link { height: 32px; padding: 0 11px 0 13px; font-size: 14.5px; }
   .start-breite { padding-inline: 18px; }
@@ -1372,7 +1376,6 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   <symbol id="i-tasche" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5h14l-1.2 11.5H6.2z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></g></symbol>
   <symbol id="i-schild" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.7v5.5c0 4.4-3 7.8-7 9.6-4-1.8-7-5.2-7-9.6V5.7z"/><path d="M9 12l2.2 2.2 3.8-4"/></g></symbol>
   <symbol id="i-koffer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.8a1.3 1.3 0 0 1 1.3-1.3h3.4A1.3 1.3 0 0 1 15 5.8v1.7"/><path d="M3.5 12.5h17"/></g></symbol>
-  <symbol id="i-etikett" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 12.6V4.8a1.3 1.3 0 0 1 1.3-1.3h7.8l8 8-9.1 9.1z"/><circle cx="8.3" cy="8.3" r="1.5"/></g></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10H10l-4.5 3.5V15.5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M4 7.5l8 6 8-6"/></g></symbol>
   <symbol id="i-formular" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></g></symbol>
@@ -1432,8 +1435,8 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 <!-- Start: welches Produkt? -->
 <section class="seite start" id="start" aria-labelledby="start-titel">
   <div class="vorteil-leiste">
-    <span class="vl-ikon"><svg aria-hidden="true"><use href="#i-etikett"/></svg></span>
-    <p><b>Dauerhaft 10&nbsp;% auf Zubehör</b><span class="lang"> für dich als HiLo-Kunde. Der Code <span class="vl-code" data-code>HILO10</span> steckt schon in jedem Kassenlink.</span></p>
+    <span class="vl-prozent">−10&nbsp;%</span>
+    <p><b>Dauerhaft auf Zubehör</b><span class="lang"> für dich als HiLo-Kunde. Der Code <span class="vl-code" data-code>HILO10</span> steckt schon in jedem Kassenlink.</span></p>
   </div>
   <header class="start-kopf start-breite">
     <img class="start-logo" src="bilder/logo.webp" alt="HiLo sports" width="107" height="68">
@@ -1499,8 +1502,8 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   <div class="hauptbereich">
     <div class="kopf">
       <div class="vorteil-leiste">
-        <span class="vl-ikon"><svg aria-hidden="true"><use href="#i-etikett"/></svg></span>
-        <p><b>Dauerhaft 10&nbsp;% auf Zubehör</b><span class="lang"> für dich als HiLo-Kunde. Der Code <span class="vl-code" data-code>HILO10</span> steckt schon in jedem Kassenlink.</span></p>
+        <span class="vl-prozent">−10&nbsp;%</span>
+        <p><b>Dauerhaft auf Zubehör</b><span class="lang"> für dich als HiLo-Kunde. Der Code <span class="vl-code" data-code>HILO10</span> steckt schon in jedem Kassenlink.</span></p>
         <a class="vl-link" href="#sattel-setup">Zum Zubehör<svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
       </div>
       <header class="topleiste">
@@ -1693,8 +1696,8 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   <div class="hauptbereich">
     <div class="kopf">
       <div class="vorteil-leiste">
-        <span class="vl-ikon"><svg aria-hidden="true"><use href="#i-etikett"/></svg></span>
-        <p><b>Dauerhaft 10&nbsp;% auf Zubehör</b><span class="lang"> für dich als HiLo-Kunde. Der Code <span class="vl-code" data-code>HILO10</span> steckt schon in jedem Kassenlink.</span></p>
+        <span class="vl-prozent">−10&nbsp;%</span>
+        <p><b>Dauerhaft auf Zubehör</b><span class="lang"> für dich als HiLo-Kunde. Der Code <span class="vl-code" data-code>HILO10</span> steckt schon in jedem Kassenlink.</span></p>
         <a class="vl-link" href="#transport-setup">Zum Zubehör<svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
       </div>
       <header class="topleiste">
@@ -1889,8 +1892,8 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 <section class="seite seite-frei reise-seite" id="reiseplan" aria-label="Dein Reise-Plan">
   <div class="kopf">
     <div class="vorteil-leiste">
-      <span class="vl-ikon"><svg aria-hidden="true"><use href="#i-etikett"/></svg></span>
-      <p><b>Dauerhaft 10&nbsp;% auf Zubehör</b><span class="lang"> für dich als HiLo-Kunde. Der Code <span class="vl-code" data-code>HILO10</span> steckt schon in jedem Kassenlink.</span></p>
+      <span class="vl-prozent">−10&nbsp;%</span>
+      <p><b>Dauerhaft auf Zubehör</b><span class="lang"> für dich als HiLo-Kunde. Der Code <span class="vl-code" data-code>HILO10</span> steckt schon in jedem Kassenlink.</span></p>
       <a class="vl-link" href="#rp-fehlt" data-plan-vl>Was dir noch fehlt<svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
     </div>
     <header class="topleiste frei-top">
