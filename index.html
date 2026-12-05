@@ -1619,7 +1619,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <!-- 2 Unterwegs: Reise-Plan, dieselbe Umfrage wie beim Set. Für Sattel-Kunden fehlt auf der Reise zuerst der Schutz für die Fahrt -->
       <section class="ansicht" id="sattel-reise" data-saeule="sattel-unterwegs">
         <nav class="saeule-nav" aria-label="Unterwegs"><span class="saeule-name"><b>2</b>Unterwegs</span><a href="#sattel-reise" data-ansicht="sattel-reise">Reise-Plan</a><a href="#sattel-touren" data-ansicht="sattel-touren">Touren in deiner Nähe</a></nav>
-        <header class="ansicht-kopf"><h1>Dein E-Bike-Reiseplan</h1><p>Fünf kurze Fragen zu deiner Reise. Danach bekommst du deinen Plan als eigene Seite: Touren am Ziel, was im Reiseland gilt, was dir noch fehlt und HiLos Anleitung zu deinem Sattel.</p></header>
+        <header class="ansicht-kopf"><h1>Dein E-Bike-Reiseplan</h1><p>Fünf kurze Fragen zu deiner Reise. Danach bekommst du deinen Plan als eigene Seite: Touren am Ziel, was im Reiseland gilt, HiLos Anleitung zu deinem Sattel und was dir noch fehlt.</p></header>
         <a class="plan-offen" href="#reiseplan" data-plan-offen hidden><span class="erinnern-ikon"><svg aria-hidden="true"><use href="#i-koffer"/></svg></span><span><small>Dein Reise-Plan ist fertig</small><b data-plan-offen-text></b></span><span class="knopf">Plan öffnen</span></a>
         <div data-umfrage="sattel"></div>
         <div class="weiter"><a href="#sattel-touren">Weiter: Touren in deiner Nähe<svg aria-hidden="true"><use href="#i-weiter"/></svg></a></div>
@@ -1838,7 +1838,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <!-- 2 Unterwegs: Reise-Plan (Gegenstück zum Sleep Plan, die Schritte sind im Shop die Mails des Klaviyo-Flows) -->
       <section class="ansicht" id="transport-reise" data-saeule="transport-reise">
         <nav class="saeule-nav" aria-label="Unterwegs"><span class="saeule-name"><b>2</b>Unterwegs</span><a href="#transport-reise" data-ansicht="transport-reise">Reise-Plan</a><a href="#transport-touren" data-ansicht="transport-touren">Touren finden</a></nav>
-        <header class="ansicht-kopf"><h1>Dein E-Bike-Reiseplan</h1><p>Fünf kurze Fragen zu deiner Reise. Danach bekommst du deinen Plan als eigene Seite: Touren am Ziel, was im Reiseland gilt, was dir noch fehlt und HiLos Anleitung zu deinem Set.</p></header>
+        <header class="ansicht-kopf"><h1>Dein E-Bike-Reiseplan</h1><p>Fünf kurze Fragen zu deiner Reise. Danach bekommst du deinen Plan als eigene Seite: Touren am Ziel, was im Reiseland gilt, HiLos Anleitung zu deinem Set und was dir noch fehlt.</p></header>
         <a class="plan-offen" href="#reiseplan" data-plan-offen hidden><span class="erinnern-ikon"><svg aria-hidden="true"><use href="#i-koffer"/></svg></span><span><small>Dein Reise-Plan ist fertig</small><b data-plan-offen-text></b></span><span class="knopf">Plan öffnen</span></a>
         <div data-umfrage="transport"></div>
         <div class="weiter"><a href="#transport-touren">Weiter: Touren finden<svg aria-hidden="true"><use href="#i-weiter"/></svg></a></div>
@@ -1912,8 +1912,8 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
         <div class="rp-rucksack" id="rp-rucksack" data-plan-rucksack></div>
       </section>
       <section class="rp-abschnitt" id="rp-regeln" aria-labelledby="rp-regeln-titel" data-plan-regeln></section>
-      <section class="rp-abschnitt" id="rp-fehlt" aria-labelledby="rp-fehlt-titel" data-plan-fehlt></section>
       <section class="rp-abschnitt" id="rp-anleitung" aria-labelledby="rp-anleitung-titel" data-plan-anleitung></section>
+      <section class="rp-abschnitt" id="rp-fehlt" aria-labelledby="rp-fehlt-titel" data-plan-fehlt></section>
       <section class="rp-abschnitt rp-kontakt" id="rp-kontakt" aria-label="Erinnerung und Fragen" data-plan-kontakt></section>
     </div>
   </div>
@@ -2714,9 +2714,9 @@ function anleitungMerken() {
 }
 
 /* Die Plan-Seite als E-Bike-Reiseplan im Look des Reiselands: oben Flagge, Ziel, das Reiseticket (Strecke, Daten, Tage bis zur
-   Abfahrt) und das Bild des Landes. Dann drei Kacheln und die Abschnitte: Touren, was im Land gilt, was fehlt und HiLos Anleitung
-   zum Produkt. Unterwegs (ab dem Abfahrtstag bis zur Rückkehr) zeigt das Ticket den Reisetag, oben steht der Weg zu den Touren, und
-   was fehlt, gilt für die nächste Reise */
+   Abfahrt) und das Bild des Landes. Dann drei Kacheln und die Abschnitte: Touren, was im Land gilt, HiLos Anleitung zum Produkt
+   und was fehlt, erst der Mehrwert, dann das Zubehör. Unterwegs (ab dem Abfahrtstag bis zur Rückkehr) zeigt das Ticket den
+   Reisetag, oben steht der Weg zu den Touren, und was fehlt, gilt für die nächste Reise */
 function planZeigen(k) {
   const seite = $("#reiseplan"), land = LAENDER[k.land], ziel = zielName(k), imZiel = land.art === "info" ? "am Ziel" : imLand(land);
   const landName = land.name.replace(/^die /, ""), wohin = k.ort || (k.land === "anders" ? "Dein Reiseziel" : landName), set = k.produkt === "transport";
@@ -2787,16 +2787,17 @@ function planZeigen(k) {
         <p class="quelle">Aus HiLos Ratgebern <a href="https://hilosports.de/blogs/fahrrad-wissen-und-ratgeber/fahrrad-sicher-transportieren" target="_blank" rel="noopener">Fahrrad sicher transportieren</a> und <a href="https://hilosports.de/blogs/radtouren-ratgeber/radtour-bodensee" target="_blank" rel="noopener">Radtour Bodensee</a>.</p>
       </div>
     </div>`;
-  $("[data-plan-fehlt]", seite).innerHTML = `${kopf(3, "rp-fehlt-titel", aufReise ? "Für die nächste Reise" : "Das fehlt dir noch", `${aufReise ? "" : bestellText + " "}Als HiLo-Kunde zahlst du immer 10&nbsp;% weniger.`, `<button type="button" class="knopf kauf" data-alle>${typen.length === 2 ? "Beide in die Auswahl" : "In die Auswahl"}</button>`)}
-    <div class="empfehlungen rp-boxen" data-plan-boxen></div>`;
-  $("[data-plan-boxen]", seite).replaceChildren(...typen.map(t => kaufbox(empfehlung(t, k))));
-  /* 4: HiLos Anleitung zum Produkt statt des Fahrplans (Niklas am 04.12.: „Hier eher dann nochmal die Anleitungn zum Produkt
-     einfügen“), Kopie aus dem Guide (anleitungMerken) */
+  /* 3: HiLos Anleitung zum Produkt statt des Fahrplans (Niklas am 04.12.: „Hier eher dann nochmal die Anleitungn zum Produkt
+     einfügen“), Kopie aus dem Guide (anleitungMerken). Sie steht vor dem, was fehlt (Niklas am 05.12.: „es sollte erst der
+     mehrwert kommen“) */
   const anleitung = $("[data-plan-anleitung]", seite);
   anleitung.innerHTML = set
-    ? kopf(4, "rp-anleitung-titel", "So legst du dein Set an", `Zu jeder Hülle gibt es ein kurzes Video von HiLo.${aufReise ? "" : " Leg das Set vor der Abfahrt einmal in Ruhe an, dann kennst du die Handgriffe."}`, `<a class="knopf hell klein" href="#transport-fragen">Fragen zum Set</a>`)
-    : kopf(4, "rp-anleitung-titel", "So stellst du deinen Sattel ein", aufReise ? "So stellt HiLo einen Sattel ein. Nimm dir dafür etwas Zeit, auf die Sitzposition kommt es an." : "Prüf vor der Reise in Ruhe Höhe, Neigung und Position. So stellt HiLo einen Sattel ein.", `<a class="knopf hell klein" href="#sattel-drueckt">Wenn's drückt</a>`);
+    ? kopf(3, "rp-anleitung-titel", "So legst du dein Set an", `Zu jeder Hülle gibt es ein kurzes Video von HiLo.${aufReise ? "" : " Leg das Set vor der Abfahrt einmal in Ruhe an, dann kennst du die Handgriffe."}`, `<a class="knopf hell klein" href="#transport-fragen">Fragen zum Set</a>`)
+    : kopf(3, "rp-anleitung-titel", "So stellst du deinen Sattel ein", aufReise ? "So stellt HiLo einen Sattel ein. Nimm dir dafür etwas Zeit, auf die Sitzposition kommt es an." : "Prüf vor der Reise in Ruhe Höhe, Neigung und Position. So stellt HiLo einen Sattel ein.", `<a class="knopf hell klein" href="#sattel-drueckt">Wenn's drückt</a>`);
   anleitung.append(...ANLEITUNG[k.produkt].map(x => x.cloneNode(true)));
+  $("[data-plan-fehlt]", seite).innerHTML = `${kopf(4, "rp-fehlt-titel", aufReise ? "Für die nächste Reise" : "Das fehlt dir noch", `${aufReise ? "" : bestellText + " "}Als HiLo-Kunde zahlst du immer 10&nbsp;% weniger.`, `<button type="button" class="knopf kauf" data-alle>${typen.length === 2 ? "Beide in die Auswahl" : "In die Auswahl"}</button>`)}
+    <div class="empfehlungen rp-boxen" data-plan-boxen></div>`;
+  $("[data-plan-boxen]", seite).replaceChildren(...typen.map(t => kaufbox(empfehlung(t, k))));
   $("[data-plan-kontakt]", seite).innerHTML = `
     <div class="plan-kontakt">
       <section class="plan-mail" aria-labelledby="plan-mail-titel" data-plan-mail-feld></section>
@@ -3131,8 +3132,8 @@ function umfrageBauen(feld) {
       <ul class="los-liste">
         <li>${ikon("i-route")}<span>Touren ${k.ort ? `rund um ${esc(k.ort)}` : "an deinem Ziel"}, mit Karte</span></li>
         <li>${ikon(land.art === "pflicht" ? "i-warnung" : "i-info")}<span>${land.art === "info" ? "Was du vor der Abfahrt prüfen solltest" : `Was ${imLand(land)} gilt`}</span></li>
-        <li>${ikon("i-korb")}<span>Was dir für die Reise noch fehlt</span></li>
         <li>${ikon(k.produkt === "sattel" ? "i-regler" : "i-video")}<span>HiLos Anleitung zu deinem ${k.produkt === "sattel" ? "Sattel" : "Set"}</span></li>
+        <li>${ikon("i-korb")}<span>Was dir für die Reise noch fehlt</span></li>
       </ul>
       ${KONTO ? `<p class="los-an">${ikon("i-haken")}<span>Du bist angemeldet als <b>${esc(KONTO.mail)}</b>.</span></p>` : `<label class="los-feld"><span>Deine E-Mail für den Plan</span><input type="email" name="losmail" autocomplete="email" placeholder="deine@email.de"></label>`}
       <button type="submit" class="knopf kauf los-knopf">Plan erstellen</button>
@@ -3158,7 +3159,7 @@ function umfrageBauen(feld) {
   /* Der eine bewegte Moment: der Plan entsteht in Schritten, dann öffnet sich der Plan als eigene Seite, der Plan steht im Link */
   const planBauen = mail => {
     const reise = { ...antwort }, land = LAENDER[reise.land];
-    const punkte = [`Touren ${reise.ort ? `rund um ${reise.ort}` : "am Ziel"} suchen`, land.art === "info" ? "Regeln für dein Reiseland nachsehen" : `Regeln ${imLand(land)} prüfen`, "Passendes Zubehör auswählen", `Anleitung für ${reise.produkt === "sattel" ? "deinen Sattel" : "dein Set"} bereitlegen`, ...(mail ? ["Erinnerungen einplanen"] : [])];
+    const punkte = [`Touren ${reise.ort ? `rund um ${reise.ort}` : "am Ziel"} suchen`, land.art === "info" ? "Regeln für dein Reiseland nachsehen" : `Regeln ${imLand(land)} prüfen`, `Anleitung für ${reise.produkt === "sattel" ? "deinen Sattel" : "dein Set"} bereitlegen`, "Passendes Zubehör auswählen", ...(mail ? ["Erinnerungen einplanen"] : [])];
     $$("[data-frage]", form).forEach(f => { f.hidden = true; });
     $("[data-los]", form).hidden = true;
     $("[data-zurueck]", form).hidden = true;
