@@ -82,8 +82,9 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 
 /* Startseite (Niklas am 04.12.: „finde die startseite noch sehr AI-lastig, und vor allem viel zu viel white space. Gerne mal alles
    bisschen breiter und schiönr designen“): gebaut wie hilosports.de, linksbündig bis 1440 px Breite, ohne senkrechtes Zentrieren.
-   Oben die Kopfzeile mit Logo, WhatsApp und „Frag das Team“, darunter ein Navy-Band mit Begrüßung, Anmeldung und einem Foto von
-   HiLo, dann die 4 Vorteile als Handy-Bilder und auf grauer Fläche ohne Anmeldung die beiden Produkte */
+   Oben die Kopfzeile mit Logo, Meine Bestellungen, WhatsApp und „Frag das Team“, darunter ein Navy-Band mit dem einen Job (seit
+   05.12.: „Gut vorbereitet in den E-Bike-Urlaub“), der Karte zum Reise-Plan und einem Foto von HiLo, dann die 4 Schritte der Reise
+   als Handy-Bilder und auf grauer Fläche die beiden Guides */
 .start { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; background: #fff; }
 .start > * { min-width: 0; }
 .start-breite { width: 100%; max-width: 1536px; margin-inline: auto; padding-inline: 48px; }
@@ -102,23 +103,51 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .sh-gutschein p { align-self: center; padding: 14px 26px 15px 20px; font-size: 16px; line-height: 1.4; }
 .sh-gutschein b { display: block; margin-bottom: 2px; font-size: 22px; line-height: 1.15; color: var(--navy); }
 .sh-gutschein .vl-code { border-color: var(--feld-linie); color: var(--navy); }
-.start-konto { padding: 24px 26px; border-radius: 8px; background: #fff; color: var(--text); }
-.sk-text h2 { font-size: 24px; }
-.sk-text > p { margin-top: 6px; color: var(--text-2); }
-.sk-text > p b { color: var(--navy); }
+/* Seit 05.12. der eine Job der Startseite (Niklas: „Hub Startseite -> one job was der Kunde mit dem hub tun kann“, gewählt „Gut
+   vorbereitet in den E-Bike-Urlaub“): Die weiße Karte führt nur zum Reise-Plan. Ohne Anmeldung fragt sie nach dem Produkt, dort geht
+   auch die Anmeldung mit der E-Mail der Bestellung */
+.start-plan { display: grid; gap: 14px; align-content: start; padding: 24px 26px; border-radius: 8px; background: #fff; color: var(--text); }
+.start-plan h2 { font-size: 25px; }
+.sp-text { margin-top: -8px; color: var(--text-2); }
+.sp-konto { font-size: 15px; line-height: 1.4; color: var(--muted); }
+.sp-konto b { color: var(--navy); }
+.sp-laender { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sp-land { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 6px 12px; border: 1.5px solid var(--linie); border-radius: 8px; background: #fff; font-size: 16.5px; font-weight: 700; color: var(--navy); text-align: left; cursor: pointer; transition: border-color .15s; }
+.sp-land:hover { border-color: var(--navy); }
+.sp-land .flagge { flex: none; width: 30px; height: 20px; border-radius: 3px; }
+.sp-land .flagge.ch { width: 20px; background-size: 11px 4px, 4px 11px, auto; }
+.sp-land .kachel-ikon { width: 30px; height: 30px; }
+.sp-land .kachel-ikon svg { width: 17px; height: 17px; }
+.sp-los { width: 100%; }
+.sp-fuss { font-size: 14.5px; line-height: 1.4; color: var(--muted); }
+.sp-ziel { display: flex; align-items: center; gap: 14px; }
+.sp-ziel .flagge, .sp-ziel .kachel-ikon { flex: none; }
+.sp-ziel b { display: block; font-size: 19px; line-height: 1.25; color: var(--navy); }
+.sp-ziel small { display: block; font-size: 15.5px; color: var(--text-2); }
+.sp-produkte { display: grid; gap: 8px; }
+.sp-produkt { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 12px 8px 8px; border: 1.5px solid var(--linie); border-radius: 8px; background: #fff; text-align: left; cursor: pointer; transition: border-color .15s; }
+.sp-produkt:hover { border-color: var(--navy); }
+.sp-produkt .mini { width: 56px; height: 56px; }
+.sp-produkt b { display: block; font-size: 17px; line-height: 1.2; color: var(--navy); }
+.sp-produkt small { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.3; color: var(--text-2); }
+.sp-oder { display: flex; align-items: center; gap: 10px; font-size: 14.5px; color: var(--muted); }
+.sp-oder::before, .sp-oder::after { content: ""; flex: 1; border-top: 1px solid var(--linie); }
+.sp-zurueck { justify-self: start; }
 .sh-bild { position: relative; align-self: stretch; min-height: 320px; border-radius: 8px; overflow: hidden; }
 .sh-bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
 .start-abschnitt { font-size: 30px; }
-/* Die 4 Vorteile als Handy-Bilder wie im App Store (Niklas am 25.11., Vorbild Snocks App), gestaltet wie die Kacheln im Shop: oben
-   auf grauer Fläche ein Handy mit einem echten Bild aus dem Hub, unten abgeschnitten, darunter der Nutzen und wie der Hub ihn
-   liefert. Die Zeilen der 4 Karten liegen auf einer Linie (subgrid), am Handy zum Wischen */
+/* Die 4 Schritte der Reise als Handy-Bilder wie im App Store (Niklas am 25.11., Vorbild Snocks App; seit 05.12. nummeriert als Weg
+   durch den einen Job der Startseite), gestaltet wie die Kacheln im Shop: oben auf grauer Fläche ein Handy mit einem echten Bild aus
+   dem Hub, unten abgeschnitten, darunter der Schritt und was der Guide dabei tut. Die Zeilen der 4 Karten liegen auf einer Linie
+   (subgrid), am Handy zum Wischen */
 .start-galerie { padding-block: 44px 48px; }
 .sg-liste { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 300px auto auto; column-gap: 20px; margin-top: 20px; }
 .sg-liste:focus-visible { outline: 3px solid var(--blau); outline-offset: 4px; border-radius: 8px; }
 .sg-karte { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; border: 1px solid var(--linie); border-radius: 8px; background: #fff; overflow: hidden; }
 .sg-buehne { display: flex; justify-content: center; padding-top: 26px; background: var(--flaeche); overflow: hidden; }
 .sg-buehne .sg-handy { width: max(64%, 200px); max-width: 92%; } /* um 200 px breit, darunter rutscht die Statusleiste unter die Insel */
-.sg-karte h3 { padding: 18px 20px 0; font-size: 22px; line-height: 1.15; }
+.sg-karte h3 { display: flex; align-items: center; gap: 10px; padding: 18px 20px 0; font-size: 22px; line-height: 1.15; }
+.sg-karte .schritt-nr { flex: none; width: 30px; height: 30px; font-size: 15px; }
 .sg-karte > p { padding: 6px 20px 20px; font-size: 16px; line-height: 1.4; color: var(--text-2); }
 .sg-handy { align-self: start; justify-self: center; width: 82%; padding: 7px; border-radius: 34px; background: var(--navy); }
 .sg-schirm { position: relative; aspect-ratio: 390 / 844; border-radius: 27px; background: #fff; overflow: hidden; } /* ganzes Handy, die Karte schneidet unten ab */
@@ -126,13 +155,10 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .sg-status { display: flex; align-items: center; justify-content: space-between; height: 31px; padding: 1px 16px 0 24px; font-size: 12.5px; font-weight: 700; color: var(--navy); }
 .sg-status svg { width: 52px; height: 11px; }
 .sg-schirm img { width: 100%; height: auto; }
-.sk-form { margin-top: 18px; }
-.sk-form .konto-zeile input { flex-basis: 100%; }
-.sk-form .konto-zeile .knopf { flex: 1 1 100%; }
-.konto-label { font-size: 17px; font-weight: 700; color: var(--navy); }
-.sk-knoepfe { display: grid; gap: 10px; }
-.sk-knoepfe .inline-link { justify-self: center; margin-top: 4px; }
-/* Ohne Anmeldung: die beiden Produkte breit nebeneinander auf grauer Fläche */
+.sp-anmelden .konto-zeile input { flex-basis: 100%; }
+.sp-anmelden .konto-zeile .knopf { flex: 1 1 100%; }
+.konto-label { font-size: 16.5px; font-weight: 700; color: var(--navy); }
+/* „Zu deinem Guide“: die beiden Produkte breit nebeneinander auf grauer Fläche, je mit ihrem Kernnutzen */
 .start-katalog { padding-block: 36px 44px; background: var(--flaeche); }
 .katalog-kopf { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; }
 .produkt-wahl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 18px; }
@@ -203,12 +229,12 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .wa-kopf { display: inline-flex; align-items: center; gap: 8px; height: 44px; margin-left: auto; padding: 0 16px 0 7px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--linie); font-size: 16px; font-weight: 700; color: var(--navy); transition: box-shadow .15s; }
 .wa-kopf:hover { box-shadow: 0 0 0 1.5px #128c7e; }
 .wa-kopf + .team-knopf { margin-left: 10px; }
-/* Meine Bestellungen in der Kopfzeile: am Handy und auf den Seiten ohne Seitenleiste (dort steht es sonst in der Seitenleiste) */
+/* Meine Bestellungen in der Kopfzeile: am Handy, auf der Startseite und auf den Seiten ohne Seitenleiste (dort steht es sonst in der Seitenleiste) */
 .bestell-kopf { display: none; align-items: center; gap: 8px; height: 44px; margin-left: auto; padding: 0 16px 0 12px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--linie); font-size: 16px; font-weight: 700; color: var(--navy); transition: box-shadow .15s; }
 .bestell-kopf:hover { box-shadow: 0 0 0 1.5px var(--navy); }
 .bestell-kopf svg { width: 20px; height: 20px; color: var(--blau); }
-.seite-frei .bestell-kopf { display: inline-flex; }
-.seite-frei .bestell-kopf + .wa-kopf { margin-left: 10px; }
+.seite-frei .bestell-kopf, .start-kopf .bestell-kopf { display: inline-flex; }
+.seite-frei .bestell-kopf + .wa-kopf, .start-kopf .bestell-kopf + .wa-kopf { margin-left: 10px; }
 .wa-karte { display: grid; grid-template-columns: 46px minmax(0, 1fr) 14px; gap: 14px; align-items: center; width: 100%; margin-top: 20px; padding: 14px 18px; border-radius: 12px; background: #e9f9ef; box-shadow: inset 0 0 0 1px #bfe9cf; text-align: left; transition: box-shadow .15s; }
 .wa-karte:hover { box-shadow: inset 0 0 0 1.5px #128c7e; }
 .wa-karte .wa-logo { width: 46px; height: 46px; }
@@ -311,6 +337,11 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 .held-bild img { width: 100%; height: auto; mix-blend-mode: multiply; }
 .fakten { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .fakten > span { padding: 4px 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--linie); font-size: 15px; font-weight: 600; color: var(--text-2); }
+/* Kernnutzen des Produkts groß unter dem Namen (Niklas am 05.12.: „Größter Produkt Kunden Vorteil soll sich durchs ganze Tool ziehen“) */
+.kern { display: flex; align-items: flex-start; gap: 10px; max-width: 640px; margin-top: 12px; font-size: 24px; font-weight: 700; line-height: 1.2; color: var(--navy); text-wrap: balance; }
+.kern svg { flex: none; width: 28px; height: 28px; color: var(--blau); }
+.held .kern + .unter { margin-top: 8px; }
+.held .vergleich { margin-top: 16px; }
 .schritte { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 18px; }
 .schritte li { padding-right: 22px; }
 .schritte li + li { padding-left: 22px; border-left: 1px solid var(--linie-hell); }
@@ -847,6 +878,24 @@ body:has(.seite:target:not(#start)) #start, body:has(.seite:not(#start) :target)
 /* In einem Kasten: flach statt Kasten im Kasten */
 .block .kaufbox { border: 0; background: var(--flaeche); }
 .block .kaufbox .kb-bild { background: #fff; }
+/* Nutzen jeder Kaufbox als Schild unter den Sternen (Niklas am 05.12.: „Größter Produkt Kunden Vorteil soll sich durchs ganze Tool
+   ziehen“). Schutz fürs E-Bike grün mit Schild wie „Du sparst“, weil er Reparaturen, Lack oder Putzen spart („bei Produkten, die das
+   E-Bike schützen sollen die Ersparnis im Tool hervorheben“). Beim Set dazu der Preis gegen einen neuen Motor laut HiLo als zwei
+   Balken, in kleinen Kaufboxen und Mails als ein Satz. Ohne Kasten, damit kein Kasten im Kasten steht */
+.kb-nutzen { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 7px; border-radius: var(--radius); background: var(--blau-hell); font-size: 15.5px; font-weight: 700; line-height: 1.3; color: var(--navy); }
+.kb-nutzen svg { flex: none; width: 16px; height: 16px; color: var(--blau); }
+.kb-nutzen.schutz { background: #eaf6e4; color: #2b7a00; }
+.kb-nutzen.schutz svg { color: #2b7a00; }
+.ersparnis { max-width: 70ch; font-size: 15.5px; line-height: 1.4; color: var(--text-2); }
+.ersparnis b { color: var(--navy); }
+.vergleich { display: grid; gap: 7px; max-width: 480px; }
+.vg-zeile { display: grid; grid-template-columns: 9em minmax(48px, 1fr) 6.5em; gap: 10px; align-items: center; font-size: 15.5px; color: var(--text-2); }
+.vg-zeile b { text-align: right; font-variant-numeric: tabular-nums; color: var(--blau-tief); }
+.vg-zeile.motor b { color: var(--navy); }
+.vg-balken { height: 10px; border-radius: 999px; background: var(--grau); overflow: hidden; }
+.vg-balken i { display: block; width: 100%; height: 100%; min-width: 6px; border-radius: inherit; background: var(--navy); }
+.vg-zeile.set .vg-balken i { background: var(--blau); }
+.vg-quelle { font-size: 14px; color: var(--muted); }
 
 /* Fragen und Hilfe */
 details { border-top: 1px solid var(--linie); }
@@ -1027,6 +1076,9 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .mv-produkt .kb-sterne { font-size: 14px; }
 .mv-produkt .sterne-wert { font-size: 15px; }
 .mv-grund { font-size: 14.5px; line-height: 1.4; color: var(--text-2); }
+.mv-produkt .kb-nutzen, .mv-block > .kb-nutzen { font-size: 14px; }
+.mv-produkt .ersparnis, .mv-block > .ersparnis { font-size: 14px; }
+.mv-block > .kb-nutzen { margin-top: 10px; }
 .mv-produkte.eins { grid-template-columns: minmax(0, 1fr); }
 .mv-produkte.eins .mv-produkt { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 18px; align-content: start; }
 .mv-produkte.eins .mv-produkt img { grid-row: 1 / span 7; align-self: start; margin-bottom: 0; object-fit: contain; }
@@ -1109,8 +1161,11 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .sh-gutschein p { padding: 11px 18px 12px 14px; font-size: 15px; }
   .sh-gutschein b { font-size: 18px; }
   .sh-gutschein .lang { display: none; }
-  .start-konto { padding: 20px 18px; }
-  .sk-text h2 { font-size: 22px; }
+  .start-plan { padding: 20px 18px; }
+  .start-plan h2 { font-size: 22px; }
+  .sp-land { gap: 8px; padding: 6px 10px; font-size: 15.5px; }
+  .sp-land .flagge { width: 26px; height: 18px; }
+  .sp-land .kachel-ikon { width: 26px; height: 26px; }
   .start-abschnitt { font-size: 24px; }
   .start-galerie { padding-block: 28px 32px; }
   .sg-liste { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(76%, 290px); grid-template-rows: 270px auto auto; column-gap: 12px; margin: 16px -18px 0; padding: 0 18px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 18px; scrollbar-width: none; }
@@ -1197,6 +1252,9 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .held h1 { font-size: 28px; }
   .held .oberzeile, .held h1 { padding-right: 96px; }
   .held .unter { font-size: 17px; }
+  .kern { font-size: 20px; }
+  .kern svg { width: 24px; height: 24px; }
+  .vg-zeile { grid-template-columns: 8.2em minmax(36px, 1fr) 6.2em; gap: 8px; font-size: 14.5px; }
   .held-bild { position: absolute; top: 14px; right: 12px; width: 92px; }
   .fakten > span { font-size: 14px; }
   .block { padding: 20px 18px; }
@@ -1428,37 +1486,38 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 <section class="seite start" id="start" aria-labelledby="start-titel">
   <header class="start-kopf start-breite">
     <img class="start-logo" src="bilder/logo.webp" alt="HiLo sports" width="107" height="68">
+    <a class="bestell-kopf" href="#bestellungen" aria-label="Meine Bestellungen"><svg aria-hidden="true"><use href="#i-paket"/></svg><span>Meine Bestellungen</span></a>
     <a class="wa-kopf" href="https://wa.me/4367812516280" data-whatsapp target="_blank" rel="noopener" aria-label="HiLo auf WhatsApp schreiben"><span class="wa-logo"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="wa-text">WhatsApp</span></a>
     <button class="team-knopf" type="button" data-team><span class="blase"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>Frag das Team</button>
   </header>
   <div class="start-held">
     <div class="sh-raster start-breite">
       <div class="sh-text">
-        <p class="oberzeile" data-gruss hidden></p>
-        <h1 id="start-titel">Schön, dass du mit HiLo unterwegs bist</h1>
-        <p class="hub-unter">Dein Guide zu deinem Produkt: HiLos Anleitung, Touren für dich, dein E-Bike-Reiseplan und passendes Zubehör.</p>
+        <p class="oberzeile" data-gruss data-standard="Dein HiLo Guide">Dein HiLo Guide</p>
+        <h1 id="start-titel">Gut vorbereitet in den E-Bike-Urlaub</h1>
+        <p class="hub-unter">Dein Reise-Plan zeigt dir Touren an deinem Ziel, was im Reiseland gilt und was dir für die Reise noch fehlt. Vor der Abfahrt erinnert dich HiLo an das, was gerade wichtig ist.</p>
         <div class="sh-gutschein">
           <span class="sh-prozent">−10&nbsp;%</span>
           <p><b>Dauerhaft auf Zubehör</b>für dich als <span class="ohne-umbruch">HiLo-Kunde.</span><span class="lang"> Der Code <span class="vl-code" data-code>HILO10</span> steht schon in jedem Link zur Kasse.</span></p>
         </div>
       </div>
-      <section class="start-konto" aria-label="Mit deiner Bestellung starten" data-konto-start></section>
+      <section class="start-plan" aria-labelledby="sp-titel" data-start-plan></section>
       <div class="sh-bild"><img src="bilder/stimmung-touren.webp" alt="" width="840" height="1080"></div>
     </div>
   </div>
   <section class="start-galerie start-breite" aria-labelledby="galerie-titel">
-    <h2 class="start-abschnitt" id="galerie-titel">Das steckt in deinem Guide</h2>
-    <ul class="sg-liste" data-start-galerie tabindex="0" aria-label="Das steckt in deinem Guide"></ul>
+    <h2 class="start-abschnitt" id="galerie-titel">Von der Planung bis zur ersten Tour</h2>
+    <ul class="sg-liste" data-start-galerie tabindex="0" aria-label="Von der Planung bis zur ersten Tour"></ul>
   </section>
   <section class="start-katalog" aria-labelledby="katalog-titel">
     <div class="start-breite">
       <div class="katalog-kopf">
-        <h2 class="start-abschnitt" id="katalog-titel">Ohne Anmeldung: Wähle dein Produkt</h2>
-        <p class="wahl-hinweis">Du hast mehr als ein Produkt? Über „Meine Bestellungen“ oder „Alle Produkte“ wechselst du jederzeit.</p>
+        <h2 class="start-abschnitt" id="katalog-titel">Zu deinem Guide</h2>
+        <p class="wahl-hinweis">Anleitung, Hilfe und Zubehör zu deinem Produkt. Hast du beide, wechselst du jederzeit.</p>
       </div>
       <div class="produkt-wahl">
-        <a class="wahl" href="#sattel"><span class="wahl-bild"><img src="bilder/sattel-trekking.webp" alt="" data-bild-sattel></span><span><b>KOMFORO™ Fahrradsattel</b><small>Einstellen, Reise-Plan, Touren in deiner Nähe</small></span><svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
-        <a class="wahl" href="#transport"><span class="wahl-bild"><img src="bilder/transport-set-blau.webp" alt="" data-bild-set></span><span><b>E-Bike Transportschutz-Set</b><small>Anlegen mit Videos, Reise-Plan, Touren finden</small></span><svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
+        <a class="wahl" href="#sattel"><span class="wahl-bild"><img src="bilder/sattel-trekking.webp" alt="" data-bild-sattel></span><span><b>KOMFORO™ Fahrradsattel</b><small data-kern="sattel"></small></span><svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
+        <a class="wahl" href="#transport"><span class="wahl-bild"><img src="bilder/transport-set-blau.webp" alt="" data-bild-set></span><span><b>E-Bike Transportschutz-Set</b><small data-kern="transport"></small></span><svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
       </div>
     </div>
   </section>
@@ -1515,7 +1574,8 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
           <div>
             <p class="oberzeile" data-gruss data-standard="Dein Sattel">Dein Sattel</p>
             <h1>Dein KOMFORO™ Fahrradsattel</h1>
-            <p class="unter">Erst richtig einstellen, dann losfahren. Hier findest du HiLos Anleitung, Hilfe, wenn es drückt, und Touren in deiner Nähe.</p>
+            <p class="kern" data-kern="sattel"></p>
+            <p class="unter">Der Entlastungskanal reduziert laut HiLo den Druck und sorgt für „entspanntes, schmerzfreies Fahren – auch auf langen Strecken“. Dafür stellst du den Sattel hier einmal richtig ein.</p>
             <p class="fakten"><span><span class="sterne" aria-hidden="true">★★★★★</span> 4,8 aus 33 Bewertungen</span><span>Modell <b data-modell-name>Trekking</b></span><span>60 Tage testen oder Geld zurück</span></p>
           </div>
           <div class="held-bild"><img src="bilder/sattel-trekking.webp" alt="KOMFORO Fahrradsattel" data-bild-sattel></div>
@@ -1645,7 +1705,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <!-- 4 Zubehör: Empfehlungen -->
       <section class="ansicht" id="sattel-setup" data-saeule="sattel-zubehoer">
         <nav class="saeule-nav" aria-label="Zubehör"><span class="saeule-name"><b>4</b>Zubehör</span><a href="#sattel-setup" data-ansicht="sattel-setup">Empfehlungen</a></nav>
-        <header class="ansicht-kopf"><h1>Was zu deinem Sattel passt</h1><p>Vier Empfehlungen, jede mit einer kurzen Begründung. Als HiLo-Kunde zahlst du dauerhaft 10&nbsp;% weniger und kommst mit einem Klick zur Kasse.</p></header>
+        <header class="ansicht-kopf"><h1>Was zu deinem Sattel passt</h1><p>Damit du auch auf langen Touren gemütlich sitzt und dein E-Bike gut ankommt: vier Empfehlungen, jede mit einer kurzen Begründung. Als HiLo-Kunde zahlst du dauerhaft 10&nbsp;% weniger und kommst mit einem Klick zur Kasse.</p></header>
         <div class="empfehlungen" data-boxen="sattel"></div>
       </section>
 
@@ -1709,7 +1769,9 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
           <div>
             <p class="oberzeile" data-gruss data-standard="Dein Set">Dein Set</p>
             <h1>Dein E-Bike Transportschutz-Set</h1>
+            <p class="kern" data-kern="transport"></p>
             <p class="unter">Das Set schützt Akku-Schacht, Motor und Lenker, laut HiLo auch bei Autobahntempo. Hier legst du es Schritt für Schritt an, planst deine Reise und findest Touren an deinem Ziel.</p>
+            <div data-ersparnis-kopf></div>
             <p class="fakten"><span><span class="sterne" aria-hidden="true">★★★★★</span> 4,7 aus 550 Bewertungen</span><span>Farbe <b data-farbe-name>Blau</b></span><span>60 Tage testen oder Geld zurück</span></p>
           </div>
           <div class="held-bild"><img src="bilder/transport-set-blau.webp" alt="E-Bike Transportschutz-Set" data-bild-set></div>
@@ -1864,7 +1926,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <!-- 4 Zubehör: Empfehlungen -->
       <section class="ansicht" id="transport-setup" data-saeule="transport-zubehoer">
         <nav class="saeule-nav" aria-label="Zubehör"><span class="saeule-name"><b>4</b>Zubehör</span><a href="#transport-setup" data-ansicht="transport-setup">Empfehlungen</a></nav>
-        <header class="ansicht-kopf"><h1>Was zu deinem Set passt</h1><p>Vier Empfehlungen, jede mit einer kurzen Begründung. Als HiLo-Kunde zahlst du dauerhaft 10&nbsp;% weniger und kommst mit einem Klick zur Kasse.</p></header>
+        <header class="ansicht-kopf"><h1>Was zu deinem Set passt</h1><p>Damit du auf der Hin- und Rückreise teure Reparaturen vermeidest und gut ankommst: vier Empfehlungen, jede mit einer kurzen Begründung. Als HiLo-Kunde zahlst du dauerhaft 10&nbsp;% weniger und kommst mit einem Klick zur Kasse.</p></header>
         <div class="empfehlungen" data-boxen="transport"></div>
       </section>
 
@@ -2040,6 +2102,33 @@ const PRODUKTE = {
   "rucksack14": { name: "Radrucksack Allrounder 14", bewertung: [4.5, 228], varianten: { navy: [52831362875728, 62.99, "Navy Blau"], weinrot: [52831362908496, 62.99, "Weinrot"], schwarz: [52831362842960, 62.99, "Schwarz"] }, bild: v => BILD(`rucksack-allrounder-${v}.webp`) },
   "rucksack25": { name: "Rolltop Rucksack Urban 25, wasserdicht", bewertung: [4.4, 36], varianten: { navy: [51019479777616, 63.99, "Navy Blau"], weinrot: [51019479810384, 63.99, "Weinrot"], schwarz: [51019479744848, 63.99, "Schwarz"] }, bild: v => BILD(`rucksack-urban-${v}.webp`) }
 };
+/* Kernnutzen der beiden Produkte mit Guide (Niklas am 05.12.: „Größter Produkt Kunden Vorteil soll sich durchs ganze Tool ziehen (vor
+   allem aufgrund bei upsells)“): groß im Kopf des Guides, auf der Startseite, im Produktwechsel, an jeder Kaufbox des Produkts und in
+   den Reise-Mails. Den Wortlaut beim Sattel hat Niklas am 05.12. gewählt, obwohl HiLos Copy-Anweisung (Abschnitte 5 und 11) keine
+   Schmerzfreiheit versprechen will; HiLos Produktseite schreibt selbst „entspanntes, schmerzfreies Fahren – auch auf langen Strecken“.
+   kurz: höchstens 4 Wörter, wie Benefits unter Produktbildern (HPM-Regel) */
+const KERN = {
+  sattel: { titel: "Keine Schmerzen im Gesäß, gemütlich auf langen Touren", kurz: "Keine Schmerzen im Gesäß", ikon: "i-haken" },
+  transport: { titel: "Teure Reparaturen vermeiden, auf der Hin- und Rückreise", kurz: "Teure Reparaturen vermeiden", ikon: "i-schild" }
+};
+/* Nutzen jeder Kaufbox in höchstens 4 Wörtern, passend zum Kernnutzen des Guides: im Sattel-Guide bequem sitzen, im Set-Guide Schutz.
+   schutz: schützt das E-Bike und spart damit etwas (Niklas am 05.12.: „bei Produkten, die das E-Bike schützen sollen die Ersparnis im
+   Tool hervorheben (keine Reparaturen etc.)“), belegt mit HiLos Angaben in den Gründen. Schlüssel wie in BOXEN, das zweite Set ist
+   auch „transport“. Beim Set dazu eine Zahl, die einzige, die HiLo nennt (Entscheidung Niklas, 05.12.): „Ein neuer E-Bike-Motor kostet
+   schnell über 1.000 €“ (HiLos Ratgeber-Seiten zum Transport am Heckträger, Stand 05.12.2026) */
+const NUTZEN = {
+  sattel: { text: KERN.sattel.kurz },
+  transport: { text: KERN.transport.kurz, schutz: true },
+  rahmenschutz: { text: "Lackschäden vermeiden", schutz: true },
+  heckhuelle: { text: "Weniger putzen am Ziel", schutz: true },
+  wohnmobilhuelle: { text: "Einsatzbereit am Urlaubsort", schutz: true },
+  unterhose: { text: "Bequemer auf langen Touren" },
+  sattelbezug: { text: "Trocken sitzen nach Regen" },
+  warntafel: { text: "Eine Tafel für drei Länder" },
+  rucksack14: { text: "Leicht auf Tagestouren" },
+  rucksack25: { text: "Trocken auch bei Regen" }
+};
+const MOTOR_NEU = { ab: 1000, quelle: "https://hilosports.de/pages/3-tipps-die-e-biker-beim-hecktrager-transport-oft-vergessen" };
 /* WhatsApp von HiLo: laut Hilfe-Center „WhatsApp: +43 678 12 51 628 (KEIN TELEFON)“, Antwort werktags in der Regel innerhalb von 24 Stunden
    (https://hilo-sports.gorgias.help/de-DE/wie-kann-ich-euch-erreichen-5100027, Stand 11.11.2026) */
 const WHATSAPP = { nummer: "4367812516280", anzeige: "+43 678 12 51 628", antwort: "Antwort werktags meist innerhalb von 24 Stunden" };
@@ -2397,12 +2486,15 @@ function kaufbox(cfg) {
     const menge = po.menge > 1 ? `<span class="kb-menge">${po.menge} Stück</span>` : "";
     const voll = rund2(po.preis * po.menge), mit = rund2(mitVorteil(po.preis) * po.menge);
     const preis = `<div class="kb-preis zahl"><span class="kb-rabatt">−${VORTEIL.prozent}&nbsp;%</span><strong>${euro(mit)}</strong><s>${euro(voll)}</s>${menge}<span class="kb-spar">Du sparst ${euro(rund2(voll - mit))}</span></div>`;
+    /* Kernnutzen und Ersparnis (Niklas am 05.12.) unter den Sternen, in jeder Kaufbox */
+    const nutzen = nutzenHtml(cfg.typ, mitVorteil(po.preis), { kurz: cfg.klasse === "kompakt" });
     el.innerHTML = `
       <div class="kb-bild"><img src="${cfg.bild || po.bild}" alt="" loading="lazy"></div>
       <div class="kb-inhalt">
         ${cfg.anlass ? `<span class="kb-anlass">${esc(cfg.anlass)}</span>` : ""}
         <h3>${esc(def.titel)}</h3>
         ${sterne(po.bewertung)}
+        ${nutzen}
         ${cfg.gruende ? `<ul class="kb-gruende">${cfg.gruende.map(g => `<li>${ikon("i-haken")}<span>${g}</span></li>`).join("")}</ul>` : ""}
         ${def.optionen.map(o => `<div class="kb-option"><span class="feld-titel">${o.titel}</span><div class="kb-werte" role="group" aria-label="${o.titel}">${o.werte.map(([w, l]) => `<button type="button" data-opt="${o.key}" data-wert="${w}" aria-pressed="${wahl[o.key] === w}">${esc(l)}</button>`).join("")}</div></div>`).join("")}
         ${preis}
@@ -2419,6 +2511,24 @@ function kaufbox(cfg) {
   return el;
 }
 
+/* Nutzen einer Kaufbox (NUTZEN) als Schild: Schutz fürs E-Bike grün mit Schild, sonst blau mit Haken. Beim Set dazu die Ersparnis mit
+   HiLos Zahl, in großen Kaufboxen als Balken (vergleichHtml), in kleinen Kaufboxen und Mails als ein Satz */
+const motorPreis = () => `${MOTOR_NEU.ab.toLocaleString("de-DE")} €`;
+function nutzenHtml(typ, preis, { kurz = false } = {}) {
+  const n = NUTZEN[typ];
+  if (!n) return "";
+  const schild = `<p class="kb-nutzen${n.schutz ? " schutz" : ""}">${ikon(n.schutz ? "i-schild" : "i-haken")}${n.text}</p>`;
+  if (typ !== "transport") return schild;
+  return schild + (kurz ? `<p class="ersparnis">Ein neuer E-Bike-Motor kostet laut HiLo schnell <b>über ${motorPreis()}</b>.</p>` : vergleichHtml(preis, "Ein Set"));
+}
+/* Ersparnis beim Set: der Preis je Set gegen einen neuen E-Bike-Motor laut HiLo, als zwei Balken. Auch im Kopf des Set-Guides */
+function vergleichHtml(preis, name) {
+  return `<div class="vergleich">
+    <p class="vg-zeile set"><span>${name}</span><span class="vg-balken"><i style="width:${Math.max(2, Math.round(preis / MOTOR_NEU.ab * 100))}%"></i></span><b>${euro(preis)}</b></p>
+    <p class="vg-zeile motor"><span>Neuer E-Bike-Motor</span><span class="vg-balken"><i></i></span><b>über ${motorPreis()}</b></p>
+    <p class="vg-quelle">Motorpreis <a class="inline-link" href="${MOTOR_NEU.quelle}" target="_blank" rel="noopener">laut HiLo</a>: „schnell über ${motorPreis()}“</p></div>`;
+}
+
 /* ---------- Empfehlungen: je ein Anlass als Frage und 3 Gründe, nur mit HiLos Angaben (Quellen in inhalte.md).
    k ist die Reise aus dem Reise-Plan { land, bikes, fahrzeug }, ohne k gilt die allgemeine Fassung für die Kapitel ---------- */
 function empfehlung(typ, k = {}) {
@@ -2427,7 +2537,7 @@ function empfehlung(typ, k = {}) {
     warntafel: () => ({ typ, bild: BILD("empfehlung-warntafel.webp"), menge: k.land === "es" && bikes > 1 ? 2 : 1,
       anlass: land ? `Pflicht in ${land.name}` : "Fährst du nach Italien, Spanien oder Portugal?",
       gruende: [land ? land.regel : "Dort ist die Warntafel laut HiLo Pflicht, in Italien 50 × 50 cm mit rot-weißen Streifen.",
-        "Eine Tafel für drei Länder: eine Seite für Italien, die andere für Spanien und Portugal.",
+        "Eine Seite für Italien, gewendet gilt sie in Spanien und Portugal.",
         "4 Schnellspanner halten die Tafel am Spannseil der Heckträger-Hülle. Die Tasche schützt vor Kratzern zwischen Rädern und Tafel."] }),
     rahmenschutz: () => ({ typ, bild: BILD("empfehlung-rahmenschutz.webp"),
       anlass: bikes > 1 ? "Stehen zwei Räder auf dem Träger?" : "Hält der Träger dein Rad am Rahmen?",
@@ -2839,8 +2949,9 @@ function reiseSeiteZeigen() {
   planTourenStarten(planJetzt);
   return true;
 }
-/* Ziel und Termin in einer Zeile: vor der Abfahrt mit dem Tag der Abfahrt, unterwegs mit dem Tag der Rückkehr */
-const planWann = k => `${zielName(k)}, ${istUnterwegs(k) ? `unterwegs bis ${datumKurz(rueckkehrTag(k))}` : `Abfahrt ${datumKurz(k.abfahrt)}`}`;
+/* Ziel und Termin in einer Zeile: vor der Abfahrt mit dem Tag der Abfahrt, unterwegs mit dem Tag der Rückkehr. planTermin ohne Ziel */
+const planTermin = k => (istUnterwegs(k) ? `unterwegs bis ${datumKurz(rueckkehrTag(k))}` : `Abfahrt ${datumKurz(k.abfahrt)}`);
+const planWann = k => `${zielName(k)}, ${planTermin(k)}`;
 /* Überall im Guide der Weg zum Reise-Plan: Teaser im Überblick, Karte in der Seitenleiste, Knopf in der Kopfzeile und Hinweise in den
    Kapiteln. Steht ein Plan im Link, führen alle direkt zu ihm, sonst zur Umfrage im jeweiligen Guide */
 function planHinweisSetzen() {
@@ -2899,15 +3010,16 @@ function reiseMails(k, boxen, rucksackBox) {
     return `href="${esc(`${SHOP}/discount/${VORTEIL.code}?redirect=${encodeURIComponent(pfad)}`)}" target="_blank" rel="noopener"`;
   };
   const vorteilText = `<p class="mv-vorteil"><span>−${VORTEIL.prozent}&nbsp;%</span>Als HiLo-Kunde zahlst du immer 10&nbsp;% weniger, der Code steckt schon im Link.</p>`;
-  /* Produktkarten wie im Shop: Bild, Anlass, Name, Sterne mit Zahl der Bewertungen, ein Grund, Preis mit Ersparnis */
+  /* Produktkarten wie im Shop: Bild, Anlass, Name, Sterne mit Zahl der Bewertungen, Nutzen oder Ersparnis (05.12.), ein Grund, Preis mit Rabatt */
   const produkte = liste => `<div class="mv-produkte${liste.length === 1 ? " eins" : ""}">${liste.map(p => {
     const voll = rund2(p.preis * p.menge), mit = rund2(voll * (1 - VORTEIL.prozent / 100));
     const preis = `<p class="mv-preis zahl"><span class="kb-rabatt">−${VORTEIL.prozent}&nbsp;%</span><b>${euro(mit)}</b><s>${euro(voll)}</s></p><p class="mv-spar">Du sparst ${euro(rund2(voll - mit))}</p>`;
-    return `<div class="mv-produkt"><img src="${p.cfg.bild || p.bild}" alt="" width="250" height="250"><small>${esc(p.cfg.anlass)}</small><b class="mv-name">${esc(p.name)}${p.variante ? `, ${esc(p.variante)}` : ""}${p.menge > 1 ? `, ${p.menge} Stück` : ""}</b>${sterne(p.bewertung)}<p class="mv-grund">${p.cfg.gruende.find(g => g !== land.regel)}</p>${preis}</div>`;
+    const nutzen = nutzenHtml(p.cfg.typ, 0, { kurz: true });
+    return `<div class="mv-produkt"><img src="${p.cfg.bild || p.bild}" alt="" width="250" height="250"><small>${esc(p.cfg.anlass)}</small><b class="mv-name">${esc(p.name)}${p.variante ? `, ${esc(p.variante)}` : ""}${p.menge > 1 ? `, ${p.menge} Stück` : ""}</b>${sterne(p.bewertung)}${nutzen}<p class="mv-grund">${p.cfg.gruende.find(g => g !== land.regel)}</p>${preis}</div>`;
   }).join("")}</div>`;
   /* Inhaltsblöcke: drei Punkte mit Symbol (fett der Kern), die Gründe zu einem Produkt, die Touren */
   const punkte = liste => `<ul class="mv-punkte">${liste.map(([i, kern, text]) => `<li><span class="mv-p-ikon">${ikon(i)}</span><span>${kern ? `<b>${kern}</b> ` : ""}${text}</span></li>`).join("")}</ul>`;
-  const gruende = p => `<div class="mv-produktzeile"><img src="${p.cfg.bild || p.bild}" alt="" width="96" height="96"><div><b class="mv-name">${esc(p.name)}${p.variante ? `, ${esc(p.variante)}` : ""}${p.menge > 1 ? `, ${p.menge} Stück` : ""}</b>${sterne(p.bewertung)}</div></div>${punkte(p.cfg.gruende.map(g => ["i-haken", "", g]))}`;
+  const gruende = p => `<div class="mv-produktzeile"><img src="${p.cfg.bild || p.bild}" alt="" width="96" height="96"><div><b class="mv-name">${esc(p.name)}${p.variante ? `, ${esc(p.variante)}` : ""}${p.menge > 1 ? `, ${p.menge} Stück` : ""}</b>${sterne(p.bewertung)}</div></div>${nutzenHtml(p.cfg.typ, 0, { kurz: true })}${punkte(p.cfg.gruende.map(g => ["i-haken", "", g]))}`;
   const tourenBlock = () => (touren.length
     ? `<ol class="mv-touren">${touren.slice(0, 3).map((t, i) => `<li>${genau(t) ? streckeSvg(t.strecke) : `<span class="mv-nr">${i + 1}</span>`}<div><b>${esc(t.name)}</b><small>${[t.km ? kmText(t.km) : "", t.hoehenmeter != null ? `${t.hoehenmeter} Höhenmeter` : "", t.rundtour ? "Rundtour" : ""].filter(Boolean).join(", ")}</small>${t.highlight ? `<small>Highlight: ${esc(t.highlight.name)}</small>` : ""}</div></li>`).join("")}</ol><p class="mv-klein">Dazu ${touren.length > 3 ? `${touren.length - 3} weitere Touren und ` : ""}eine Rundtour ab deinem Urlaubsort mit GPX, alles mit Karte im HiLo Guide.</p>`
     : `<p>${k.ort ? `Im HiLo Guide wartet eine Rundtour ab ${ort} mit GPX, dazu fünf echte Touren aus Tourenportalen, jede mit Karte.` : "Gib im Reise-Plan deinen Urlaubsort ein, dann findest du dort eine Rundtour und fünf echte Touren für die Tage am Ziel."}</p>`);
@@ -2973,7 +3085,7 @@ function reiseMails(k, boxen, rucksackBox) {
       const bilder = ["transport-akku.webp", "transport-motor.webp", "transport-lenker.webp"];
       return { betreff: "Einmal zur Probe anlegen, bevor es losgeht", vorschau: "Akku-, Motor- und Lenker-Hülle: zu jeder gibt es ein kurzes Video von HiLo.",
         titel: "Einmal zur Probe anlegen", bild: mailBild("set"),
-        copy: `noch eine Woche bis zur Abfahrt. Leg das Set jetzt einmal in Ruhe an, damit du am Abfahrtstag die Handgriffe schon kennst.${tafel ? " Teste dabei auch gleich die Warntafel am Träger." : ""}`,
+        copy: `noch eine Woche bis zur Abfahrt. Leg das Set jetzt einmal in Ruhe an, damit du am Abfahrtstag die Handgriffe schon kennst. Richtig angelegt schützt es Akku-Schacht, Motor und Lenker auf der Hin- und Rückreise.${tafel ? " Teste dabei auch gleich die Warntafel am Träger." : ""}`,
         cta: guide(`${ikon("i-video")}Zu den 3 Videos`, "#transport-anlegen"),
         blockTitel: "In 3 Schritten angelegt",
         block: `<ol class="mv-schritte">${$$("#transport-start .schritte li").map((li, i) => `<li><img src="${BILD(bilder[i])}" alt="" width="84" height="84"><span class="mv-nr">${i + 1}</span><div><b>${esc($("b", li).textContent)}</b><p>${esc($("p", li).textContent)}</p></div></li>`).join("")}</ol>`,
@@ -2984,7 +3096,7 @@ function reiseMails(k, boxen, rucksackBox) {
       const tipp = (id, nr) => zahlEinheit(WISSEN.find(w => w.id === id).punkte[nr]);
       return { betreff: "Bereit für lange Tourentage?", vorschau: "Drei Tipps für deine Sitzposition, dazu die gepolsterte Radunterhose.",
         titel: `Bereit für lange Tourentage ${imZiel}?`, bild: mailBild("unterhose"),
-        copy: "noch eine Woche bis zur Abfahrt. Prüf jetzt in Ruhe, ob dein KOMFORO™ Sattel richtig eingestellt ist: Höhe, Neigung und Position. Für lange Touren empfiehlt HiLo im Ratgeber eine gepolsterte Radunterhose.",
+        copy: "noch eine Woche bis zur Abfahrt. Damit du auch auf langen Touren gemütlich sitzt, prüf jetzt in Ruhe, ob dein KOMFORO™ Sattel richtig eingestellt ist: Höhe, Neigung und Position. Für lange Touren empfiehlt HiLo im Ratgeber eine gepolsterte Radunterhose.",
         cta: knopf("Radunterhose mit 10\u00a0% Rabatt ansehen", produktSeite(`komforo%E2%84%A2-radunterhose-${ZUSTAND.fuer}-gepolstert`, "mail-sitzen"), true),
         blockTitel: "3 Tipps für deine Sitzposition",
         block: `${punkte([["i-regler", "", tipp("sitzposition", 1)], ["i-ziel", "", tipp("sattel-guide", 2)], ["i-rad", "", tipp("sitzposition", 2)]])}<p class="mv-mitte"><a class="mv-link" href="#sattel-einstellen" data-dialog-zu>Zur Anleitung in 6 Schritten</a></p>`,
@@ -3472,39 +3584,86 @@ function anmeldenBauen(ziel, { titel, text, fertig, kopf: mitKopf = true, label 
   mailSchritt();
 }
 
-/* Startseite: oben groß die Anmeldung mit der E-Mail der Bestellung (danach direkt in den Guide der letzten Bestellung), angemeldet
-   der Weg dorthin und zum Reise-Plan. Darunter die Vorteile als Handy-Bilder, dann ohne Anmeldung das Produkt aus dem Katalog */
-/* Je Vorteil der Nutzen als Titel, darunter wie der Hub ihn liefert, dazu ein echtes Bild aus dem Hub (bilder/vorteil-*.webp, am
-   Handy mit 390 px Breite aufgenommen, ohne Demo-Leiste). Gilt für Sattel und Set, deshalb im Text ohne Videos (nur beim Set) */
-const START_VORTEILE = [
-  { bild: "vorteil-anleitung.webp", titel: "Gut vorbereitet auf die erste Fahrt", text: "HiLos Anleitung und Tipps führen dich Schritt für Schritt, passend zu deinem Produkt." },
-  { bild: "vorteil-reise.webp", titel: "Entspannt in den Urlaub", text: "Dein Reise-Plan zeigt, was im Reiseland gilt, und erinnert dich rechtzeitig vor der Abfahrt." },
-  { bild: "vorteil-touren.webp", titel: "Neue Touren für dein E-Bike", text: "Am Urlaubsort oder ab deiner Haustür: Hol dir die Strecke direkt aufs Handy." },
-  { bild: "vorteil-zubehoer.webp", titel: "Günstiger nachrüsten", text: `Als HiLo-Kunde sparst du dauerhaft ${VORTEIL.prozent}\u00a0% auf Zubehör. Der Code steht schon in jedem Link zur Kasse.` }
+/* ---------- Startseite: ein Job (Niklas am 05.12.: „Hub Startseite -> one job was der Kunde mit dem hub tun kann. Hier bitte beachte,
+   dass der hub nur an Bestandskunden geht. Vorteil nicht auf Produkt Ebene, sondern wirklich welchen wahrgenommenen Mehrwert der
+   Kunde durch Nutzen des hubs hat“; gewählt: „Gut vorbereitet in den E-Bike-Urlaub“). Die Karte im Navy-Band führt nur zum Reise-Plan,
+   darunter die 4 Schritte der Reise als Handy-Bilder, dann die beiden Guides ---------- */
+/* Je Schritt ein echtes Bild aus dem Hub (bilder/vorteil-*.webp, am Handy mit 390 px Breite aufgenommen, ohne Demo-Leiste). Gilt für
+   Sattel und Set */
+const START_SCHRITTE = [
+  { bild: "vorteil-reise.webp", titel: "In einer Minute zum Plan", text: "Reiseland, Abfahrt und Fahrzeug wählen. Dein Plan zeigt, was dort gilt und was dir noch fehlt." },
+  { bild: "vorteil-anleitung.webp", titel: "Gut vorbereitet losfahren", text: "HiLos Anleitung zu deinem Produkt, Schritt für Schritt: das Set richtig anlegen oder den Sattel richtig einstellen." },
+  { bild: "vorteil-touren.webp", titel: "Touren an deinem Ziel", text: "Touren rund um deinen Urlaubsort, mit Karte und Strecke direkt aufs Handy." },
+  { bild: "vorteil-zubehoer.webp", titel: "Rechtzeitig erinnert", text: `HiLo erinnert dich vor der Abfahrt. Was noch fehlt, bekommst du als HiLo-Kunde ${VORTEIL.prozent}\u00a0% günstiger.` }
 ];
 /* Statusleiste wie am iPhone über dem Bild: Uhrzeit, Empfang, WLAN, Akku */
 const STATUS_SVG = `<svg viewBox="0 0 68 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="5.5" width="3" height="6.5" rx="1"/><rect x="9" y="3" width="3" height="9" rx="1"/><rect x="13.5" y=".5" width="3" height="11.5" rx="1"/><path d="M29 11.6l-2.3-2.7a3.5 3.5 0 0 1 4.6 0zM24.6 6.4a6.8 6.8 0 0 1 8.8 0L32 8a4.6 4.6 0 0 0-6 0zM22.3 3.8a10.3 10.3 0 0 1 13.4 0l-1.4 1.6a8.1 8.1 0 0 0-10.6 0z"/><rect x="42.5" y="1" width="21" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="44.5" y="3" width="15" height="6.5" rx="1.6"/><path d="M65 4.4v3.7a2 2 0 0 0 0-3.7z" fill-opacity=".45"/></svg>`;
 function galerieBauen() {
-  $("[data-start-galerie]").innerHTML = START_VORTEILE.map(v => `<li class="sg-karte"><div class="sg-buehne" aria-hidden="true"><div class="sg-handy"><div class="sg-schirm"><span class="sg-status"><span>9:41</span>${STATUS_SVG}</span><img src="${BILD(v.bild)}" alt="" width="600" height="1000" loading="lazy"></div></div></div><h3>${v.titel}</h3><p>${v.text}</p></li>`).join("");
+  $("[data-start-galerie]").innerHTML = START_SCHRITTE.map((v, i) => `<li class="sg-karte"><div class="sg-buehne" aria-hidden="true"><div class="sg-handy"><div class="sg-schirm"><span class="sg-status"><span>9:41</span>${STATUS_SVG}</span><img src="${BILD(v.bild)}" alt="" width="600" height="1000" loading="lazy"></div></div></div><h3><span class="schritt-nr">${i + 1}</span>${v.titel}</h3><p>${v.text}</p></li>`).join("");
 }
-function kontoZeigen() {
-  const karte = $("[data-konto-start]"), po = letzterGuide();
-  if (!KONTO) {
-    karte.innerHTML = `<div class="sk-text"><h2>Mit deiner Bestellung starten</h2><p>Melde dich mit der E-Mail deiner Bestellung an. Dann öffnet sich direkt der Guide zu deinem Produkt.</p></div><div class="sk-form" data-sk-form></div>`;
-    anmeldenBauen($("[data-sk-form]", karte), { kopf: false, label: "E-Mail deiner Bestellung", fertig: () => location.assign(po ? guideLink(po) : "#bestellungen") });
+/* Die Karte zum Reise-Plan: Reiseland wählen, dann die Umfrage im Guide des Produkts ab Frage 2. Das Produkt kommt aus der Anmeldung
+   (letzte Bestellung), sonst fragt die Karte danach, dort geht auch die Anmeldung mit der E-Mail der Bestellung. Steht schon ein Plan
+   im Link, öffnet sie ihn. startLand: das gewählte Land, bis das Produkt feststeht */
+let startLand = null;
+function startPlanZeigen(schritt = "land") {
+  const karte = $("[data-start-plan]"), r = reiseAusLink();
+  const konto = KONTO ? `<p class="sp-konto">Angemeldet als <b>${esc(KONTO.mail)}</b>${KONTO.ausMail ? " über den Link aus deiner Mail" : ""}. <button type="button" class="inline-link" data-abmelden>Abmelden</button></p>` : "";
+  if (r.status === "ok") {
+    const termin = planTermin(r.k);
+    karte.innerHTML = `${konto}<h2 id="sp-titel">Dein Reise-Plan steht</h2><p class="sp-ziel">${flaggeHtml(r.k.land)}<span><b>${esc(zielName(r.k))}</b><small>${termin[0].toUpperCase() + termin.slice(1)}</small></span></p><a class="knopf sp-los" href="#reiseplan">Deinen Reise-Plan öffnen</a>`;
     return;
   }
-  const plan = reiseAusLink().status === "ok" ? `<a class="knopf kauf" href="#reiseplan">Deinen Reise-Plan öffnen</a>` : po ? `<a class="knopf kauf" href="${esc(guideLink(po, "reise"))}">Reise-Plan erstellen</a>` : "";
-  /* Mit bestätigter Mail die neueste Bestellung, die noch nicht versendet oder gerade erst versendet ist; versendete zuerst */
-  const offen = bestellungenOffen() ? beispielBestellungen().filter(b => !b.sendung || kuerzlichVersendet(b)) : [], neu = offen.find(b => b.sendung) || offen[0];
-  const stand = neu ? ` <a class="inline-link" href="#${bestellId(neu)}">Deine Bestellung ${neu.name} ${STAND[standVon(neu)][2]}</a>.` : "";
-  karte.innerHTML = `<div class="sk-text"><h2>Willkommen zurück</h2><p>Angemeldet als <b>${esc(KONTO.mail)}</b>${KONTO.ausMail ? " über den Link aus deiner Mail" : ""}.${stand}</p></div>
-    <div class="sk-form"><div class="sk-knoepfe">${po ? `<a class="knopf" href="${esc(guideLink(po))}">Weiter zu deinem Guide</a>` : ""}${plan}<a class="knopf hell" href="#bestellungen">Meine Bestellungen</a><button type="button" class="inline-link" data-abmelden>Abmelden</button></div></div>`;
+  if (schritt === "produkt") {
+    karte.innerHTML = `<h2 id="sp-titel">Was hast du von HiLo?</h2><p class="sp-text">Dein Plan richtet sich nach deinem Produkt.</p>
+      <div class="sp-produkte">${Object.keys(GUIDE).map(id => `<button type="button" class="sp-produkt" data-sp-produkt="${id}"><span class="mini"><img src="${PRODUKTE[id].bild(id === "sattel" ? ZUSTAND.modell : ZUSTAND.farbe)}" alt=""></span><span><b>${esc(PRODUKTE[id].name)}</b><small>${KERN[id].kurz}</small></span></button>`).join("")}</div>
+      <p class="sp-oder">oder</p><div class="sp-anmelden" data-sp-anmelden></div>
+      <button type="button" class="text-link sp-zurueck" data-sp-zurueck>${ikon("i-zurueck")}Zurück</button>`;
+    anmeldenBauen($("[data-sp-anmelden]", karte), { kopf: false, label: "Mit der E-Mail deiner Bestellung", fertig: () => { const po = letzterGuide(); if (po) planStarten(po, startLand); else startPlanZeigen(); } });
+    $("[data-sp-produkt]", karte).focus();
+    return;
+  }
+  karte.innerHTML = `${konto}<h2 id="sp-titel">Wohin geht deine nächste Reise?</h2><p class="sp-text">Wähl dein Reiseland. In einer Minute steht dein Plan.</p>
+    <div class="sp-laender">${LAENDER_FOLGE.map(l => `<button type="button" class="sp-land" data-sp-land="${l}">${flaggeHtml(l)}<span>${landKurz(l)}</span></button>`).join("")}</div>
+    <button type="button" class="knopf sp-los" data-sp-los>Reise-Plan erstellen</button>
+    <p class="sp-fuss">Die Erinnerungen vor der Abfahrt startest du am Ende mit einem Klick.</p>`;
+}
+/* Zum Reise-Plan im Guide des Produkts, mit Land ab Frage 2. Passt die Variante im Link nicht zur Bestellung (Farbe des Sets, Modell
+   des Sattels), lädt der Guide mit ihr neu und das Land reist als reiseland im Link mit (startLandUebernehmen) */
+function planStarten(po, land) {
+  const g = GUIDE[po.produkt];
+  if (po.variante && new URLSearchParams(location.search).get(g.wert) !== po.variante) {
+    const ziel = new URL(guideLink(po, "reise"), location.href);
+    if (land) ziel.searchParams.set("reiseland", land);
+    location.assign(ziel.pathname + ziel.search + ziel.hash);
+    return;
+  }
+  if (land) $(`[data-umfrage="${po.produkt}"]`)._landWaehlen(land);
+  location.hash = `${g.seite}-reise`;
+}
+/* Reiseland von der Startseite nach dem Neuladen mit der Variante aus der Bestellung (planStarten): einmal übernehmen, dann aus dem Link */
+function startLandUebernehmen() {
+  const p = new URLSearchParams(location.search), land = p.get("reiseland");
+  if (land === null) return;
+  p.delete("reiseland");
+  history.replaceState(null, "", `${location.pathname}${p.toString() ? "?" + p : ""}${location.hash}`);
+  const feld = $(`[data-umfrage="${produktJetzt()}"]`);
+  if (feld && Object.hasOwn(LAENDER, land)) feld._landWaehlen(land);
+}
+function startPlanBauen() {
+  $("[data-start-plan]").addEventListener("click", e => {
+    const land = e.target.closest("[data-sp-land]"), produkt = e.target.closest("[data-sp-produkt]");
+    if (land || e.target.closest("[data-sp-los]")) {
+      startLand = land ? land.dataset.spLand : null;
+      const po = KONTO ? letzterGuide() : null;
+      if (po) planStarten(po, startLand); else startPlanZeigen("produkt");
+    } else if (produkt) planStarten({ produkt: produkt.dataset.spProdukt }, startLand);
+    else if (e.target.closest("[data-sp-zurueck]")) startPlanZeigen();
+  });
 }
 
 /* Anmeldung für die Bestellungen. Wer über den Link von Klaviyo schon erkannt ist, bestätigt nur einmal die eingetragene Mail */
 function bestellAnmeldung(ziel) {
-  const fertig = () => { kontoZeigen(); bestellungenZeigen(); };
+  const fertig = () => { startPlanZeigen(); bestellungenZeigen(); };
   anmeldenBauen(ziel, KONTO
     ? { titel: "Bestätige einmal deine E-Mail", text: "Damit nur du deine Bestellungen siehst, bekommst du einmal einen Code per Mail. Danach bleibst du angemeldet.", mail: KONTO.mail, fertig }
     : { titel: "Anmelden", text: "Mit deiner E-Mail und dem Code aus der Mail, wie im Kundenkonto von HiLo.", fertig });
@@ -3603,18 +3762,16 @@ function kontoBauen() {
   document.addEventListener("click", e => {
     if (!e.target.closest("[data-abmelden]")) return;
     kontoAbmelden();
-    kontoZeigen();
+    startPlanZeigen();
     if (aktiveSeite().id === "bestellungen") bestellungenZeigen();
   });
   bestellAnsichtenBauen();
-  kontoZeigen();
 }
 
 /* ---------- Produkt wechseln (Niklas am 25.11.: „kunde soll hier zwischen produkten switchen können“): in der Seitenleiste
    klappt das Produkt auf, am Handy öffnet das Produkt in der Kopfzeile einen Dialog. Der Wechsel führt in den gleichen Bereich
    des anderen Guides (Reise-Plan, Touren, Ratgeber, Zubehör, Fragen, Anleitung), sonst in den Überblick ---------- */
 const GLEICHES_KAPITEL = { start: "start", reise: "reise", touren: "touren", wissen: "wissen", setup: "setup", fragen: "fragen", einstellen: "anlegen", drueckt: "anlegen", anlegen: "einstellen" };
-const WECHSEL_TEXT = { sattel: "Einstellen, Reise-Plan, Touren in deiner Nähe", transport: "Anlegen mit Videos, Reise-Plan, Touren finden" };
 function wechselListe(nurAndere) {
   const z = ziel(), kapitel = !z ? null : z.classList.contains("seite") ? $(".ansicht.erste", z) : z.closest(".ansicht");
   const jetzt = aktiveSeite().id, teil = kapitel ? kapitel.id.slice(jetzt.length + 1) : "start";
@@ -3622,7 +3779,7 @@ function wechselListe(nurAndere) {
   const gleich = teil.startsWith("artikel-") ? teil : GLEICHES_KAPITEL[teil] || "start";
   return `<ul class="wechsel-liste">${Object.keys(GUIDE).filter(id => !nurAndere || id !== jetzt).map(id => {
     const p = PRODUKTE[id], hier = id === jetzt, bild = p.bild(id === "sattel" ? ZUSTAND.modell : ZUSTAND.farbe);
-    return `<li><a class="wechsel-punkt" href="#${hier ? (kapitel ? kapitel.id : id) : `${id}-${gleich}`}"${hier ? ' aria-current="page"' : ""}><span class="mini"><img src="${bild}" alt=""></span><span><b>${esc(p.name)}</b><small>${hier ? "Hier bist du gerade" : WECHSEL_TEXT[id]}</small></span>${ikon(hier ? "i-haken" : "i-weiter")}</a></li>`;
+    return `<li><a class="wechsel-punkt" href="#${hier ? (kapitel ? kapitel.id : id) : `${id}-${gleich}`}"${hier ? ' aria-current="page"' : ""}><span class="mini"><img src="${bild}" alt=""></span><span><b>${esc(p.name)}</b><small>${hier ? "Hier bist du gerade" : KERN[id].titel}</small></span>${ikon(hier ? "i-haken" : "i-weiter")}</a></li>`;
   }).join("")}</ul>`;
 }
 function wechselBauen() {
@@ -4129,6 +4286,9 @@ function allgemeinFuellen() {
   $$("[data-modell-name]").forEach(e => { e.textContent = MODELL_NAME[ZUSTAND.modell]; });
   $$("[data-farbe-name]").forEach(e => { e.textContent = FARBE_NAME[ZUSTAND.farbe]; });
   $$("[data-modelle] .modell").forEach(m => { const deins = m.dataset.modell === ZUSTAND.modell; m.classList.toggle("deins", deins); $("[data-deins]", m).hidden = !deins; });
+  /* Kernnutzen und Ersparnis (Niklas am 05.12.): im Kopf der Guides und auf der Startseite */
+  $$("[data-kern]").forEach(e => { const k = KERN[e.dataset.kern]; e.innerHTML = e.classList.contains("kern") ? `${ikon(k.ikon)}<span>${k.titel}</span>` : k.titel; });
+  $$("[data-ersparnis-kopf]").forEach(e => { e.innerHTML = vergleichHtml(PRODUKTE.transport.varianten[ZUSTAND.farbe][1], "Das Set"); });
 }
 
 /* ---------- 5 € auf WhatsApp: Pop-up mit Anmeldung, rechts der Ablauf als WhatsApp-Chat ---------- */
@@ -4211,6 +4371,7 @@ function seiteWechseln(ersterAufruf) {
   planHinweisSetzen();
   navMarkieren();
   document.title = z && (z.classList.contains("artikel-seite") || z.classList.contains("bestell-detail")) ? `${$("h1", z).textContent} | HiLo Guide` : SEITEN_TITEL[seite.id] || SEITEN_TITEL.start;
+  if (seite.id === "start" && seite !== seiteVorher) startPlanZeigen();
   if (seite !== seiteVorher) { ($(".hauptbereich", seite) || seite).append($("#auswahl")); seiteVorher = seite; }
   auswahlZeigen();
   hilfeSetzen();
@@ -4251,8 +4412,10 @@ druecktBauen();
 videosBauen();
 checkBauen();
 umfragenBauen();
+startLandUebernehmen();
 reiseSeiteBauen();
 kontoBauen();
+startPlanBauen();
 galerieBauen();
 wechselBauen();
 $$("[data-finder]").forEach(finderBauen);
