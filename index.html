@@ -1139,8 +1139,8 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .ck-fuss { align-self: end; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .ck-fuss b { display: block; font-size: 19px; line-height: 1.2; }
 .ck-fuss small { display: block; font-size: 13.5px; line-height: 1.3; color: var(--ck-leise); }
-.ck-guthaben { text-align: right; }
-.ck-guthaben b { font-size: 27px; font-variant-numeric: tabular-nums; }
+.ck-wert { text-align: right; }
+.ck-wert b { font-size: 27px; font-variant-numeric: tabular-nums; }
 .club-karte.klein { max-width: none; padding: 12px 14px; border-radius: 10px; box-shadow: none; }
 .club-karte.klein .ck-marke { font-size: 13px; }
 .club-karte.klein .ck-marke span { font-size: 12px; }
@@ -1152,7 +1152,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .club-swatch.silber { background: linear-gradient(140deg, #f6f8fa, #b3bec8); }
 .club-swatch.gold { background: linear-gradient(140deg, #f9ebbd, #c99c40); }
 .club-swatch.alle { background: linear-gradient(90deg, #0e6fb8 0 34%, #c7d0d8 34% 67%, #ddb75e 67%); }
-/* In der Kopfzeile wie „Meine Bestellungen“: abgemeldet „HiLo Club“, angemeldet Stufe und Guthaben */
+/* In der Kopfzeile wie „Meine Bestellungen“: abgemeldet „HiLo Club“, angemeldet Stufe und Wert des Codes */
 .club-kopf { display: none; align-items: center; gap: 9px; height: 44px; margin-left: auto; padding: 0 16px 0 12px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--linie); font-size: 16px; font-weight: 700; color: var(--navy); white-space: nowrap; transition: box-shadow .15s; }
 .club-kopf:hover { box-shadow: 0 0 0 1.5px var(--navy); }
 .club-kopf small { font-size: 16px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -1189,25 +1189,32 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .club-stufen-kurz b { color: var(--navy); }
 .club-stufen-kurz strong { font-size: 19px; color: var(--navy); font-variant-numeric: tabular-nums; }
 /* Weg zur nächsten Stufe: ein Feld je Bestellung, gefüllt in der Farbe der Stufe, die mit ihr gilt */
-.cw-schritte { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.cw-schritte { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .cw-schritte li { height: 12px; border-radius: 3px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--feld-linie); }
 .cw-schritte li.voll.blau { background: #0e6fb8; box-shadow: none; }
 .cw-schritte li.voll.silber { background: linear-gradient(140deg, #d8dfe5, #9aa7b3); box-shadow: none; }
 .cw-schritte li.voll.gold { background: linear-gradient(140deg, #ecd081, #c99c40); box-shadow: none; }
-.cw-marken { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.cw-marken { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--muted); }
 .cw-text { margin-top: 8px; font-size: 16px; color: var(--text-2); }
 .cw-text b { color: var(--navy); }
-/* Club-Seite: oben die eigene Karte auf Navy, dann Stufen, Guthaben, So setzt du es ein, So funktioniert der Club */
+/* Club-Seite: oben die eigene Karte auf Navy mit dem Code, dann Stufen, Extras, Codes, So löst du ihn ein, So funktioniert der Club */
 .club-inhalt > * + * { margin-top: 0; }
 .club-held { background: var(--navy); color: #fff; }
 .ch-raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 32px 64px; align-items: center; padding-block: 40px 46px; }
 .club-held .oberzeile { color: #9cc6ea; }
 .club-held h1 { margin-top: 2px; font-size: 44px; line-height: 1.05; color: #fff; }
 .ch-text > p:not(.oberzeile, .ch-hinweis) { max-width: 34em; margin-top: 12px; font-size: 18.5px; color: rgba(255, 255, 255, .84); }
-.ch-werte { display: grid; gap: 8px; margin-top: 22px; }
-.ch-wert { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
-.ch-wert b { min-width: 4.6em; font-size: 28px; line-height: 1.15; color: #fff; font-variant-numeric: tabular-nums; }
-.ch-wert span { font-size: 16.5px; color: rgba(255, 255, 255, .8); }
+/* Der persönliche Code wie ein Gutschein: flach, gestrichelt, der Code in fester Breite zum Abtippen */
+.club-code { display: grid; gap: 8px; max-width: 470px; margin-top: 20px; padding: 14px 16px; border: 1.5px dashed var(--feld-linie); border-radius: 12px; background: #fff; color: var(--navy); }
+.club-held .club-code { border: 0; outline: 1.5px dashed #c3cdd6; outline-offset: -7px; padding: 18px 20px; }
+.cc-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 15.5px; font-weight: 600; color: var(--text-2); }
+.cc-kopf b { font-size: 24px; font-weight: 700; color: var(--rot); font-variant-numeric: tabular-nums; }
+.cc-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.cc-code { flex: 1; min-width: 0; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 25px; font-weight: 700; letter-spacing: .06em; color: var(--navy); overflow-wrap: anywhere; }
+.cc-kopieren { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; border: 1.5px solid var(--feld-linie); border-radius: var(--radius); background: #fff; font: inherit; font-size: 15px; font-weight: 700; color: var(--navy); cursor: pointer; }
+.cc-kopieren:hover { border-color: var(--navy); }
+.cc-kopieren svg { width: 17px; height: 17px; }
+.cc-fuss { font-size: 14.5px; line-height: 1.4; color: var(--muted); }
 .ch-hinweis { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 15.5px; font-weight: 600; color: #f1d58a; }
 .ch-hinweis svg { flex: none; width: 18px; height: 18px; }
 .club-held .knopf-reihe { margin-top: 24px; }
@@ -1239,13 +1246,14 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .club-verlauf small { display: block; font-size: 14.5px; line-height: 1.35; color: var(--muted); }
 .cv-betrag { text-align: right; }
 .cv-betrag b { font-variant-numeric: tabular-nums; }
-.club-verlauf .kommt .cv-betrag b { color: var(--muted); }
+.club-verlauf .kommt .cv-betrag b, .club-verlauf .alt .cv-betrag b { color: var(--muted); }
+.club-verlauf .jetzt .cv-betrag small { font-weight: 600; color: var(--navy); }
 /* So sieht es in der Kasse aus: flach in der Fläche, damit kein Kasten im Kasten steht */
 .club-kasse { margin-top: 14px; padding: 14px 16px 12px; border-radius: 10px; background: var(--flaeche); font-size: 16px; }
 .kk-kopf { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 14.5px; font-weight: 700; color: var(--muted); }
 .kk-kopf span { font-weight: 600; color: var(--leise); }
 .kk-zeile { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; color: var(--text-2); font-variant-numeric: tabular-nums; }
-.kk-guthaben { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; margin: 6px 0; padding: 10px 12px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--blau); font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+.kk-code { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; margin: 6px 0; padding: 10px 12px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--blau); font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
 .kk-haken { display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 5px; background: var(--blau); color: #fff; }
 .kk-haken svg { width: 14px; height: 14px; }
 .kk-zeile.gesamt { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--linie); font-size: 17.5px; font-weight: 700; color: var(--navy); }
@@ -1261,7 +1269,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .club-inhalt .konto-karte { max-width: 720px; margin: 0; }
 .club-aus { padding-block: 36px 56px; }
 .club-aus .demo-notiz { margin-top: 16px; }
-/* An den Bestellungen und in der Auswahl: was die Bestellung an Guthaben bringt */
+/* An den Bestellungen und in der Auswahl: welchen Code die Bestellung bringt */
 .bestell-club { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: var(--flaeche); font-size: 15.5px; color: var(--text-2); }
 .bestell-club:hover { background: var(--grau); }
 .bestell-club b { color: var(--navy); font-variant-numeric: tabular-nums; }
@@ -1270,6 +1278,34 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .bestell-summe .club-zeile dt { display: flex; align-items: center; gap: 8px; }
 .auswahl-club { display: inline-flex; align-items: center; gap: 8px; font-size: 15.5px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
 .auswahl-zeile:has(#auswahl-club:not([hidden])) { column-gap: 20px; }
+/* Extras ab Silber und Gold: E-Book und Geschenk als zwei ruhige Kacheln, noch nicht erreicht mit Schloss */
+.club-extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.ce-kachel { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; align-items: center; padding: 14px; border: 1px solid var(--linie); border-radius: 14px; background: #fff; }
+.ce-bild { position: relative; }
+.ce-bild > img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 10px; object-fit: contain; background: var(--flaeche); mix-blend-mode: multiply; }
+.ce-kachel.zu .ce-bild > img, .ce-kachel.zu .club-ebook { filter: saturate(.4); opacity: .6; }
+.ce-text h3 { margin-top: 2px; font-size: 21px; color: var(--navy); }
+.ce-text > p:not(.oberzeile) { margin-top: 6px; font-size: 16px; line-height: 1.45; color: var(--text-2); }
+.ce-text > p.oberzeile { font-size: 15px; }
+.ce-text .knopf { margin-top: 12px; }
+.ce-text .knopf svg { flex: none; width: 19px; height: 19px; }
+.ce-bild .cl-schloss { top: 10px; right: 10px; bottom: auto; }
+.ce-text > .ce-klein { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
+.ce-zu, .ce-drin { display: flex; align-items: center; gap: 7px; margin-top: 12px; font-size: 16px; font-weight: 700; color: var(--muted); }
+.ce-drin { color: var(--navy); }
+.ce-zu svg, .ce-drin svg { flex: none; width: 17px; height: 17px; }
+.ce-drin svg { color: var(--gruen); }
+/* Das E-Book als Titelbild: Foto aus HiLos Ratgeber, darüber der Titel */
+.club-ebook { position: relative; aspect-ratio: 3 / 4; border-radius: 4px 10px 10px 4px; overflow: hidden; background: var(--navy); box-shadow: 0 14px 24px -16px rgba(22, 35, 46, .7), inset 5px 0 0 rgba(0, 0, 0, .2); color: #fff; }
+.club-ebook img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .6; }
+.club-ebook p { position: absolute; inset: auto 0 0; display: grid; gap: 4px; padding: 12px 12px 14px; background: linear-gradient(rgba(22, 35, 46, 0), rgba(22, 35, 46, .92) 38%); }
+.club-ebook small { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #9cc6ea; }
+.club-ebook b { font-size: 15px; line-height: 1.2; }
+/* Der Code in der Mail: derselbe wie im Guide, gestrichelt wie ein Gutschein */
+.mv-code { display: grid; justify-items: center; gap: 6px; padding: 20px 16px; border: 2px dashed var(--blau); border-radius: 12px; background: #fff; text-align: center; }
+.mv-code small { font-size: 14.5px; color: var(--muted); }
+.mv-code b { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 28px; letter-spacing: .06em; color: var(--navy); }
+.mv-code span { font-size: 16.5px; font-weight: 700; color: var(--rot); }
 @media (max-width: 999px) {
   .club-kopf { display: inline-flex; flex: none; justify-content: center; width: 40px; height: 40px; padding: 0; }
   .club-kopf > :not(.club-swatch) { display: none; }
@@ -1281,10 +1317,11 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .ch-raster { gap: 24px; padding-block: 24px 30px; }
   .club-held h1 { font-size: 32px; }
   .ch-text > p:not(.oberzeile, .ch-hinweis) { font-size: 16.5px; }
-  .ch-wert b { font-size: 24px; }
+  .club-code { padding: 12px 14px; }
+  .cc-code { font-size: 21px; }
   .club-karte { max-width: 360px; padding: 18px 20px 16px; }
   .ck-stufe { font-size: 36px; }
-  .ck-guthaben b { font-size: 23px; }
+  .ck-wert b { font-size: 23px; }
   .club-faecher { height: 196px; }
   .club-faecher .club-karte { top: 16px; width: 196px; margin-left: -98px; padding: 12px 14px; }
   .club-faecher .ck-stufe { font-size: 24px; }
@@ -1306,6 +1343,9 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .club-regeln { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .club-regeln li { grid-template-columns: 42px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; }
   .club-regeln .erinnern-ikon { grid-row: span 2; width: 42px; height: 42px; }
+  .club-extras { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ce-kachel { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding: 12px; }
+  .ce-text h3 { font-size: 19px; }
 }
 /* Schmale Handys mit Club: In der Kopfzeile wird „Frag das Team“ zum Symbol, sonst bliebe dem Produkt kein Platz */
 @media (max-width: 420px) {
@@ -1649,6 +1689,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   <!-- Handschlag: Pfade von Lucide (ISC-Lizenz, Copyright Lucide Contributors) -->
   <symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></g></symbol>
   <symbol id="i-schloss" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/></g></symbol>
+  <symbol id="i-geschenk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12"/><path d="M12 8.5c-1.5-3.5-5.5-4-5.5-1.6 0 1.6 2.8 1.6 5.5 1.6zM12 8.5c1.5-3.5 5.5-4 5.5-1.6 0 1.6-2.8 1.6-5.5 1.6z"/></g></symbol>
 </svg>
 
 <!-- Demo-Leiste: nur im Test-Hub. Im Shop kommen Modell, Farbe, Lieferdatum und Name aus dem Link der Mail oder der QR-Karte. Auf dem Reise-Plan zeigt sie die Mails dazu -->
@@ -1676,6 +1717,12 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   </div>
   <div class="demo-gruppe" role="group" aria-label="Mails zum Reise-Plan" data-demo-plan hidden><span>Reise-Plan</span>
     <button type="button" data-demo-plan-mails>Mails ansehen</button>
+  </div>
+  <div class="demo-gruppe" role="group" aria-label="HiLo Club: Stufe der Beispiel-Kundin und Mails mit ihrem Code" data-demo-club-gruppe hidden><span>Club</span>
+    <button type="button" data-demo-stufe="1">Blau</button>
+    <button type="button" data-demo-stufe="2">Silber</button>
+    <button type="button" data-demo-stufe="">Gold</button>
+    <button type="button" data-demo-club-mails>Mails ansehen</button>
   </div>
 </div>
 
@@ -2203,9 +2250,10 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   </div>
 </section>
 
-<!-- HiLo Club: Upgrade zum Hub (Konzept seit 06.12.), nur mit ?club=1 (Demo-Leiste „Paket“). Nach jeder Bestellung 2, 3 oder 5 % als
-     Guthaben, je nach Stufe (Blau, Silber, Gold nach der Zahl der Bestellungen), einsetzbar im ganzen Shop. Sammeln nur mit Anmeldung.
-     Den Inhalt schreibt clubZeigen: abgemeldet die drei Stufen und die Anmeldung, angemeldet Karte, Stufen, Guthaben und Einsatz -->
+<!-- HiLo Club: Upgrade zum Hub (Konzept seit 06.12.), nur mit ?club=1 (Demo-Leiste „Paket“). Seit dem Abend des 06.12. Codes statt
+     Guthaben: nach jeder Bestellung ein persönlicher Code für die nächste, 5, 10 oder 20 % je nach Stufe (Blau, Silber, Gold ab der 1.,
+     2. und 3. Bestellung), ab Silber ein E-Book, ab Gold einmal ein Geschenk. Den Inhalt schreibt clubZeigen: abgemeldet die drei
+     Stufen und die Anmeldung, angemeldet Karte und Code, Stufen, Extras, Codes und Einlösen -->
 <section class="seite seite-frei club-seite" id="club" aria-labelledby="club-titel">
   <div class="kopf">
     <header class="topleiste frei-top">
@@ -2253,6 +2301,15 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
     <div class="mv-reiter" role="group" aria-label="Mails zum Reise-Plan" data-mv-reiter></div>
   </div>
   <div class="dialog-inhalt" data-mv-inhalt></div>
+</dialog>
+
+<!-- HiLo Club, nur im Test-Hub: die Mails mit dem persönlichen Code, so wie Klaviyo sie schicken würde. Den Inhalt schreibt clubMailZeigen -->
+<dialog class="dialog mail-vorschau" id="club-mail-dialog" aria-labelledby="club-mail-titel">
+  <div class="mv-oben">
+    <div class="dialog-kopf"><span class="dialog-symbol"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><h2 id="club-mail-titel">Die Mails zum HiLo Club</h2><button class="dialog-zu" type="button" data-dialog-zu aria-label="Schließen"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="mv-reiter" role="group" aria-label="Mails zum HiLo Club" data-club-mv-reiter></div>
+  </div>
+  <div class="dialog-inhalt" data-club-mv-inhalt></div>
 </dialog>
 
 <dialog class="dialog handy-dialog" id="handy-dialog" aria-labelledby="handy-titel">
@@ -2581,13 +2638,14 @@ const mitVorteil = p => rund2(p * (1 - VORTEIL.prozent / 100));
    ausMail: Link in einer Mail zum Reise-Plan (andere Kennung). Der Code steht immer drin, der Vorteil gilt dauerhaft */
 function kassenLink(posten, inhalt, ausMail) {
   const q = new URLSearchParams();
-  q.set("discount", VORTEIL.code);
+  /* HiLo Club: dein Code und, liegt es in der Auswahl, der Code fürs Geschenk stehen mit drin (Shopify nimmt mehrere, durch Komma getrennt) */
+  q.set("discount", [VORTEIL.code, ...(ausMail ? [] : clubCodes(posten))].join(","));
   q.set("ref", "produkt-hub");
   q.set("utm_source", ausMail ? "klaviyo" : ZUSTAND.quelle);
   q.set("utm_medium", ausMail ? "email" : "hub");
   q.set("utm_campaign", "hilo-test-hub");
   q.set("utm_content", inhalt);
-  return `${SHOP}/cart/${posten.map(p => `${p.id}:${p.menge}`).join(",")}?${q}`;
+  return `${SHOP}/cart/${posten.map(p => `${p.vid || p.id}:${p.menge}`).join(",")}?${q}`;
 }
 
 /* ---------- Seiten und Kapitel: das Ziel steht in der Adresse, die Produktseite allein zeigt den Überblick ---------- */
@@ -2620,6 +2678,7 @@ function boxenZeichnen() { BOX_INSTANZEN.forEach(b => (b.isConnected ? b._zeichn
 
 function auswahlZeigen() {
   const posten = [...AUSWAHL.values()];
+  clubExtrasNeu();
   const liste = $("#auswahl-liste"), anzahl = $("#auswahl-anzahl");
   $("#auswahl").hidden = posten.length === 0;
   if (!posten.length) { liste.hidden = true; anzahl.setAttribute("aria-expanded", "false"); return; }
@@ -2627,12 +2686,13 @@ function auswahlZeigen() {
   const voll = rund2(posten.reduce((s, p) => s + p.preis * p.menge, 0));
   const mit = rund2(posten.reduce((s, p) => s + mitVorteil(p.preis) * p.menge, 0));
   anzahl.innerHTML = `Deine Auswahl (${stueck})${ikon("i-hoch")}`;
-  $("#auswahl-summe").innerHTML = `<strong>${euro(mit)}</strong><span>statt ${euro(voll)}, mit deinem Vorteil</span>`;
-  clubAuswahl(mit);
+  const abzug = clubAuswahl(mit), mitCodes = clubCodes(posten).length > 0;
+  /* Nur das Geschenk aus dem Club in der Auswahl: gratis, es kommt mit der nächsten Bestellung */
+  $("#auswahl-summe").innerHTML = voll ? `<strong>${euro(rund2(mit - abzug))}</strong><span>statt ${euro(voll)}, mit ${abzug ? "deinen Codes" : "deinem Vorteil"}</span>` : `<strong>gratis</strong><span>dein Geschenk, gern mit deiner nächsten Bestellung</span>`;
   const kasse = $("#auswahl-kasse");
   kasse.href = kassenLink(posten, "auswahl-" + aktiveSeite().id);
-  kasse.textContent = "Mit 10\u00a0% zur Kasse";
-  liste.innerHTML = posten.map(p => `<li><span class="mini"><img src="${p.bild}" alt=""></span><span>${esc(p.name)}${p.variante ? `, ${esc(p.variante)}` : ""}${p.menge > 1 ? `, ${p.menge} Stück` : ""}</span><span class="zahl">${euro(rund2(mitVorteil(p.preis) * p.menge))}</span><button type="button" class="weg" data-weg="${p.id}">Entfernen</button></li>`).join("");
+  kasse.textContent = mitCodes ? "Mit deinen Codes zur Kasse" : "Mit 10\u00a0% zur Kasse";
+  liste.innerHTML = posten.map(p => `<li><span class="mini"><img src="${p.bild}" alt=""></span><span>${esc(p.name)}${p.variante ? `, ${esc(p.variante)}` : ""}${p.menge > 1 ? `, ${p.menge} Stück` : ""}</span><span class="zahl">${p.geschenk ? "gratis" : euro(rund2(mitVorteil(p.preis) * p.menge))}</span><button type="button" class="weg" data-weg="${p.id}">Entfernen</button></li>`).join("");
 }
 /* Gleiche Variante in anderer Menge ersetzt den Eintrag, gleiche Menge nimmt ihn wieder heraus */
 function auswahlUmschalten(po) {
@@ -3666,7 +3726,7 @@ function werktageVor(n) {
    sendung = line_item.fulfillment (created_at, tracking_number; der Link ist tracking_url) */
 function beispielBestellungen() {
   const w = werktageVor;
-  return [
+  const liste = [
     { name: "#10847", bestellt: heute(), land: "DE", code: VORTEIL.code, versand: "DPD", sendung: null,
       posten: [{ produkt: "warntafel", variante: "standard", menge: 1 }] },
     { name: "#10839", bestellt: w(1), land: "DE", code: VORTEIL.code, versand: "DHL", sendung: { versendet: w(1), nummer: "00340434127381926450" },
@@ -3678,6 +3738,8 @@ function beispielBestellungen() {
     { name: "#8264", bestellt: w(271), land: "DE", code: null, versand: "DHL", sendung: { versendet: w(271), nummer: "00340434126901544318" },
       posten: [{ produkt: "rucksack14", variante: "navy", menge: 1 }] }
   ];
+  /* HiLo Club, Demo-Leiste „Club“: Blau und Silber zeigen nur die letzte oder die letzten beiden versendeten Bestellungen */
+  return CLUB_AN && CLUB_DEMO_STUFE ? liste.filter(b => b.sendung).slice(0, Number(CLUB_DEMO_STUFE)) : liste;
 }
 /* Versand nach Deutschland laut hilosports.de/pages/versand-retouren (Stand 04.12.2026): DPD ab 49 € kostenlos, sonst 5,40 €; DHL ab
    69 €, sonst 6,90 €. kontoStand: HiLos Kundenkonto zeigt den Stand dieses Versanddienstes (Shopify holt ihn bei DHL und GLS [prüfen]).
@@ -4602,28 +4664,43 @@ function seiteWechseln(ersterAufruf) {
 }
 
 /* ---------- HiLo Club: Upgrade zum Hub (Konzept seit 06.12.2026). Nur im Test-Hub mit ?club=1, umschalten in der Demo-Leiste unter
-   „Paket“ (Hub oder Hub + Club), damit man beim Vorführen sieht, was das Upgrade dazubringt. Niklas am 06.12.: „stumpf nach jeder
-   kundenbestellung dem kunden einen € betrag ins hub zur verfügung stellen, z.B. 2% vom bestellwert“, „Das Guthaben muss auch außerhalb
-   des hubs funktionieren“, „je nach bestellanzahl 3 unterschiedliche stufen“, „exklusiv für den hub ein weiterer anzreiz […] dass die
-   leute sich hier einloggen“, „die kunden im hub das mit den stufeen richtig einsehen können, also es soll sich für den kunden dann
-   exklusiv anfühlen“, „damit wir als hpm das noch als extra im toool verkaufen können“ und „dass dies unterschieden werden kann und es
-   auch für den founder sich wie ein upgrade anfühlt“.
-   Im Shop [Vorschlag]: Das Guthaben ist Shopifys eigenes Guthaben (Store Credit) im Kundenkonto, in der Kasse einsetzbar, wenn die
-   Kundin angemeldet ist oder mit Shop Pay zahlt. Shopify Flow schreibt es nach der Rückgabefrist gut (storeCreditAccountCredit über
-   „Send Admin API request“, mit Ablaufdatum), nur für Kunden, die sich schon einmal angemeldet haben (Customer.state ENABLED, seit
-   17.10.2026 ab der ersten Anmeldung). Die Stufe kommt aus der Zahl aller Bestellungen. Der Hub liest Guthaben
-   (customer.store_credit_account) und Bestellungen per Liquid. Name, Stufen, Prozente und Laufzeit sind Beispiele [Vorschlag] ---------- */
+   „Paket“ (Hub oder Hub + Club), damit man beim Vorführen sieht, was das Upgrade dazubringt. Niklas am 06.12.: „exklusiv für den hub
+   ein weiterer anzreiz […] dass die leute sich hier einloggen“, „die kunden im hub das mit den stufeen richtig einsehen können, also es
+   soll sich für den kunden dann exklusiv anfühlen“, „damit wir als hpm das noch als extra im toool verkaufen können“ und „es auch für
+   den founder sich wie ein upgrade anfühlt“. Seit dem Abend des 06.12. Codes statt Guthaben („ich würde das mit dem guthaben erstmal
+   hinten anstellen“): „Nach 1. Bestellung z.B. 5% auf die nächste, 2. Stufe 10% Rabatt + ein E-Book Guide extra - erreichbar ab 2.
+   Bestellung, und bei 3. Bestellung 20% Rabatt auf nächste + 1x Gratis Geschenk. Alles promotet im Hub“ und „Die Rabattcodes müssen
+   dann individuell in klaviyo und im hub erscheinen“.
+   Im Shop [Vorschlag]: Shopify Flow legt beim Versand jeder Bestellung den Code der Stufe an (nur für diese Kundin, einmal, 90 Tage,
+   zusammen mit HILO10 einlösbar), speichert ihn am Kundenkonto (Metafeld, im Hub per Liquid) und meldet ihn an Klaviyo, das ihn per
+   Mail schickt. So stehen in Mail und Hub derselbe Code. Der neue Code ersetzt den alten. Prozente, Laufzeit, E-Book und Geschenk sind
+   Beispiele ---------- */
 const CLUB_AN = PARAM.get("club") === "1";
+/* Demo-Leiste „Club“: Blau zeigt die Beispiel-Kundin mit 1 versendeten Bestellung, Silber mit 2, Gold mit allen */
+const CLUB_DEMO_STUFE = ["1", "2"].includes(PARAM.get("stufe")) ? PARAM.get("stufe") : "";
 const CLUB_STUFEN = [
-  { id: "blau", name: "Blau", ab: 1, prozent: 2 },
-  { id: "silber", name: "Silber", ab: 3, prozent: 3 },
-  { id: "gold", name: "Gold", ab: 6, prozent: 5 }
+  { id: "blau", name: "Blau", ab: 1, prozent: 5, extra: null },
+  { id: "silber", name: "Silber", ab: 2, prozent: 10, extra: "ebook" },
+  { id: "gold", name: "Gold", ab: 3, prozent: 20, extra: "geschenk" }
 ];
-/* Jedes Guthaben gilt 12 Monate ab der Gutschrift (in Shopify das Ablaufdatum je Gutschrift) */
-const CLUB_GUELTIG_TAGE = 365;
+/* Jeder Code gilt 90 Tage ab dem Versand der Bestellung, die ihn bringt [Annahme] */
+const CLUB_GUELTIG_TAGE = 90;
+/* E-Book ab Silber [Annahme: HiLo macht es aus den Artikeln im Ratgeber, die Kapitel sind dessen vier Themen] */
+const CLUB_EBOOK = { titel: "Gut vorbereitet in den E-Bike-Urlaub", kapitel: ["Richtig sitzen", "Sicher transportieren", "Touren und Reisen", "Pflege und Pannen"] };
+/* Geschenk ab Gold, einmal [Annahme]: der wasserdichte Sattelbezug, passend zum Sattel breit oder schmal */
+function clubGeschenk() {
+  const p = PRODUKTE.sattelbezug, [vid, preis, variante] = p.varianten[ZUSTAND.modell === "mtb" ? "schmal" : "breit"];
+  return { vid, preis, variante, name: p.name, bild: p.bild() };
+}
 const clubStufe = n => CLUB_STUFEN.filter(s => n >= s.ab).at(-1) || CLUB_STUFEN[0];
 const clubMitglied = () => CLUB_AN && bestellungenOffen();
 const prozentText = p => `${p}\u00a0%`;
+const clubPlus = s => (s.extra === "ebook" ? " + E-Book" : s.extra === "geschenk" ? " + Geschenk" : "");
+const clubVorteil = s => `${prozentText(s.prozent)} auf die nächste Bestellung${clubPlus(s)}`;
+/* Was eine Bestellung gebracht hat: den Code ihrer Stufe, das Extra nur mit der Bestellung, die die Stufe erreicht */
+const clubExtraDa = e => (e.nr === e.stufe.ab ? e.stufe.extra : null);
+const clubBringtKurz = e => `${prozentText(e.stufe.prozent)}${clubExtraDa(e) ? clubPlus(e.stufe) : ""}`;
+const clubBringt = e => `${prozentText(e.stufe.prozent)} auf die nächste Bestellung${clubExtraDa(e) === "ebook" ? " und das E-Book" : clubExtraDa(e) === "geschenk" ? " und ein Geschenk" : ""}`;
 const anzahlBestellungen = n => (n === 1 ? "1 Bestellung" : `${n} Bestellungen`);
 const monatJahr = d => d.toLocaleDateString("de-DE", { month: "long", year: "numeric" });
 const clubDatum = d => (d.getFullYear() === heute().getFullYear() ? d.toLocaleDateString("de-DE", { day: "numeric", month: "long" }) : datumMitJahr(d));
@@ -4643,42 +4720,54 @@ const CLUB_LINIEN = (() => {
   };
   return `<svg class="ck-linien" viewBox="0 0 320 202" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${[16, 34, 54, 76, 100, 126, 154].map(ring).join("")}" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>`;
 })();
+/* Persönlicher Code wie aus Shopify Flow: Präfix der Stufe und 5 Zeichen ohne verwechselbare (kein 0, O, 1, I). Im Test-Hub aus der
+   Mail errechnet, damit Guide und Mail-Vorschau denselben Code zeigen; im Shop zufällig */
+function clubCode(praefix, mail) {
+  const zeichen = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let h = 2166136261, s = "";
+  for (const c of `${praefix}|${mail}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  for (let i = 0; i < 5; i++) { h = Math.imul(h ^ (h >>> 15), 2246822507); s += zeichen[(h >>> 0) % zeichen.length]; }
+  return `${praefix}-${s}`;
+}
+const clubMail = () => (KONTO ? KONTO.mail : BEISPIEL_MAIL);
 /* Vorname für Karte und Begrüßung: aus dem Link, sonst aus der Mail (lena@… wird Lena). Im Shop aus dem Kundenkonto (customer.first_name) */
 function clubVorname() {
   if (ZUSTAND.name) return ZUSTAND.name;
-  const teil = (KONTO ? KONTO.mail : BEISPIEL_MAIL).split("@")[0].split(/[._+\-\d]/)[0];
+  const teil = clubMail().split("@")[0].split(/[._+\-\d]/)[0];
   return teil ? teil[0].toUpperCase() + teil.slice(1).toLowerCase() : "";
 }
-/* Stand der Kundin aus ihren Bestellungen: je Bestellung der Prozentsatz der Stufe, die mit ihr gilt, vom Betrag nach Rabatt ohne
-   Versand. Gutgeschrieben nach der Rückgabefrist (60 Tage, hier ab dem Versand, den Zustelltag kennt der Hub ohne Server nicht), dann
-   12 Monate gültig. Im Test-Hub aus den Beispiel-Bestellungen, ohne Einlösungen */
+/* Stand der Kundin aus ihren Bestellungen (neueste zuerst). Die Stufe zählt alle Bestellungen. Jede versendete Bestellung brachte den
+   Code der Stufe, die mit ihr galt, die zuletzt versendete den aktuellen. E-Book und Geschenk kamen mit der Bestellung, die Silber und
+   Gold erreichte; das Geschenk gilt 90 Tage. Im Test-Hub aus den Beispiel-Bestellungen, das Geschenk ist noch nicht eingelöst */
 function clubStand() {
-  const alle = beispielBestellungen().reverse();
-  const eintraege = alle.map((b, i) => {
-    const stufe = clubStufe(i + 1), betrag = bestellBetrag(b), basis = rund2(betrag.zwischen - betrag.rabatt);
-    const am = b.sendung ? plusTage(b.sendung.versendet, RUECKGABE_TAGE) : null, gutgeschrieben = !!am && tageBis(am) <= 0;
-    const bis = gutgeschrieben ? plusTage(am, CLUB_GUELTIG_TAGE) : null;
-    return { b, stufe, basis, wert: rund2(basis * stufe.prozent / 100), am, gutgeschrieben, bis, abgelaufen: !!bis && tageBis(bis) < 0 };
-  }).reverse();
-  const summe = liste => rund2(liste.reduce((s, e) => s + e.wert, 0));
-  const da = eintraege.filter(e => e.gutgeschrieben && !e.abgelaufen);
-  const anzahl = alle.length, stufe = clubStufe(anzahl), naechste = CLUB_STUFEN[CLUB_STUFEN.indexOf(stufe) + 1] || null;
+  const liste = beispielBestellungen(), anzahl = liste.length, mail = clubMail();
+  const eintraege = liste.map((b, i) => ({ b, nr: anzahl - i, stufe: clubStufe(anzahl - i) }));
+  const zuletzt = eintraege.find(e => e.b.sendung) || null;
+  const stufe = clubStufe(anzahl), naechste = CLUB_STUFEN[CLUB_STUFEN.indexOf(stufe) + 1] || null;
+  const mit = extra => eintraege.find(e => e.b.sendung && clubExtraDa(e) === extra) || null;
+  const geschenkVon = mit("geschenk");
   return {
     anzahl, stufe, naechste, fehlen: naechste ? naechste.ab - anzahl : 0, eintraege,
-    guthaben: summe(da), unterwegs: summe(eintraege.filter(e => !e.gutgeschrieben)),
-    bald: da.filter(e => tageBis(e.bis) <= 60).sort((x, y) => x.bis - y.bis)[0] || null,
-    seit: alle.length ? alle[0].bestellt : heute()
+    code: zuletzt ? { b: zuletzt.b, stufe: zuletzt.stufe, text: clubCode(`CLUB${zuletzt.stufe.prozent}`, mail), bis: plusTage(zuletzt.b.sendung.versendet, CLUB_GUELTIG_TAGE) } : null,
+    kommt: eintraege.find(e => !e.b.sendung) || null,
+    ebook: !!mit("ebook"),
+    geschenk: geschenkVon ? { ...clubGeschenk(), code: clubCode("GESCHENK", mail), bis: plusTage(geschenkVon.b.sendung.versendet, CLUB_GUELTIG_TAGE) } : null,
+    seit: liste.length ? liste.at(-1).bestellt : heute()
   };
 }
-/* Die Mitgliedskarte. kunde { name, seit, guthaben }: die eigene Karte, sonst nur Stufe und Satz (Fächer und Stufen) */
+/* Die Mitgliedskarte. kunde { name, seit, code }: die eigene Karte mit dem Wert des aktuellen Codes, sonst nur Stufe und Vorteil */
 function clubKarte(stufe, { klasse = "", kunde = null } = {}) {
-  const label = kunde ? `Deine Mitgliedskarte im HiLo Club: Stufe ${stufe.name}, ${euro(kunde.guthaben)} Guthaben` : `HiLo Club, Stufe ${stufe.name}: ${stufe.prozent} Prozent jeder Bestellung als Guthaben`;
-  const fuss = kunde ? `<div class="ck-fuss"><p>${kunde.name ? `<b>${esc(kunde.name)}</b>` : ""}<small>Mitglied seit ${monatJahr(kunde.seit)}</small></p><p class="ck-guthaben"><b>${euro(kunde.guthaben)}</b><small>Guthaben</small></p></div>` : "";
-  return `<div class="club-karte ${stufe.id}${klasse ? " " + klasse : ""}" role="img" aria-label="${esc(label)}">${CLUB_LINIEN}<p class="ck-marke">HiLo Club<span>Stufe ${CLUB_STUFEN.indexOf(stufe) + 1} von ${CLUB_STUFEN.length}</span></p><p class="ck-stufe">${stufe.name}</p><p class="ck-satz">${prozentText(stufe.prozent)} jeder Bestellung als Guthaben</p>${fuss}</div>`;
+  const wert = kunde && kunde.code ? kunde.code.stufe.prozent : null;
+  const label = kunde ? `Deine Mitgliedskarte im HiLo Club: Stufe ${stufe.name}${wert ? `, dein Code bringt ${wert} Prozent auf die nächste Bestellung` : ""}` : `HiLo Club, Stufe ${stufe.name}: ${clubVorteil(stufe)}`;
+  const fuss = kunde ? `<div class="ck-fuss"><p>${kunde.name ? `<b>${esc(kunde.name)}</b>` : ""}<small>Mitglied seit ${monatJahr(kunde.seit)}</small></p>${wert ? `<p class="ck-wert"><b>−${prozentText(wert)}</b><small>nächste Bestellung</small></p>` : ""}</div>` : "";
+  return `<div class="club-karte ${stufe.id}${klasse ? " " + klasse : ""}" role="img" aria-label="${esc(label)}">${CLUB_LINIEN}<p class="ck-marke">HiLo Club<span>Stufe ${CLUB_STUFEN.indexOf(stufe) + 1} von ${CLUB_STUFEN.length}</span></p><p class="ck-stufe">${stufe.name}</p><p class="ck-satz">${clubVorteil(stufe)}</p>${fuss}</div>`;
 }
 const clubTitel = (st, name) => `${name ? `${esc(name)}, du bist` : "Du bist"} ${st.stufe.name}-Mitglied`;
-const clubSatz = st => `${euro(st.guthaben)} Guthaben kannst du jetzt einsetzen${st.unterwegs ? `, ${euro(st.unterwegs)} kommen noch dazu` : ""}. ${st.naechste ? `Noch ${anzahlBestellungen(st.fehlen)} bis ${st.naechste.name}, dann bekommst du ${prozentText(st.naechste.prozent)} jeder Bestellung als Guthaben.` : `Du bist in der höchsten Stufe: ${prozentText(st.stufe.prozent)} jeder Bestellung als Guthaben.`}`;
-const clubStufenKurz = () => `<ol class="club-stufen-kurz">${CLUB_STUFEN.map(s => `<li>${clubSwatch(s.id)}<b>${s.name}</b><span>ab der ${s.ab}.\u00a0Bestellung</span><strong>${prozentText(s.prozent)}</strong></li>`).join("")}</ol>`;
+function clubSatz(st) {
+  const jetzt = st.code ? `Dein persönlicher Code bringt dir ${prozentText(st.code.stufe.prozent)} auf die nächste Bestellung${st.geschenk ? ", dazu wartet dein Geschenk" : ""}.` : "Dein erster Code kommt, sobald deine Bestellung versendet ist.";
+  return `${jetzt} ${st.naechste ? `Noch ${anzahlBestellungen(st.fehlen)} bis ${st.naechste.name}: ${clubVorteil(st.naechste)}.` : "Du bist in der höchsten Stufe."}`;
+}
+const clubStufenKurz = () => `<ol class="club-stufen-kurz">${CLUB_STUFEN.map(s => `<li>${clubSwatch(s.id)}<b>${s.name}</b><span>ab der ${s.ab}.\u00a0Bestellung</span><strong>${prozentText(s.prozent)}${clubPlus(s)}</strong></li>`).join("")}</ol>`;
 /* Weg bis zur höchsten Stufe: ein Feld je Bestellung in der Farbe der Stufe, die mit ihr gilt */
 function clubWeg(st) {
   const ziel = CLUB_STUFEN.at(-1).ab;
@@ -4697,62 +4786,92 @@ function clubLeiter(st) {
     return `<li class="cl-stufe ${art}">${art === "zu" ? `<div class="cl-zu">${karte}<span class="cl-schloss">${ikon("i-schloss")}</span></div>` : karte}<p class="cl-bedingung">ab der ${s.ab}.\u00a0Bestellung</p><p class="cl-stand">${stand}</p></li>`;
   }).join("")}</ol>`;
 }
-const clubWann = e => (e.gutgeschrieben ? (e.abgelaufen ? `abgelaufen am ${clubDatum(e.bis)}` : `gutgeschrieben am ${clubDatum(e.am)}`) : e.am ? `kommt am ${clubDatum(e.am)}` : `kommt ${RUECKGABE_TAGE} Tage nach dem Versand`);
-function clubVerlauf(st) {
-  const zeile = e => `<li class="${e.gutgeschrieben ? "da" : "kommt"}">${clubSwatch(e.stufe.id)}<span><b>Bestellung ${e.b.name}</b><small>${tageBis(e.b.bestellt) === 0 ? "heute" : clubDatum(e.b.bestellt)}, ${prozentText(e.stufe.prozent)} von ${euro(e.basis)}</small></span><span class="cv-betrag"><b>+${euro(e.wert)}</b><small>${clubWann(e)}${e.bis && !e.abgelaufen ? `, gilt bis ${clubDatum(e.bis)}` : ""}</small></span></li>`;
-  return `<p class="leise">Insgesamt ${euro(rund2(st.guthaben + st.unterwegs))} aus ${anzahlBestellungen(st.anzahl)}.</p><ul class="club-verlauf">${st.eintraege.map(zeile).join("")}</ul>`;
+/* Der persönliche Code wie ein Gutschein: Wert, Code zum Kopieren, bis wann er gilt */
+function clubCodeBox(code) {
+  return `<div class="club-code"><p class="cc-kopf"><span>Dein Code für die nächste Bestellung</span><b>−${prozentText(code.stufe.prozent)}</b></p><p class="cc-zeile"><code class="cc-code">${code.text}</code><button type="button" class="cc-kopieren" data-club-kopieren="${code.text}">${ikon("i-kopieren")}<span>Kopieren</span></button></p><p class="cc-fuss">Gilt bis ${clubDatum(code.bis)}, einmal und nur für dich, zusammen mit ${VORTEIL.code}.</p></div>`;
 }
-/* Einsetzen außerhalb des Guides: so ungefähr sieht Shopifys Kasse aus, Beispiel mit dem Allrounder 14 und HILO10 */
+/* Extras: ab Silber das E-Book, ab Gold einmal das Geschenk. Noch nicht erreicht mit Schloss und wie viele Bestellungen fehlen */
+function clubExtras(st) {
+  const ab = x => CLUB_STUFEN.find(s => s.extra === x);
+  const zu = s => `<p class="ce-zu">${ikon("i-schloss")}${st.anzahl >= s.ab ? "Kommt mit dem Versand deiner Bestellung" : `Ab ${s.name}, noch ${anzahlBestellungen(s.ab - st.anzahl)}`}</p>`;
+  const schloss = `<span class="cl-schloss">${ikon("i-schloss")}</span>`;
+  const g = st.geschenk || clubGeschenk();
+  const ebook = `<article class="ce-kachel${st.ebook ? "" : " zu"}"><div class="ce-bild"><div class="club-ebook"><img src="${BILD("wissen-radreise.webp")}" alt=""><p><small>E-Book von HiLo</small><b>${CLUB_EBOOK.titel}</b></p></div>${st.ebook ? "" : schloss}</div>
+    <div class="ce-text"><p class="oberzeile">Ab ${ab("ebook").name}</p><h3>Dein E-Book</h3><p>Alles aus dem Ratgeber in einem PDF: ${CLUB_EBOOK.kapitel.join(", ")}.</p>${st.ebook ? `<button type="button" class="knopf" data-club-ebook>${ikon("i-buch")}<span>E-Book herunterladen</span></button>` : zu(ab("ebook"))}</div></article>`;
+  const knopf = AUSWAHL.has("geschenk") ? `<p class="ce-drin">${ikon("i-haken")}In deiner Auswahl</p>` : `<button type="button" class="knopf" data-club-geschenk>${ikon("i-geschenk")}Gratis in die Auswahl</button>`;
+  const geschenk = `<article class="ce-kachel${st.geschenk ? "" : " zu"}"><div class="ce-bild"><img src="${g.bild}" alt="" width="150" height="150">${st.geschenk ? "" : schloss}</div>
+    <div class="ce-text"><p class="oberzeile">Ab ${ab("geschenk").name}, einmal</p><h3>Dein Geschenk</h3><p>${esc(g.name)}, ${esc(g.variante)}: gratis zu deiner nächsten Bestellung statt ${euro(g.preis)}.</p>${st.geschenk ? `${knopf}<p class="ce-klein">Code ${st.geschenk.code}, gilt bis ${clubDatum(st.geschenk.bis)}</p>` : zu(ab("geschenk"))}</div></article>`;
+  return `<div class="club-extras" data-club-extras>${ebook}${geschenk}</div>`;
+}
+/* Nach jeder Änderung der Auswahl: die Kachel „Dein Geschenk“ zeigt, ob es schon drin liegt */
+function clubExtrasNeu() {
+  const feld = $("[data-club-extras]");
+  if (feld && clubMitglied()) feld.outerHTML = clubExtras(clubStand());
+}
+/* Was jede Bestellung gebracht hat, neueste zuerst: was mit dem Versand kommt, der aktuelle Code, ersetzte Codes */
+function clubVerlauf(st) {
+  const zeile = e => {
+    const art = !e.b.sendung ? "kommt" : st.code && e.b.name === st.code.b.name ? "jetzt" : "alt";
+    const wann = art === "kommt" ? "kommt mit dem Versand" : art === "jetzt" ? `dein Code, gilt bis ${clubDatum(st.code.bis)}` : "Code ersetzt";
+    return `<li class="${art}">${clubSwatch(e.stufe.id)}<span><b>Bestellung ${e.b.name}</b><small>${tageBis(e.b.bestellt) === 0 ? "heute" : clubDatum(e.b.bestellt)}, ${e.nr}.\u00a0Bestellung</small></span><span class="cv-betrag"><b>${clubBringtKurz(e)}</b><small>${wann}</small></span></li>`;
+  };
+  return `<p class="leise">Jede Bestellung bringt einen Code für die nächste. Der neue ersetzt den alten.</p><ul class="club-verlauf">${st.eintraege.map(zeile).join("")}</ul>`;
+}
+/* So sieht die Kasse aus: Beispiel mit dem Allrounder 14, HILO10, deinem Code und ab Gold dem Geschenk */
 function clubKasse(st) {
-  const preis = PRODUKTE.rucksack14.varianten.navy[1], rabatt = rund2(preis * VORTEIL.prozent / 100), guthaben = Math.min(st.guthaben, rund2(preis - rabatt));
-  return `<p class="leise">Dein Guthaben gilt im ganzen Shop, nicht nur hier im Guide.</p>
-    <div class="club-kasse" role="img" aria-label="Beispiel: die Kasse auf hilosports.de mit ${euro(guthaben)} Guthaben">
+  const preis = PRODUKTE.rucksack14.varianten.navy[1], rabatt = rund2(preis * VORTEIL.prozent / 100), basis = rund2(preis - rabatt);
+  const code = st.code, abzug = code ? rund2(basis * code.stufe.prozent / 100) : 0, g = st.geschenk;
+  return `<p class="leise">Dein Code steckt schon in jedem Link zur Kasse hier im Guide.</p>
+    <div class="club-kasse" role="img" aria-label="Beispiel: die Kasse auf hilosports.de mit ${VORTEIL.code}${code ? ` und deinem Code ${code.text}` : ""}">
       <p class="kk-kopf">Kasse auf hilosports.de<span>Beispiel</span></p>
       <div class="kk-zeile"><span>Radrucksack Allrounder 14</span><span>${euro(preis)}</span></div>
+      ${g ? `<div class="kk-zeile"><span>${esc(g.name)}, dein Geschenk</span><span>gratis</span></div>` : ""}
       <div class="kk-zeile"><span>${VORTEIL.prozent}\u00a0% mit ${VORTEIL.code}</span><span>−${euro(rabatt)}</span></div>
-      <p class="kk-guthaben"><span class="kk-haken">${ikon("i-haken")}</span><span>Guthaben einsetzen</span><span>−${euro(guthaben)}</span></p>
-      <div class="kk-zeile gesamt"><span>Gesamt</span><span>${euro(rund2(preis - rabatt - guthaben))}</span></div>
+      ${code ? `<p class="kk-code"><span class="kk-haken">${ikon("i-haken")}</span><span>${prozentText(code.stufe.prozent)} mit ${code.text}</span><span>−${euro(abzug)}</span></p>` : ""}
+      <div class="kk-zeile gesamt"><span>Summe ohne Versand</span><span>${euro(rund2(basis - abzug))}</span></div>
     </div>
-    <ul class="club-einsetzen"><li>${ikon("i-haken")}<span>Melde dich in der Kasse an, dann steht dein Guthaben bei den Zahlarten.</span></li><li>${ikon("i-haken")}<span>Es gilt zusammen mit ${VORTEIL.code}.</span></li><li>${ikon("i-haken")}<span>Jedes Guthaben gilt 12 Monate.</span></li></ul>`;
+    <ul class="club-einsetzen"><li>${ikon("i-haken")}<span>Oder gib den Code in der Kasse bei „Rabattcode“ ein.</span></li><li>${ikon("i-haken")}<span>Er gilt zusammen mit ${VORTEIL.code}${g ? " und deinem Geschenk" : ""}.</span></li><li>${ikon("i-haken")}<span>Einmal einlösbar, nur für dich, ${CLUB_GUELTIG_TAGE} Tage lang.</span></li></ul>`;
 }
 function clubRegeln() {
+  const [blau, silber, gold] = CLUB_STUFEN;
   const r = [
-    ["i-paket", "Nach jeder Bestellung", `bekommst du ${CLUB_STUFEN[0].prozent} bis ${prozentText(CLUB_STUFEN.at(-1).prozent)} des Bestellwerts als Guthaben, je nach Stufe.`],
-    ["i-kalender", "Nach der Rückgabefrist", `Das Guthaben kommt, wenn die ${RUECKGABE_TAGE} Tage Rückgabe vorbei sind. Bis dahin siehst du es hier.`],
+    ["i-paket", "Nach jeder Bestellung", `kommt ein persönlicher Code für die nächste, sobald sie versendet ist: ${blau.prozent} bis ${prozentText(gold.prozent)}, je nach Stufe.`],
     ["i-stern", "Deine Stufe", "richtet sich nach der Zahl deiner Bestellungen. Bestellungen vor deiner Anmeldung zählen mit."],
-    ["i-korb", "Im ganzen Shop", "Angemeldet setzt du es in der Kasse auf hilosports.de ein, 12 Monate lang."]
+    ["i-geschenk", "Extras", `Ab der ${silber.ab}.\u00a0Bestellung das E-Book, ab der ${gold.ab}. einmal ein Geschenk.`],
+    ["i-uhr", `${CLUB_GUELTIG_TAGE} Tage`, "gilt jeder Code, einmal und nur für dich. Der neue ersetzt den alten. Du findest ihn in deiner Mail und hier im Guide."]
   ];
   return `<ul class="club-regeln">${r.map(([i, t, x]) => `<li><span class="erinnern-ikon">${ikon(i)}</span><b>${t}</b><p>${x}</p></li>`).join("")}</ul>`;
 }
-const CLUB_NOTIZ = `<p class="demo-notiz">Test-Hub, Upgrade „HiLo Club“: Name, Stufen, Prozente und Beträge sind Beispiele. Im Shop ist das Guthaben Shopifys eigenes Guthaben im Kundenkonto von HiLo und in der Kasse einsetzbar, auch ohne den Guide. Gutgeschrieben wird automatisch über Shopify Flow, nur für Kunden, die sich schon einmal angemeldet haben. Die Stufe kommt aus der Zahl der Bestellungen. Im Paket „Hub“ ohne Upgrade gibt es nichts davon.</p>`;
-/* Kopfzeilen und Seitenleiste: abgemeldet „HiLo Club“, angemeldet Stufe und Guthaben */
+const CLUB_NOTIZ = `<p class="demo-notiz">Test-Hub, Upgrade „HiLo Club“: Prozente, Laufzeit, E-Book und Geschenk sind Beispiele, die Codes erfunden. Im Shop legt Shopify Flow jeden Code beim Versand an (nur für diese Kundin, einmal, ${CLUB_GUELTIG_TAGE} Tage) und meldet ihn an Klaviyo, das ihn per Mail schickt; der Guide zeigt denselben Code aus dem Kundenkonto. <button type="button" class="inline-link" data-club-mails>So sehen die Mails aus</button>. Im Paket „Hub“ ohne Upgrade gibt es nichts davon.</p>`;
+/* Kopfzeilen und Seitenleiste: abgemeldet „HiLo Club“, angemeldet Stufe und Wert des Codes */
 function clubKopfSetzen() {
-  const st = clubMitglied() ? clubStand() : null;
+  const st = clubMitglied() ? clubStand() : null, wert = st && st.code ? `−${prozentText(st.code.stufe.prozent)}` : "";
   $$("[data-club-kopf]").forEach(a => {
-    a.innerHTML = st ? `${clubSwatch(st.stufe.id)}<span>${st.stufe.name}</span><small>${euro(st.guthaben)}</small>` : `${clubSwatch("alle")}<span>HiLo Club</span>`;
-    a.setAttribute("aria-label", st ? `HiLo Club: Stufe ${st.stufe.name}, ${euro(st.guthaben)} Guthaben` : "HiLo Club");
+    a.innerHTML = st ? `${clubSwatch(st.stufe.id)}<span>${st.stufe.name}</span>${wert ? `<small>${wert}</small>` : ""}` : `${clubSwatch("alle")}<span>HiLo Club</span>`;
+    a.setAttribute("aria-label", st ? `HiLo Club: Stufe ${st.stufe.name}${wert ? `, ${wert} auf die nächste Bestellung` : ""}` : "HiLo Club");
   });
-  $$("[data-club-leiste]").forEach(a => { a.innerHTML = st ? `${clubSwatch(st.stufe.id)}HiLo Club<span class="cl-wert">${euro(st.guthaben)}</span>` : `${clubSwatch("alle")}HiLo Club`; });
+  $$("[data-club-leiste]").forEach(a => { a.innerHTML = st ? `${clubSwatch(st.stufe.id)}HiLo Club${wert ? `<span class="cl-wert">${wert}</span>` : ""}` : `${clubSwatch("alle")}HiLo Club`; });
 }
-/* Startseite: abgemeldet die drei Stufen als Fächer und der Weg zur Anmeldung, angemeldet die eigene Karte und der Weg zur nächsten Stufe */
+const clubWerben = () => `Im HiLo Club bekommst du nach jeder Bestellung einen persönlichen Code für die nächste, dazu ab der ${CLUB_STUFEN[1].ab}.\u00a0Bestellung ein E-Book und ab der ${CLUB_STUFEN[2].ab}. ein Geschenk.`;
+/* Startseite: abgemeldet die drei Stufen als Fächer und der Weg zur Anmeldung, angemeldet die eigene Karte, der Code und der Weg zur nächsten Stufe */
 function clubBandZeigen() {
   if (!CLUB_AN) return;
   const band = $("[data-club-band]");
   if (!clubMitglied()) {
-    band.innerHTML = `<div class="cb-raster start-breite"><div class="cb-text"><p class="oberzeile">HiLo Club</p><h2 id="club-band-titel">Guthaben bei jeder Bestellung</h2>
-      <p>Im HiLo Club bekommst du nach jeder Bestellung bis zu ${prozentText(CLUB_STUFEN.at(-1).prozent)} des Bestellwerts als Guthaben, einsetzbar im ganzen Shop. Nur für angemeldete HiLo-Kunden, deine bisherigen Bestellungen zählen schon für deine Stufe.</p>
+    band.innerHTML = `<div class="cb-raster start-breite"><div class="cb-text"><p class="oberzeile">HiLo Club</p><h2 id="club-band-titel">Mit jeder Bestellung mehr Vorteile</h2>
+      <p>${clubWerben()} Nur für angemeldete HiLo-Kunden, deine bisherigen Bestellungen zählen schon für deine Stufe.</p>
       ${clubStufenKurz()}<div class="knopf-reihe"><a class="knopf" href="#club">Anmelden und mitmachen</a></div></div>
       <div class="club-faecher" aria-hidden="true">${CLUB_STUFEN.map(s => clubKarte(s)).join("")}</div></div>`;
     return;
   }
   const st = clubStand(), name = clubVorname();
-  band.innerHTML = `<div class="cb-raster start-breite"><div class="cb-text"><p class="oberzeile">HiLo Club</p><h2 id="club-band-titel">${clubTitel(st, name)}</h2><p>${clubSatz(st)}</p>${clubWeg(st)}<div class="knopf-reihe"><a class="knopf" href="#club">Zu deinem Club</a></div></div>
-    <div class="cb-karte">${clubKarte(st.stufe, { kunde: { name, seit: st.seit, guthaben: st.guthaben } })}</div></div>`;
+  band.innerHTML = `<div class="cb-raster start-breite"><div class="cb-text"><p class="oberzeile">HiLo Club</p><h2 id="club-band-titel">${clubTitel(st, name)}</h2><p>${clubSatz(st)}</p>${st.code ? clubCodeBox(st.code) : ""}${clubWeg(st)}<div class="knopf-reihe"><a class="knopf" href="#club">Zu deinem Club</a></div></div>
+    <div class="cb-karte">${clubKarte(st.stufe, { kunde: { name, seit: st.seit, code: st.code } })}</div></div>`;
 }
 /* Anmeldung auf der Club-Seite. Wer über den Link von Klaviyo schon erkannt ist, bestätigt nur einmal die eingetragene Mail */
 function clubAnmeldung(ziel) {
   anmeldenBauen(ziel, KONTO
-    ? { titel: "Bestätige einmal deine E-Mail", text: "Dann siehst du deine Stufe und dein Guthaben. Danach bleibst du angemeldet.", mail: KONTO.mail, fertig: clubAktualisieren }
+    ? { titel: "Bestätige einmal deine E-Mail", text: "Dann siehst du deine Stufe und deinen Code. Danach bleibst du angemeldet.", mail: KONTO.mail, fertig: clubAktualisieren }
     : { titel: "Mitglied werden", text: "Melde dich mit der E-Mail deiner Bestellung an. Deine bisherigen Bestellungen zählen schon für deine Stufe.", fertig: clubAktualisieren });
 }
 /* Die Club-Seite: ohne Upgrade ein Hinweis für die Demo, abgemeldet die Stufen mit Anmeldung, angemeldet alles zur eigenen Karte */
@@ -4764,61 +4883,138 @@ function clubZeigen() {
   }
   const regeln = `<section class="frei-mitte club-abschnitt" aria-labelledby="club-regeln-titel"><h2 id="club-regeln-titel">So funktioniert der HiLo Club</h2>${clubRegeln()}</section>`;
   if (!clubMitglied()) {
-    feld.innerHTML = `<section class="club-held"><div class="frei-mitte ch-raster"><div class="ch-text"><p class="oberzeile">HiLo Club</p><h1 id="club-titel">Guthaben bei jeder Bestellung</h1>
-      <p>Melde dich einmal an. Ab dann bekommst du nach jeder Bestellung bis zu ${prozentText(CLUB_STUFEN.at(-1).prozent)} des Bestellwerts als Guthaben, einsetzbar im ganzen Shop.</p>${clubStufenKurz()}</div>
+    feld.innerHTML = `<section class="club-held"><div class="frei-mitte ch-raster"><div class="ch-text"><p class="oberzeile">HiLo Club</p><h1 id="club-titel">Mit jeder Bestellung mehr Vorteile</h1>
+      <p>Melde dich einmal an. ${clubWerben()}</p>${clubStufenKurz()}</div>
       <div class="club-faecher" aria-hidden="true">${CLUB_STUFEN.map(s => clubKarte(s)).join("")}</div></div></section>
       <div class="frei-mitte club-abschnitt"><section class="konto-karte" data-club-anmelden aria-label="Anmelden"></section></div>${regeln}<div class="frei-mitte">${CLUB_NOTIZ}</div>`;
     clubAnmeldung($("[data-club-anmelden]", feld));
     return;
   }
   const st = clubStand(), name = clubVorname();
-  const satz = st.naechste ? `Du bekommst ${prozentText(st.stufe.prozent)} jeder Bestellung als Guthaben. Noch ${anzahlBestellungen(st.fehlen)} bis ${st.naechste.name}, dann sind es ${prozentText(st.naechste.prozent)}.` : `Du bekommst ${prozentText(st.stufe.prozent)} jeder Bestellung als Guthaben, die höchste Stufe im Club.`;
-  feld.innerHTML = `<section class="club-held"><div class="frei-mitte ch-raster"><div class="ch-text"><p class="oberzeile">HiLo Club</p><h1 id="club-titel">${clubTitel(st, name)}</h1><p>${satz}</p>
-      <div class="ch-werte"><p class="ch-wert"><b>${euro(st.guthaben)}</b><span>Guthaben, jetzt in der Kasse einsetzbar</span></p>${st.unterwegs ? `<p class="ch-wert"><b>+${euro(st.unterwegs)}</b><span>kommen dazu, sobald die Rückgabefrist vorbei ist</span></p>` : ""}</div>
-      ${st.bald ? `<p class="ch-hinweis">${ikon("i-uhr")}${euro(st.bald.wert)} davon gelten noch bis ${clubDatum(st.bald.bis)}.</p>` : ""}
-      <div class="knopf-reihe"><a class="knopf hell" href="${SHOP}" target="_blank" rel="noopener">Im Shop einsetzen${ikon("i-extern")}</a></div></div>
-      <div class="ch-karte">${clubKarte(st.stufe, { klasse: "glanz", kunde: { name, seit: st.seit, guthaben: st.guthaben } })}</div></div></section>
-    <section class="frei-mitte club-abschnitt" aria-labelledby="club-stufen-titel"><h2 id="club-stufen-titel">Deine Stufe</h2><p class="leise">Deine Stufe richtet sich nach der Zahl deiner Bestellungen. Je höher die Stufe, desto mehr Guthaben bekommst du.</p>${clubLeiter(st)}${clubWeg(st)}</section>
-    <div class="frei-mitte club-abschnitt club-zwei"><section class="block" aria-labelledby="club-verlauf-titel"><h2 id="club-verlauf-titel">Dein Guthaben</h2>${clubVerlauf(st)}</section><section class="block" aria-labelledby="club-einsetzen-titel"><h2 id="club-einsetzen-titel">So setzt du es ein</h2>${clubKasse(st)}</section></div>
+  const kommt = st.kommt ? `<p class="ch-hinweis">${ikon("i-paket")}Mit dem Versand von ${st.kommt.b.name} kommt dein nächster Code: ${clubBringt(st.kommt)}.</p>` : "";
+  const einloesen = st.code ? `<div class="knopf-reihe"><a class="knopf hell" href="${esc(`${SHOP}/discount/${st.code.text}?redirect=/`)}" target="_blank" rel="noopener">Im Shop einlösen${ikon("i-extern")}</a></div>` : "";
+  feld.innerHTML = `<section class="club-held"><div class="frei-mitte ch-raster"><div class="ch-text"><p class="oberzeile">HiLo Club</p><h1 id="club-titel">${clubTitel(st, name)}</h1><p>${clubSatz(st)}</p>
+      ${st.code ? clubCodeBox(st.code) : ""}${kommt}${einloesen}</div>
+      <div class="ch-karte">${clubKarte(st.stufe, { klasse: "glanz", kunde: { name, seit: st.seit, code: st.code } })}</div></div></section>
+    <section class="frei-mitte club-abschnitt" aria-labelledby="club-stufen-titel"><h2 id="club-stufen-titel">Deine Stufe</h2><p class="leise">Deine Stufe richtet sich nach der Zahl deiner Bestellungen. Je höher die Stufe, desto mehr bringt dein nächster Code.</p>${clubLeiter(st)}${clubWeg(st)}</section>
+    <section class="frei-mitte club-abschnitt" aria-labelledby="club-extras-titel"><h2 id="club-extras-titel">Deine Extras</h2>${clubExtras(st)}</section>
+    <div class="frei-mitte club-abschnitt club-zwei"><section class="block" aria-labelledby="club-verlauf-titel"><h2 id="club-verlauf-titel">Deine Codes</h2>${clubVerlauf(st)}</section><section class="block" aria-labelledby="club-einsetzen-titel"><h2 id="club-einsetzen-titel">So löst du ihn ein</h2>${clubKasse(st)}</section></div>
     ${regeln}<div class="frei-mitte"><p class="club-konto">Angemeldet als <b>${esc(KONTO.mail)}</b>. <button type="button" class="inline-link" data-abmelden>Abmelden</button></p>${CLUB_NOTIZ}</div>`;
 }
-/* An jeder Bestellung in „Meine Bestellungen“: was sie an Guthaben bringt und wann */
+/* An jeder Bestellung in „Meine Bestellungen“: welchen Code sie gebracht hat oder mit dem Versand bringt */
 function clubBestellZeile(b) {
   if (!clubMitglied()) return "";
-  const e = clubStand().eintraege.find(x => x.b.name === b.name);
-  return e ? `<a class="bestell-club" href="#club">${clubSwatch(e.stufe.id)}<span><b>+${euro(e.wert)} Guthaben</b> im HiLo Club, ${clubWann(e)}</span></a>` : "";
+  const st = clubStand(), e = st.eintraege.find(x => x.b.name === b.name);
+  if (!e) return "";
+  const text = !b.sendung ? `Mit dem Versand kommt dein Code: <b>${clubBringt(e)}</b>` : st.code && st.code.b.name === b.name ? `Dein Code <b>${st.code.text}</b>: ${clubBringt(e)}` : `Brachte dir <b>${clubBringt(e)}</b>`;
+  return `<a class="bestell-club" href="#club">${clubSwatch(e.stufe.id)}<span>${text}</span></a>`;
 }
 function clubSummenZeile(b) {
   if (!clubMitglied()) return "";
   const e = clubStand().eintraege.find(x => x.b.name === b.name);
-  return e ? `<div class="club-zeile"><dt>${clubSwatch(e.stufe.id)}HiLo Club, ${prozentText(e.stufe.prozent)} als Guthaben</dt><dd class="zahl">+${euro(e.wert)}</dd></div>` : "";
+  return e ? `<div class="club-zeile"><dt>${clubSwatch(e.stufe.id)}HiLo Club, ${b.sendung ? "Code" : "Code mit dem Versand"} für die nächste Bestellung</dt><dd class="zahl">−${prozentText(e.stufe.prozent)}</dd></div>` : "";
 }
-/* In „Deine Auswahl“: was diese Bestellung an Guthaben bringt, mit der Stufe, die mit ihr gilt (die 6. Bestellung ist schon Gold) */
-function clubAuswahl(betrag) {
-  const feld = $("#auswahl-club");
-  feld.hidden = !clubMitglied();
-  if (feld.hidden) return;
-  const st = clubStand(), stufe = clubStufe(st.anzahl + 1);
-  feld.innerHTML = `${clubSwatch(stufe.id)}+${euro(rund2(betrag * stufe.prozent / 100))} Guthaben${stufe !== st.stufe ? `, du wirst ${stufe.name}` : ""}`;
+/* In „Deine Auswahl“: dein Code zieht vom Betrag nach HILO10 ab und steckt im Link zur Kasse; dazu, ob du mit dieser Bestellung aufsteigst */
+function clubAuswahl(mit) {
+  const feld = $("#auswahl-club"), st = clubMitglied() ? clubStand() : null;
+  const neu = st ? clubStufe(st.anzahl + 1) : null;
+  const teile = st ? [st.code ? `−${prozentText(st.code.stufe.prozent)} mit ${st.code.text}` : "", neu !== st.stufe ? `du wirst ${neu.name}` : ""].filter(Boolean) : [];
+  feld.hidden = !teile.length;
+  if (st && teile.length) feld.innerHTML = `${clubSwatch((neu !== st.stufe ? neu : st.stufe).id)}${teile.join(", ")}`;
+  return st && st.code ? rund2(mit * st.code.stufe.prozent / 100) : 0;
 }
-/* Nach An- und Abmelden (über kontoSetzen und kontoAbmelden) alles mit dem neuen Stand */
+/* Codes für den Link zur Kasse: dein Code und, liegt es in der Auswahl, der Code für das Geschenk */
+function clubCodes(posten) {
+  if (!clubMitglied()) return [];
+  const st = clubStand();
+  return [st.code && st.code.text, st.geschenk && posten.some(p => p.geschenk) && st.geschenk.code].filter(Boolean);
+}
+function clubGeschenkHinzu() {
+  const st = clubMitglied() ? clubStand() : null;
+  if (!st || !st.geschenk) return;
+  const g = st.geschenk;
+  AUSWAHL.set("geschenk", { id: "geschenk", vid: g.vid, name: `Geschenk: ${g.name}`, variante: g.variante, menge: 1, preis: 0, bild: g.bild, geschenk: true });
+  auswahlZeigen();
+}
+/* Mail-Vorschau, nur im Test-Hub (Demo-Leiste „Club: Mails ansehen“ und der Hinweis auf der Club-Seite): die Mail zu jeder Stufe mit
+   demselben Code wie im Guide. Im Shop schickt Klaviyo sie, sobald Shopify Flow den Code meldet (Ereignis „Club Code“) */
+function clubMailHtml(s) {
+  /* Die Mail zur eigenen Stufe zeigt genau den Code aus dem Guide, auch mit demselben Datum */
+  const st = clubMitglied() ? clubStand() : null, eigen = st && st.code && st.code.stufe === s;
+  const name = clubVorname(), code = clubCode(`CLUB${s.prozent}`, clubMail()), geschenkCode = clubCode("GESCHENK", clubMail()), bis = eigen ? st.code.bis : plusTage(heute(), CLUB_GUELTIG_TAGE);
+  const naechste = CLUB_STUFEN[CLUB_STUFEN.indexOf(s) + 1] || null, g = clubGeschenk();
+  const [titel, bild, alt] = {
+    blau: [`Danke für deine Bestellung! Hier sind ${prozentText(s.prozent)} für die nächste`, "stimmung-touren.webp", "Frau auf dem E-Bike auf einer Landstraße"],
+    silber: [`Du bist jetzt Silber: ${prozentText(s.prozent)} und dein E-Book`, "wissen-radreise.webp", "Radtour planen"],
+    gold: [`Willkommen in Gold: ${prozentText(s.prozent)} und ein Geschenk für dich`, "stimmung-komfort.webp", "Radfahrer im Grünen"]
+  }[s.id];
+  const punkte = liste => `<ul class="mv-punkte">${liste.map(([i, kern, text]) => `<li><span class="mv-p-ikon">${ikon(i)}</span><span><b>${kern}</b>${text ? ` ${text}` : ""}</span></li>`).join("")}</ul>`;
+  const weiter = naechste ? `<p class="mv-klein">Noch 1 Bestellung bis ${naechste.name}: ${clubVorteil(naechste)}.</p>` : "";
+  const block = s.extra === "ebook"
+    ? `<section class="mv-block"><h4>Dein E-Book ist da</h4><p>${CLUB_EBOOK.titel}: alles aus HiLos Ratgeber in einem PDF.</p>${punkte(CLUB_EBOOK.kapitel.map((k, i) => [["i-regler", "i-schild", "i-route", "i-werkzeug"][i], k, ""]))}<p class="mv-mitte"><a class="mv-link" href="#club" data-dialog-zu>E-Book herunterladen</a></p>${weiter}</section>`
+    : s.extra === "geschenk"
+      ? `<section class="mv-block"><h4>Dein Geschenk wartet</h4><div class="mv-produktzeile"><img src="${g.bild}" alt="" width="96" height="96"><div><b class="mv-name">${esc(g.name)}</b><p class="mv-grund">${esc(g.variante)}, gratis statt ${euro(g.preis)}</p></div></div><p>Dein Code fürs Geschenk: <b>${geschenkCode}</b>. Einmal, zusammen mit deiner nächsten Bestellung.</p><p class="mv-mitte"><a class="mv-link" href="${esc(`${SHOP}/cart/${g.vid}:1?discount=${geschenkCode}`)}" target="_blank" rel="noopener">Geschenk in den Warenkorb</a></p></section>`
+      : `<section class="mv-block"><h4>So geht es weiter im HiLo Club</h4>${punkte(CLUB_STUFEN.slice(1).map(x => [x.extra === "ebook" ? "i-buch" : "i-geschenk", `${x.name}, ab der ${x.ab}.\u00a0Bestellung:`, clubVorteil(x)]))}</section>`;
+  return `<div class="mv-kopf"><img src="${BILD("logo.webp")}" alt="HiLo sports" width="86" height="55"><span>HiLo Club</span></div>
+    <h3 class="mv-headline">${titel}</h3>
+    <img class="mv-bild" src="${BILD(bild)}" alt="${alt}" width="1000" height="750">
+    <div class="mv-text">
+      <p class="mv-copy">Hallo${name ? ` ${esc(name)}` : ""}, deine Bestellung ist unterwegs. Als Mitglied im HiLo Club bekommst du dafür ${prozentText(s.prozent)} auf deine nächste Bestellung, mit deinem persönlichen Code:</p>
+      <div class="mv-code"><small>Dein Code</small><b>${code}</b><span>−${prozentText(s.prozent)} auf deine nächste Bestellung</span><small>Gilt bis ${clubDatum(bis)}, einmal und nur für dich, zusammen mit ${VORTEIL.code}</small></div>
+      <p class="mv-mitte"><a class="mv-knopf navy" href="#club" data-dialog-zu>Deinen Club im HiLo Guide ansehen</a></p>
+      ${block}
+    </div>
+    <div class="mv-fuss"><p class="mv-claim">Von Radfahrern für Radfahrer</p><p>Du bekommst diese Mail als Mitglied im HiLo Club. <span>Abmelden</span></p></div>`;
+}
+function clubMailZeigen(i) {
+  const d = $("#club-mail-dialog"), s = CLUB_STUFEN[i], name = clubVorname();
+  const betreff = { blau: `Danke${name ? `, ${name}` : ""}! ${prozentText(s.prozent)} auf deine nächste Bestellung`, silber: `${name ? `${name}, du` : "Du"} bist jetzt Silber im HiLo Club`, gold: `${name ? `${name}, willkommen` : "Willkommen"} in Gold: dein Geschenk wartet` }[s.id];
+  const vorschau = { blau: "Dein persönlicher Code für die nächste Bestellung, nur für dich.", silber: "10 % auf die nächste Bestellung und dein E-Book für die nächste Reise.", gold: "20 % auf die nächste Bestellung und ein Geschenk dazu." }[s.id];
+  $("[data-club-mv-reiter]", d).innerHTML = CLUB_STUFEN.map((x, j) => `<button type="button" data-club-mv-nr="${j}" aria-pressed="${j === i}"><b>Mail ${j + 1}</b><span>${x.name}</span></button>`).join("");
+  $("[data-club-mv-inhalt]", d).innerHTML = `
+    <dl class="mv-meta"><dt>Wann</dt><dd>Sobald die ${s.ab}.\u00a0Bestellung versendet ist${s.id === "gold" ? ", danach mit jeder weiteren Bestellung ein neuer Code mit 20\u00a0%" : ""}</dd><dt>Auslöser</dt><dd>Shopify Flow legt den Code an und meldet ihn an Klaviyo (Ereignis „Club Code“)</dd><dt>Von</dt><dd>Rebekka und Sebastian von HiLo sports</dd><dt>Betreff</dt><dd class="mv-betreff">${esc(betreff)}</dd><dt>Vorschau</dt><dd>${esc(vorschau)}</dd></dl>
+    <div class="mv-buehne"><article class="mv-mail" aria-label="Mail ${i + 1}: ${esc(betreff)}">${clubMailHtml(s)}</article></div>
+    <p class="demo-notiz">Test-Hub: So kämen die Mails aus Klaviyo. Der Code ist derselbe wie im Guide, weil Shopify Flow ihn einmal anlegt und an beide gibt. Verschickt wird nichts.</p>`;
+}
+function clubMailsOeffnen() {
+  const d = $("#club-mail-dialog"), st = clubMitglied() ? clubStand() : null;
+  clubMailZeigen(st && st.code ? CLUB_STUFEN.indexOf(st.code.stufe) : 0);
+  d.showModal();
+  d.scrollTop = 0;
+}
+/* Nach An- und Abmelden (über kontoSetzen und kontoAbmelden) alles mit dem neuen Stand; abgemeldet fällt das Geschenk aus der Auswahl */
 function clubAktualisieren() {
   if (aktiveSeite().id === "club") clubZeigen();
   if (!CLUB_AN) return;
+  if (!clubMitglied()) AUSWAHL.delete("geschenk");
   clubKopfSetzen();
   clubBandZeigen();
   if (aktiveSeite().id === "bestellungen") bestellungenZeigen();
   auswahlZeigen();
 }
-/* Nur mit dem Upgrade: Einstiege in den Kopfzeilen (vor „Meine Bestellungen“), in der Seitenleiste beider Guides und das Band auf der Startseite */
+/* Nur mit dem Upgrade: Einstiege in den Kopfzeilen (vor „Meine Bestellungen“), in der Seitenleiste beider Guides, das Band auf der
+   Startseite, die Gruppe „Club“ in der Demo-Leiste und die Knöpfe für Code, E-Book, Geschenk und Mails */
 function clubBauen() {
   if (!CLUB_AN) return;
   /* In jeder Kopfzeile vor „Meine Bestellungen“, auf der Seite der Bestellungen vor WhatsApp; auf der Club-Seite selbst nicht */
   $$(".start-kopf, .topleiste").forEach(kopf => { if (!kopf.closest("#club")) ($(".bestell-kopf", kopf) || $(".wa-kopf", kopf))?.insertAdjacentHTML("beforebegin", `<a class="club-kopf" href="#club" data-club-kopf></a>`); });
   $$(".konto-link").forEach(a => a.insertAdjacentHTML("afterend", `<a class="nav-punkt club-link" href="#club" data-club-leiste></a>`));
   $("[data-club-band]").hidden = false;
+  $("[data-demo-club-gruppe]").hidden = false;
   clubKopfSetzen();
   clubBandZeigen();
+  document.addEventListener("click", async e => {
+    const kopieren = e.target.closest("[data-club-kopieren]"), ebook = e.target.closest("[data-club-ebook]"), reiter = e.target.closest("[data-club-mv-nr]");
+    if (e.target.closest("[data-club-geschenk]")) clubGeschenkHinzu();
+    else if (e.target.closest("[data-club-mails]")) clubMailsOeffnen();
+    else if (reiter) { clubMailZeigen(Number(reiter.dataset.clubMvNr)); $("#club-mail-dialog").scrollTop = 0; $(`[data-club-mv-nr="${reiter.dataset.clubMvNr}"]`).focus(); }
+    else if (ebook) { ebook.disabled = true; $("span", ebook).textContent = "Im Shop lädt hier das PDF"; }
+    else if (kopieren) {
+      try { await navigator.clipboard.writeText(kopieren.dataset.clubKopieren); } catch { /* ohne Zwischenablage bleibt der Code zum Abtippen */ }
+      $("span", kopieren).textContent = "Kopiert";
+      setTimeout(() => { if (kopieren.isConnected) $("span", kopieren).textContent = "Kopieren"; }, 2000);
+    }
+  });
 }
 
 /* ---------- Demo-Leiste: setzt nur die Werte im Link und lädt neu ---------- */
@@ -4828,9 +5024,11 @@ function demoBauen() {
   druecken("data-demo-farbe", ZUSTAND.farbe);
   druecken("data-demo-name", ZUSTAND.name);
   druecken("data-demo-club", CLUB_AN ? "1" : "");
+  druecken("data-demo-stufe", CLUB_DEMO_STUFE);
   $(".demo-leiste").addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b || "demoPlanMails" in b.dataset) return; /* die Mail-Vorschau öffnet reiseSeiteBauen */
+    if ("demoClubMails" in b.dataset) { clubMailsOeffnen(); return; }
     if ("demoMail" in b.dataset) {
       /* Wie der Klick in Mail 1 („Danke! Dein Guide zu deinem Set“, Ziel Überblick): vorher abgemeldet, im Link Farbe, Vorname und _kx */
       kontoAbmelden();
@@ -4843,6 +5041,7 @@ function demoBauen() {
     if ("demoFarbe" in b.dataset) setze("farbe", b.dataset.demoFarbe);
     if ("demoName" in b.dataset) setze("name", b.dataset.demoName);
     if ("demoClub" in b.dataset) setze("club", b.dataset.demoClub);
+    if ("demoStufe" in b.dataset) setze("stufe", b.dataset.demoStufe);
     const q = p.toString();
     location.replace(`${location.pathname}${q ? "?" + q : ""}${location.hash}`);
   });
@@ -4877,7 +5076,7 @@ $("#auswahl-anzahl").addEventListener("click", e => {
 $("#auswahl-liste").addEventListener("click", e => {
   const b = e.target.closest("[data-weg]");
   if (!b) return;
-  AUSWAHL.delete(Number(b.dataset.weg));
+  AUSWAHL.delete(AUSWAHL.has(b.dataset.weg) ? b.dataset.weg : Number(b.dataset.weg)); /* das Geschenk aus dem Club hat den Schlüssel „geschenk“ */
   auswahlZeigen();
   boxenZeichnen();
 });
