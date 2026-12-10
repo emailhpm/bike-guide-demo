@@ -4988,12 +4988,13 @@ function zurueckSetzen(seite) {
    rabatt auf nächste order danach bitte nur 5% folge Rabatt aber dauerhaft“.
    Im Shop [Vorschlag]: Shopify Flow legt beim Versand jeder Bestellung den Code an: bis zum Gipfel den der Stufe (nur für diese Kundin,
    einmal, 90 Tage), mit dem Versand der Bestellung danach den Code mit 5 %, der dauerhaft gilt (nur für diese Kundin, ohne Ablauf), beide
-   zusammen mit HILO10 einlösbar. Er speichert den Code am Kundenkonto (Metafeld, im Hub per Liquid) und meldet ihn an Klaviyo, das ihn
-   per Mail schickt. So stehen in Mail und Hub derselbe Code. Der neue Code ersetzt den alten. Prozente, Laufzeit, E-Book und Geschenk
+   zusammen mit HILO10 einlösbar. Die Stufe zählt dort die versendeten Bestellungen der Kundin („Get order data“), nicht numberOfOrders,
+   das auch noch nicht versendete zählt. Flow speichert den Code am Kundenkonto (Metafeld, im Hub per Liquid) und meldet ihn an Klaviyo,
+   das ihn per Mail schickt. So stehen in Mail und Hub derselbe Code. Der neue Code ersetzt den alten. Prozente, Laufzeit, E-Book und Geschenk
    sind Beispiele ---------- */
 const CLUB_AN = PARAM.get("club") === "1";
 /* Demo-Leiste „Club“: Tal zeigt die Beispiel-Kundin mit 1 versendeten Bestellung, Pass mit 2, Gipfel mit 3 (Code mit 20 %), „Gipfel,
-   danach“ mit allen 5 (Code mit 5 %, der dauerhaft gilt) */
+   danach“ mit allen 5 (4 versendet, Code mit 5 %, der dauerhaft gilt; die Warntafel zählt erst mit ihrem Versand) */
 const CLUB_DEMO_STUFE = ["1", "2", "3"].includes(PARAM.get("stufe")) ? PARAM.get("stufe") : "";
 /* titel, zum, seit: wie die Stufe im Satz heißt („Lena, du bist am Gipfel“, „noch 1 Bestellung bis zum Gipfel“, „Am Gipfel, einmal“) */
 const CLUB_STUFEN = [
@@ -5026,6 +5027,8 @@ const clubDauerDa = e => e.nr >= CLUB_DAUER_AB;
 const clubBringtKurz = e => (clubDauerDa(e) ? `${prozentText(CLUB_GIPFEL.dauer)} dauerhaft` : `${prozentText(e.stufe.prozent)}${clubExtraDa(e) ? clubPlus(e.stufe) : ""}`);
 const clubBringt = e => (clubDauerDa(e) ? `dauerhaft ${prozentText(CLUB_GIPFEL.dauer)} auf jede Bestellung` : `${prozentText(e.stufe.prozent)} auf die nächste Bestellung${clubExtraDa(e) === "ebook" ? " und das E-Book" : clubExtraDa(e) === "geschenk" ? " und ein Geschenk" : ""}`);
 const anzahlBestellungen = n => (n === 1 ? "1 Bestellung" : `${n} Bestellungen`);
+/* Wie viele Bestellungen bis zur Stufe s noch fehlen: Die noch nicht versendeten zählen hier schon mit, ihr Versand bringt die Stufe */
+const clubNoch = (st, s) => Math.max(0, s.ab - st.anzahl - st.offen);
 const monatJahr = d => d.toLocaleDateString("de-DE", { month: "long", year: "numeric" });
 const clubDatum = d => (d.getFullYear() === heute().getFullYear() ? d.toLocaleDateString("de-DE", { day: "numeric", month: "long" }) : datumMitJahr(d));
 const clubSwatch = id => `<span class="club-swatch ${id}" aria-hidden="true"></span>`;
@@ -5063,14 +5066,19 @@ function kundeVorname() {
   const teil = clubMail().split("@")[0].split(/[._+\-\d]/)[0];
   return teil ? teil[0].toUpperCase() + teil.slice(1).toLowerCase() : "";
 }
-/* Stand der Kundin aus ihren Bestellungen (neueste zuerst). Die Stufe zählt alle Bestellungen. Bis zum Gipfel brachte jede versendete
-   Bestellung den Code der Stufe, die mit ihr galt, die zuletzt versendete den aktuellen; ist die Bestellung nach dem Gipfel versendet,
-   gilt der Code mit 5 % dauerhaft. E-Book und Geschenk kamen mit der Bestellung, die Pass und Gipfel erreichte; das Geschenk gilt
-   90 Tage. Im Test-Hub aus den Beispiel-Bestellungen, das Geschenk ist noch nicht eingelöst */
+/* Stand der Kundin aus ihren Bestellungen (neueste zuerst). Für die Stufe zählen nur versendete Bestellungen (Niklas am 10.12.: „ja bitte
+   nur fix versendete Bestellungen zählen“), in der Reihenfolge ihres Versands, so wie Shopify Flow sie beim Versand zählt; noch nicht
+   versendete (offen) bekommen die Nummern danach und bringen ihren Code erst mit dem Versand. Bis zum Gipfel brachte jede versendete
+   Bestellung den Code ihrer Stufe, die zuletzt versendete den aktuellen; ist die Bestellung nach dem Gipfel versendet, gilt der Code mit
+   5 % dauerhaft. E-Book und Geschenk kamen mit der Bestellung, die Pass und Gipfel erreichte; das Geschenk gilt 90 Tage. Im Test-Hub aus
+   den Beispiel-Bestellungen, das Geschenk ist noch nicht eingelöst */
 function clubStand() {
-  const liste = beispielBestellungen(), anzahl = liste.length, mail = clubMail();
-  const eintraege = liste.map((b, i) => ({ b, nr: anzahl - i, stufe: clubStufe(anzahl - i) }));
-  const zuletzt = eintraege.find(e => e.b.sendung) || null, dauerVon = eintraege.filter(e => e.b.sendung && clubDauerDa(e)).at(-1) || null;
+  const liste = beispielBestellungen(), mail = clubMail();
+  const versendet = liste.filter(b => b.sendung).sort((x, y) => x.sendung.versendet - y.sendung.versendet || x.bestellt - y.bestellt);
+  const reihe = [...versendet, ...liste.filter(b => !b.sendung).reverse()], anzahl = versendet.length, offen = reihe.length - anzahl;
+  const eintraege = liste.map(b => { const nr = reihe.indexOf(b) + 1; return { b, nr, stufe: clubStufe(nr) }; });
+  const nummer = n => eintraege.find(e => e.nr === n) || null;
+  const zuletzt = nummer(anzahl), dauerVon = anzahl >= CLUB_DAUER_AB ? nummer(CLUB_DAUER_AB) : null;
   const stufe = clubStufe(anzahl), naechste = CLUB_STUFEN[CLUB_STUFEN.indexOf(stufe) + 1] || null;
   const mit = extra => eintraege.find(e => e.b.sendung && clubExtraDa(e) === extra) || null;
   const geschenkVon = mit("geschenk");
@@ -5078,9 +5086,9 @@ function clubStand() {
     : dauerVon ? { b: dauerVon.b, dauer: true, prozent: CLUB_GIPFEL.dauer, text: clubCode(`CLUB${CLUB_GIPFEL.dauer}`, mail) }
     : { b: zuletzt.b, dauer: false, stufe: zuletzt.stufe, prozent: zuletzt.stufe.prozent, text: clubCode(clubPraefix(zuletzt.stufe), mail), bis: plusTage(zuletzt.b.sendung.versendet, CLUB_GUELTIG_TAGE) };
   return {
-    anzahl, stufe, naechste, fehlen: naechste ? naechste.ab - anzahl : 0, eintraege, code,
-    /* Mit dem Versand kommt nur bis zur Bestellung nach dem Gipfel ein neuer Code */
-    kommt: eintraege.find(e => !e.b.sendung && e.nr <= CLUB_DAUER_AB) || null,
+    anzahl, offen, stufe, naechste, eintraege, code,
+    /* Mit dem Versand der nächsten offenen Bestellung kommt nur bis zur Bestellung nach dem Gipfel ein neuer Code */
+    kommt: anzahl < CLUB_DAUER_AB ? nummer(anzahl + 1) : null,
     ebook: !!mit("ebook"),
     geschenk: geschenkVon ? { ...clubGeschenk(), code: clubCode("GESCHENK", mail), bis: plusTage(geschenkVon.b.sendung.versendet, CLUB_GUELTIG_TAGE) } : null,
     seit: liste.length ? liste.at(-1).bestellt : heute()
@@ -5100,7 +5108,8 @@ function clubSatz(st) {
   const jetzt = !c ? "Dein erster Code kommt, sobald deine Bestellung versendet ist."
     : c.dauer ? `Dein Code bringt dir dauerhaft ${prozentText(c.prozent)} auf jede Bestellung${geschenk}.`
     : `Dein Code bringt dir ${prozentText(c.prozent)} auf die nächste Bestellung${geschenk}.`;
-  const weiter = st.naechste ? `Noch ${anzahlBestellungen(st.fehlen)} bis ${st.naechste.zum}: ${clubVorteil(st.naechste)}.` : c && !c.dauer ? `Danach sparst du dauerhaft ${prozentText(CLUB_GIPFEL.dauer)}.` : "";
+  const noch = st.naechste ? clubNoch(st, st.naechste) : 0;
+  const weiter = st.naechste ? `${noch ? `Noch ${anzahlBestellungen(noch)} bis` : "Mit dem Versand deiner Bestellung kommst du"} ${st.naechste.zum}: ${clubVorteil(st.naechste)}.` : c && !c.dauer ? `Danach sparst du dauerhaft ${prozentText(CLUB_GIPFEL.dauer)}.` : "";
   return `${jetzt} ${weiter}`.trim();
 }
 /* Kleine Karte der Stufe (über den Stationen, im Streifen im Guide): Logo, groß ein Wert, darunter eine Zeile */
@@ -5119,7 +5128,7 @@ function clubWeg(st = null, { bilder = true } = {}) {
   const jetzt = !st ? -1 : st.code && st.code.dauer ? stationen.length - 1 : CLUB_STUFEN.indexOf(st.stufe);
   const art = i => (!st ? "" : i < jetzt ? ' class="erreicht"' : i === jetzt ? ' class="jetzt" aria-current="step"' : ' class="offen"');
   const liste = stationen.map((x, i) => `<li${art(i)}>${bilder ? `<span class="cr-bild" aria-hidden="true">${miniKarte(...x.karte)}${extraBild(x.extra)}</span>` : ""}<div class="cr-info"><b>${x.name}</b><span>${x.bringt}</span><small>ab der ${x.ab}.\u00a0Bestellung</small></div></li>`).join("");
-  const text = !st ? "" : st.naechste ? `<b>${st.anzahl} von ${st.naechste.ab} Bestellungen</b> bis ${st.naechste.zum}` : st.code && st.code.dauer ? `<b>${anzahlBestellungen(st.anzahl)}</b>, du sparst dauerhaft ${prozentText(st.code.prozent)}` : `<b>${anzahlBestellungen(st.anzahl)}</b>, du bist am Gipfel`;
+  const text = !st ? "" : st.naechste ? `<b>${st.anzahl} von ${st.naechste.ab} versendeten Bestellungen</b> bis ${st.naechste.zum}` : st.code && st.code.dauer ? `<b>${st.anzahl} versendete Bestellungen</b>, du sparst dauerhaft ${prozentText(st.code.prozent)}` : `<b>${st.anzahl} versendete Bestellungen</b>, du bist am Gipfel`;
   return `<div class="club-weg"><ol class="club-route" aria-label="Stufen im HiLo Club">${liste}</ol>${text ? `<p class="cr-text">${text}</p>` : ""}</div>`;
 }
 /* Alle drei Stufen nebeneinander: erreicht, deine Stufe, noch zu (mit Schloss und wie viele Bestellungen fehlen) */
@@ -5127,7 +5136,8 @@ function clubLeiter(st) {
   const jetzt = CLUB_STUFEN.indexOf(st.stufe);
   return `<ol class="club-leiter">${CLUB_STUFEN.map((s, i) => {
     const art = i < jetzt ? "erreicht" : i === jetzt ? "jetzt" : "zu";
-    const stand = art === "erreicht" ? `${ikon("i-haken")}Erreicht` : art === "jetzt" ? `${ikon("i-stern")}Deine Stufe` : `${ikon("i-schloss")}Noch ${anzahlBestellungen(s.ab - st.anzahl)}`;
+    const noch = clubNoch(st, s);
+    const stand = art === "erreicht" ? `${ikon("i-haken")}Erreicht` : art === "jetzt" ? `${ikon("i-stern")}Deine Stufe` : noch ? `${ikon("i-schloss")}Noch ${anzahlBestellungen(noch)}` : `${ikon("i-paket")}Kommt mit dem Versand`;
     const karte = clubKarte(s, { klasse: "klein" });
     return `<li class="cl-stufe ${art}">${art === "zu" ? `<div class="cl-zu">${karte}<span class="cl-schloss">${ikon("i-schloss")}</span></div>` : karte}<p class="cl-bedingung">ab der ${s.ab}.\u00a0Bestellung</p><p class="cl-stand">${stand}</p></li>`;
   }).join("")}</ol>`;
@@ -5141,7 +5151,7 @@ function clubCodeBox(code) {
 /* Extras: am Pass das E-Book, am Gipfel einmal das Geschenk. Noch nicht erreicht mit Schloss und wie viele Bestellungen fehlen */
 function clubExtras(st) {
   const ab = x => CLUB_STUFEN.find(s => s.extra === x);
-  const zu = s => `<p class="ce-zu">${ikon("i-schloss")}${st.anzahl >= s.ab ? "Kommt mit dem Versand deiner Bestellung" : `${s.seit}, noch ${anzahlBestellungen(s.ab - st.anzahl)}`}</p>`;
+  const zu = s => { const noch = clubNoch(st, s); return `<p class="ce-zu">${ikon("i-schloss")}${noch ? `${s.seit}, noch ${anzahlBestellungen(noch)}` : "Kommt mit dem Versand deiner Bestellung"}</p>`; };
   const schloss = `<span class="cl-schloss">${ikon("i-schloss")}</span>`;
   const g = st.geschenk || clubGeschenk();
   const ebook = `<article class="ce-kachel${st.ebook ? "" : " zu"}"><div class="ce-bild"><div class="club-ebook"><img src="${BILD("wissen-radreise.webp")}" alt=""><p><small>E-Book von HiLo</small><b>${CLUB_EBOOK.titel}</b></p></div>${st.ebook ? "" : schloss}</div>
@@ -5165,7 +5175,7 @@ function clubVerlauf(st) {
       : e.nr > CLUB_DAUER_AB ? ["alt", "dein Code gilt weiter"] : ["alt", "galt für die nächste Bestellung"];
     return `<li class="${art}">${clubSwatch(e.stufe.id)}<span><b>Bestellung ${e.b.name}</b><small>${tageBis(e.b.bestellt) === 0 ? "heute" : clubDatum(e.b.bestellt)}, ${e.nr}.\u00a0Bestellung</small></span><span class="cv-betrag"><b>${clubBringtKurz(e)}</b><small>${wann}</small></span></li>`;
   };
-  return `<p class="leise">Bis zum Gipfel bringt jede Bestellung einen Code für die nächste, der neue ersetzt den alten. Danach gilt dein Code dauerhaft.</p><ul class="club-verlauf">${st.eintraege.map(zeile).join("")}</ul>`;
+  return `<p class="leise">Bis zum Gipfel bringt jede Bestellung mit ihrem Versand einen Code für die nächste, der neue ersetzt den alten. Danach gilt dein Code dauerhaft.</p><ul class="club-verlauf">${st.eintraege.map(zeile).join("")}</ul>`;
 }
 /* So sieht die Kasse aus: Beispiel mit dem Allrounder 14, HILO10, deinem Code und am Gipfel dem Geschenk */
 function clubKasse(st) {
@@ -5186,7 +5196,7 @@ function clubRegeln() {
   const [tal, pass, gipfel] = CLUB_STUFEN;
   const r = [
     ["i-paket", "Nach jeder Bestellung", `kommt ein persönlicher Code für die nächste, sobald sie versendet ist: ${prozentText(tal.prozent)} im Tal, ${prozentText(pass.prozent)} am Pass, ${prozentText(gipfel.prozent)} am Gipfel.`],
-    ["i-stern", "Deine Stufe", "richtet sich nach der Zahl deiner Bestellungen. Bestellungen vor deiner Anmeldung zählen mit."],
+    ["i-stern", "Deine Stufe", "richtet sich nach der Zahl deiner versendeten Bestellungen. Bestellungen vor deiner Anmeldung zählen mit."],
     ["i-geschenk", "Extras", "Am Pass das E-Book, am Gipfel einmal ein Geschenk."],
     ["i-uhr", `Danach dauerhaft ${prozentText(gipfel.dauer)}`, `Nach dem Gipfel gilt dein Code für jede Bestellung, ohne Ablauf. Die Codes davor gelten ${CLUB_GUELTIG_TAGE} Tage, einmal und nur für dich.`]
   ];
@@ -5261,7 +5271,7 @@ function clubZeigen() {
       ${st.code ? clubCodeBox(st.code) : ""}${kommt}${einloesen}</div>
       <div class="ch-karte">${clubKarte(st.stufe, { klasse: "glanz", kunde: { name, seit: st.seit, code: st.code } })}</div></div></section>
     ${regeln}
-    <section class="frei-mitte club-abschnitt" aria-labelledby="club-stufen-titel"><h2 id="club-stufen-titel">Deine Stufe</h2><p class="leise">Deine Stufe richtet sich nach der Zahl deiner Bestellungen. Bis zum Gipfel bringt jede Stufe mehr, danach sparst du dauerhaft ${prozentText(CLUB_GIPFEL.dauer)}.</p>${clubLeiter(st)}${clubWeg(st, { bilder: false })}</section>
+    <section class="frei-mitte club-abschnitt" aria-labelledby="club-stufen-titel"><h2 id="club-stufen-titel">Deine Stufe</h2><p class="leise">Deine Stufe richtet sich nach der Zahl deiner versendeten Bestellungen. Bis zum Gipfel bringt jede Stufe mehr, danach sparst du dauerhaft ${prozentText(CLUB_GIPFEL.dauer)}.</p>${clubLeiter(st)}${clubWeg(st, { bilder: false })}</section>
     <section class="frei-mitte club-abschnitt" aria-labelledby="club-extras-titel"><h2 id="club-extras-titel">Deine Extras</h2>${clubExtras(st)}</section>
     <div class="frei-mitte club-abschnitt club-zwei"><section class="block" aria-labelledby="club-verlauf-titel"><h2 id="club-verlauf-titel">Deine Codes</h2>${clubVerlauf(st)}</section><section class="block" aria-labelledby="club-einsetzen-titel"><h2 id="club-einsetzen-titel">So löst du ihn ein</h2>${clubKasse(st)}</section></div>
     <div class="frei-mitte"><p class="club-konto">Angemeldet als <b>${esc(KONTO.mail)}</b>. <button type="button" class="inline-link" data-abmelden>Abmelden</button></p>${CLUB_NOTIZ}</div>`;
@@ -5286,10 +5296,10 @@ function clubSummenZeile(b) {
 /* In „Deine Auswahl“: dein Code zieht vom Betrag nach HILO10 ab und steckt im Link zur Kasse; dazu, wohin du mit dieser Bestellung kommst */
 function clubAuswahl(mit) {
   const feld = $("#auswahl-club"), st = clubMitglied() ? clubStand() : null;
-  const neu = st ? clubStufe(st.anzahl + 1) : null;
-  const teile = st ? [st.code ? `−${prozentText(st.code.prozent)} mit ${st.code.text}` : "", neu !== st.stufe ? `du kommst ${neu.zum}` : st.anzahl + 1 === CLUB_DAUER_AB ? `danach dauerhaft ${prozentText(CLUB_GIPFEL.dauer)}` : ""].filter(Boolean) : [];
+  const nr = st ? st.anzahl + st.offen + 1 : 0, neu = st ? clubStufe(nr) : null, wechsel = !!st && neu !== clubStufe(nr - 1);
+  const teile = st ? [st.code ? `−${prozentText(st.code.prozent)} mit ${st.code.text}` : "", wechsel ? `du kommst ${neu.zum}` : nr === CLUB_DAUER_AB ? `danach dauerhaft ${prozentText(CLUB_GIPFEL.dauer)}` : ""].filter(Boolean) : [];
   feld.hidden = !teile.length;
-  if (st && teile.length) feld.innerHTML = `${clubSwatch((neu !== st.stufe ? neu : st.stufe).id)}${teile.join(", ")}`;
+  if (st && teile.length) feld.innerHTML = `${clubSwatch(neu.id)}${teile.join(", ")}`;
   return st && st.code ? rund2(mit * st.code.prozent / 100) : 0;
 }
 /* Codes für den Link zur Kasse: dein Code und, liegt es in der Auswahl, der Code für das Geschenk */
