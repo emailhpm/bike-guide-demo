@@ -264,6 +264,15 @@ button.vl-link { border: 0; cursor: pointer; }
 .nav-punkt:hover { background: var(--flaeche); }
 .nav-punkt.an { background: var(--blau-hell); color: var(--navy); font-weight: 700; }
 .nav-punkt.an svg { color: var(--blau); }
+/* Überblick als erster Punkt gleich unter dem Produkt, hervorgehoben (Niklas am 12.12.: „hier bitte überblick als 1. punkt machen und
+   aufääliiger“): eigene Zeile mit Rand, Haus im hellblauen Kreis, fett; ist er offen, hellblau mit blauem Rand */
+.nav-ueberblick { min-height: 52px; margin-top: 12px; padding: 0 12px 0 8px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--linie); font-size: 17.5px; font-weight: 700; color: var(--navy); transition: background .15s, box-shadow .15s; }
+.nav-ueberblick:hover { background: #fff; box-shadow: inset 0 0 0 1.5px var(--blau); }
+.nav-ueberblick.an, .nav-ueberblick.an:hover { background: var(--blau-hell); box-shadow: inset 0 0 0 1.5px var(--blau); }
+.nu-ikon { flex: none; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--blau-hell); transition: background .15s; }
+.nav-ueberblick .nu-ikon svg { width: 20px; height: 20px; color: var(--blau); }
+.nav-ueberblick.an .nu-ikon { background: var(--blau); }
+.nav-ueberblick.an .nu-ikon svg { color: #fff; }
 .nav-saeule { display: flex; align-items: center; gap: 8px; margin: 14px 0 4px; padding: 0 12px; font-size: 14.5px; font-weight: 700; color: var(--muted); }
 .nav-saeule b, .saeule-name b { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 12px; font-weight: 700; }
 /* WhatsApp: HiLos schnellster Weg (laut Hilfe-Center nur Nachrichten, kein Telefon). Logo in WhatsApp-Grün, Knöpfe im dunkleren WhatsApp-Grün, damit weiße Schrift lesbar bleibt */
@@ -1959,9 +1968,9 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <summary class="mein-produkt"><span class="mein-bild"><img src="bilder/sattel-trekking.webp" alt="" data-bild-sattel></span><span><small>Dein Sattel</small><b>KOMFORO™ Fahrradsattel</b></span><span class="mp-wechseln"><svg aria-hidden="true"><use href="#i-wechsel"/></svg>Produkt wechseln<svg class="mp-pfeil" aria-hidden="true"><use href="#i-runter"/></svg></span></summary>
       <div class="wechsel-menue" data-wechsel-menue></div>
     </details>
+    <a class="nav-punkt nav-ueberblick" href="#sattel-start" data-ansicht="sattel-start"><span class="nu-ikon"><svg aria-hidden="true"><use href="#i-haus"/></svg></span>Überblick</a>
     <a class="nav-punkt konto-link" href="#bestellungen"><svg aria-hidden="true"><use href="#i-paket"/></svg>Meine Bestellungen</a>
     <nav class="nav" aria-label="Kapitel">
-      <a class="nav-punkt" href="#sattel-start" data-ansicht="sattel-start"><svg aria-hidden="true"><use href="#i-haus"/></svg>Überblick</a>
       <p class="nav-saeule"><b>1</b>Anleitung</p>
       <a class="nav-punkt" href="#sattel-einstellen" data-ansicht="sattel-einstellen"><svg aria-hidden="true"><use href="#i-regler"/></svg>Einbauen und einstellen</a>
       <a class="nav-punkt" href="#sattel-drueckt" data-ansicht="sattel-drueckt"><svg aria-hidden="true"><use href="#i-ziel"/></svg>Sitz-Check</a>
@@ -2155,9 +2164,9 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <summary class="mein-produkt"><span class="mein-bild"><img src="bilder/transport-set-blau.webp" alt="" data-bild-set></span><span><small>Dein Set</small><b>E-Bike <span class="ohne-umbruch">Transportschutz-Set</span></b></span><span class="mp-wechseln"><svg aria-hidden="true"><use href="#i-wechsel"/></svg>Produkt wechseln<svg class="mp-pfeil" aria-hidden="true"><use href="#i-runter"/></svg></span></summary>
       <div class="wechsel-menue" data-wechsel-menue></div>
     </details>
+    <a class="nav-punkt nav-ueberblick" href="#transport-start" data-ansicht="transport-start"><span class="nu-ikon"><svg aria-hidden="true"><use href="#i-haus"/></svg></span>Überblick</a>
     <a class="nav-punkt konto-link" href="#bestellungen"><svg aria-hidden="true"><use href="#i-paket"/></svg>Meine Bestellungen</a>
     <nav class="nav" aria-label="Kapitel">
-      <a class="nav-punkt" href="#transport-start" data-ansicht="transport-start"><svg aria-hidden="true"><use href="#i-haus"/></svg>Überblick</a>
       <p class="nav-saeule"><b>1</b>Anleitung</p>
       <a class="nav-punkt" href="#transport-anlegen" data-ansicht="transport-anlegen"><svg aria-hidden="true"><use href="#i-schild"/></svg>Hüllen anlegen</a>
       <a class="nav-punkt" href="#transport-fragen" data-ansicht="transport-fragen"><svg aria-hidden="true"><use href="#i-hilfe"/></svg>Fragen und Hilfe</a>
