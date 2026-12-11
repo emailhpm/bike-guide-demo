@@ -338,7 +338,7 @@ button.vl-link { border: 0; cursor: pointer; }
 .zurueck:hover { background: var(--flaeche); }
 .zurueck svg { width: 16px; height: 16px; }
 .top-produkt, .tabbar { display: none; }
-.team-knopf { display: inline-flex; align-items: center; gap: 10px; height: 44px; margin-left: auto; padding: 0 18px 0 6px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--linie); font-size: 16px; font-weight: 700; color: var(--navy); cursor: pointer; transition: box-shadow .15s; }
+.team-knopf { display: inline-flex; align-items: center; gap: 10px; height: 44px; margin-left: auto; padding: 0 18px 0 6px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--linie); font-size: 16px; font-weight: 700; color: var(--navy); white-space: nowrap; cursor: pointer; transition: box-shadow .15s; }
 .team-knopf:hover { box-shadow: 0 0 0 1.5px var(--navy); }
 .blase { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--blau); color: #fff; display: flex; align-items: center; justify-content: center; }
 .blase svg { width: 16px; height: 16px; }
@@ -370,8 +370,7 @@ button.vl-link { border: 0; cursor: pointer; }
 .weiter svg { width: 16px; height: 16px; color: var(--blau); }
 .ansicht > .stand-trenner { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--linie); font-size: 27px; }
 .ansicht > .stand-trenner + * { margin-top: 16px; }
-.quelle { margin-top: 14px; font-size: 14.5px; color: var(--muted); }
-.quelle a, .punkt a, .hinweis a, details a { color: var(--blau-tief); text-decoration: underline; text-underline-offset: 2px; }
+.punkt a, .hinweis a, details a { color: var(--blau-tief); text-decoration: underline; text-underline-offset: 2px; }
 
 /* Überblick: Kopf mit dem Produkt wie die Produktbilder im Shop, weiß nach HiLo-Hellblau */
 .held { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 10px 32px; align-items: center; padding: 28px 32px; border-radius: 16px; background: linear-gradient(180deg, #fff 0%, var(--blau-hell) 100%); box-shadow: inset 0 0 0 1px var(--linie-hell); }
@@ -433,14 +432,17 @@ button.vl-link { border: 0; cursor: pointer; }
 .hinweis > svg { width: 22px; height: 22px; color: var(--navy); }
 .block .hinweis { margin-top: 16px; }
 
-/* Wenn's drückt */
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.chip { padding: 8px 16px; border: 1.5px solid var(--linie); border-radius: 999px; background: #fff; font-size: 16px; font-weight: 600; color: var(--text-2); cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
-.chip:hover { border-color: var(--navy); }
-.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+/* Sitz-Check (bis 11.12. „Wenn's drückt“, Niklas: „wenns drückt klingt komisch“): was du beim Fahren merkst als Kacheln wie im
+   Reise-Plan, je mit Pfeil, damit klar ist, dass man sie antippt („die felder sehen noch nicht wikrlich interaktiv aus“); die gewählte
+   blau mit Haken, HiLos Tipp direkt darunter */
+.sitz-kacheln .kachel { flex-direction: row; align-items: center; justify-content: space-between; min-height: 64px; }
+.sitz-kacheln .kachel svg { flex: none; width: 18px; height: 18px; color: var(--blau); transition: transform .15s; }
+.sitz-kacheln .kachel:hover .sk-pfeil { transform: translateX(3px); }
+.sitz-kacheln .sk-haken, .sitz-kacheln [aria-pressed="true"] .sk-pfeil { display: none; }
+.sitz-kacheln [aria-pressed="true"] .sk-haken { display: block; }
 .antwort { display: grid; gap: 10px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--linie-hell); }
-.antwort > p:first-child { max-width: 72ch; font-size: 17.5px; }
-.antwort .quelle { margin-top: 0; }
+.antwort h3 { font-size: 20px; }
+.antwort > p { max-width: 72ch; font-size: 17.5px; }
 .antwort .kaufbox { margin-top: 6px; }
 
 /* Hüllen anlegen */
@@ -677,10 +679,6 @@ button.vl-link { border: 0; cursor: pointer; }
 .pt-fuss .knopf { background: #fff; color: var(--navy); }
 .pt-fuss .knopf:hover { background: var(--blau-hell); }
 .pt-fuss small { font-size: 15px; color: rgba(255, 255, 255, .75); }
-.plan-kopf { display: inline-flex; align-items: center; gap: 8px; height: 44px; margin-left: auto; padding: 0 16px 0 12px; border-radius: 999px; background: var(--navy); font-size: 16px; font-weight: 700; color: #fff; transition: background .15s; }
-.plan-kopf:hover { background: var(--navy-hell); }
-.plan-kopf svg { width: 20px; height: 20px; color: #9cc6ea; }
-.plan-kopf + .bestell-kopf, .plan-kopf ~ .wa-kopf { margin-left: 10px; }
 .plan-banner { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 12px 18px; align-items: center; padding: 16px 20px; border-radius: 12px; background: var(--blau-hell); box-shadow: inset 0 0 0 1px var(--blau-linie); transition: box-shadow .15s; }
 .plan-banner:hover { box-shadow: inset 0 0 0 1.5px var(--navy); }
 .plan-banner .erinnern-ikon { background: #fff; color: var(--blau-tief); }
@@ -796,7 +794,6 @@ button.vl-link { border: 0; cursor: pointer; }
 .rp-ebike li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 16px; color: var(--text-2); }
 .rp-ebike li .rp-k-ikon { background: #fff; }
 .rp-ebike li b { display: block; font-size: 17px; color: var(--navy); }
-.rp-ebike .quelle { margin-top: 14px; }
 /* Hinweis zum Reiseland: bei Pflicht mit dem Rand der Warntafel selbst, sonst ruhig */
 .reise-hinweis { position: relative; padding: 22px 26px 20px 40px; border-radius: 14px; background: #fff7e6; box-shadow: inset 0 0 0 1px #f1d8a4; overflow: hidden; }
 .reise-hinweis::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: repeating-linear-gradient(135deg, var(--rot) 0 10px, #fff 10px 20px); }
@@ -809,7 +806,6 @@ button.vl-link { border: 0; cursor: pointer; }
 .reise-hinweis p { margin-top: 6px; max-width: 72ch; font-size: 17px; color: var(--text); }
 .reise-hinweis .rh-marke { margin-top: 0; font-size: 15px; color: #fff; }
 .reise-hinweis .rh-ueberall { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(22, 35, 46, .12); font-size: 16px; color: var(--text-2); }
-.reise-hinweis .quelle { font-size: 14.5px; color: var(--muted); }
 .plan-kontakt { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
 .plan-kontakt .wa-karte { margin-top: 0; }
 .plan-mail { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px 18px; align-items: center; padding: 20px; border-radius: 12px; background: var(--blau-hell); }
@@ -951,8 +947,7 @@ button.vl-link { border: 0; cursor: pointer; }
 .vg-balken { grid-column: 1 / -1; height: 6px; margin-top: 6px; border-radius: 999px; background: var(--grau); overflow: hidden; }
 .vg-balken i { display: block; width: 100%; height: 100%; min-width: 6px; border-radius: inherit; background: var(--navy); }
 .vg-feld.schutz .vg-balken i { background: var(--blau); }
-.vg-quelle { font-size: 14.5px; line-height: 1.4; color: var(--muted); }
-.vg-quelle b { color: var(--navy); }
+.vg-fazit { font-size: 15.5px; font-weight: 700; line-height: 1.35; color: var(--navy); }
 
 /* Fragen und Hilfe */
 details { border-top: 1px solid var(--linie); }
@@ -1221,14 +1216,12 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .club-swatch { --sw: var(--club-tal); flex: none; display: inline-block; width: 22px; height: 15px; border-radius: 3px; background: radial-gradient(130% 100% at 100% 0%, rgba(255, 255, 255, .28), transparent 60%), var(--sw); }
 .club-swatch.pass { --sw: var(--club-pass); }
 .club-swatch.gipfel { --sw: var(--club-gipfel); }
-/* In der Kopfzeile wie „Meine Bestellungen“ mit dem Berg als Zeichen: abgemeldet „HiLo Club“, angemeldet Stufe und Wert des Codes */
-.club-kopf { display: none; align-items: center; gap: 9px; height: 44px; margin-left: auto; padding: 0 16px 0 12px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--linie); font-size: 16px; font-weight: 700; color: var(--navy); white-space: nowrap; transition: box-shadow .15s; }
+/* In der Kopfzeile der Startseite und der Seiten ohne Seitenleiste wie „Meine Bestellungen“ mit dem Berg als Zeichen: abgemeldet
+   „HiLo Club“, angemeldet Stufe und Wert des Codes. In den Guides nicht (Niklas am 11.12.: „das beides raus“, mit „Reise-Plan“) */
+.club-kopf { display: inline-flex; align-items: center; gap: 9px; height: 44px; margin-left: auto; padding: 0 16px 0 12px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--linie); font-size: 16px; font-weight: 700; color: var(--navy); white-space: nowrap; transition: box-shadow .15s; }
 .club-kopf:hover { box-shadow: 0 0 0 1.5px var(--navy); }
 .club-kopf svg { width: 20px; height: 20px; color: var(--blau); }
 .club-kopf small { font-size: 16px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-/* Seit der 3. Runde am 09.12. (Niklas: „Club im Tool nur etwas auffälliger platzieren“) auch in den Guides neben „Reise-Plan“ */
-.start-kopf .club-kopf, .topleiste .club-kopf { display: inline-flex; }
-.plan-kopf + .club-kopf { margin-left: 0; }
 .club-kopf + .bestell-kopf, .club-kopf + .wa-kopf { margin-left: 10px; }
 .club-link .cl-wert { margin-left: auto; font-size: 15px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
 /* Demo-Leiste: das Upgrade mit den Farben der drei Stufen, damit man es beim Vorführen sofort erkennt */
@@ -1363,6 +1356,10 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .cl-stufe.jetzt .cl-stand svg { color: var(--blau); }
 .cl-stufe.zu .cl-stand { color: var(--muted); }
 .club-zwei { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+/* Deine Codes und So löst du ihn ein zum Aufklappen, anfangs zu (Niklas am 11.12.: „ausklappbar machen“) */
+.club-klapp summary { padding: 0; }
+.club-klapp[open] summary { margin-bottom: 4px; }
+.club-klapp > div { max-width: none; color: inherit; }
 .club-verlauf { list-style: none; margin-top: 10px; }
 .club-verlauf li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--linie-hell); }
 .club-verlauf b { display: block; font-size: 17px; color: var(--navy); }
@@ -1430,7 +1427,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .mv-code b { font-size: 30px; letter-spacing: .07em; color: var(--navy); }
 .mv-code span { font-size: 16.5px; font-weight: 700; color: var(--navy); }
 @media (max-width: 999px) {
-  .club-kopf { display: inline-flex; flex: none; justify-content: center; width: 40px; height: 40px; padding: 0; }
+  .club-kopf { flex: none; justify-content: center; width: 40px; height: 40px; padding: 0; }
   .club-kopf > :not(svg) { display: none; }
   .club-kopf + .bestell-kopf, .club-kopf + .wa-kopf { margin-left: 6px; }
   .club-band { padding-block: 26px 30px; }
@@ -1516,19 +1513,12 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .sh-raster, .sr-raster { grid-template-columns: minmax(0, 1fr) minmax(340px, 420px); }
   .sh-bild, .sr-raster .pt-bilder { display: none; }
 }
-/* Kopfzeile der Guides mit dem Club (seit der 3. Runde am 09.12.) und die zwei Felder der Ersparnis auf mittleren Bildschirmen: bis
-   1279 px WhatsApp nur mit Logo wie am Handy, bis 1179 px beim Club nur Berg und Wert, damit nichts umbricht */
-.plan-kopf, .team-knopf { white-space: nowrap; }
+/* Die zwei Felder der Ersparnis auf mittleren Bildschirmen etwas kleiner, damit nichts umbricht (seit der 3. Runde am 09.12.) */
 @media (min-width: 1000px) and (max-width: 1279px) {
-  .topleiste .wa-kopf { padding: 0 6px; }
-  .topleiste .wa-kopf .wa-text { display: none; }
   .vg-feld { grid-template-columns: 32px minmax(0, 1fr); gap: 4px 8px; padding: 10px 10px 10px 9px; }
   .vg-ikon { width: 32px; height: 32px; }
   .vg-ikon svg { width: 17px; height: 17px; }
   .vg-feld b { font-size: 20px; }
-}
-@media (min-width: 1000px) and (max-width: 1179px) {
-  .topleiste .club-kopf span { display: none; }
 }
 /* Handy: Kopfzeile mit Produkt und Vorteil, Bereiche unten als Leiste */
 @media (max-width: 999px) {
@@ -1576,7 +1566,6 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .wahl-bild { width: 88px; height: 88px; }
   .wahl b { font-size: 19px; }
   .wahl small { font-size: 15px; }
-  .plan-kopf { display: none; }
   .plan-banner { grid-template-columns: 46px minmax(0, 1fr); padding: 14px 16px; }
   .plan-banner .knopf { grid-column: 1 / -1; width: 100%; }
   .los-liste { grid-template-columns: minmax(0, 1fr); }
@@ -1914,8 +1903,8 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
     <div class="sh-raster start-breite">
       <div class="sh-text">
         <p class="oberzeile" data-gruss data-standard="Dein HiLo Guide">Dein HiLo Guide</p>
-        <h1 id="start-titel">Deine Vorteile als HiLo-Kunde</h1>
-        <p class="hub-unter" data-start-unter>Hier findest du alles, was du als HiLo-Kunde bekommst: dauerhafte Rabatte, Wissenswertes zu deinen Produkten und deine Bestellungen mit dem Versandstatus. Nur für alle, die schon bei HiLo bestellt haben.</p>
+        <h1 id="start-titel">Für alle, die schon mit HiLo unterwegs sind</h1>
+        <p class="hub-unter" data-start-unter>Hier bekommst du, was es nur für HiLo-Kunden gibt: einen Rabatt auf Zubehör, der nicht abläuft, Anleitungen und Tipps für deine nächsten Touren und den Versandstatus deiner Bestellungen.</p>
         <div class="sh-rabatt">
           <span class="sh-prozent">10&nbsp;%</span>
           <p><b>Dauerhaft auf Zubehör</b>für dich als <span class="ohne-umbruch">HiLo-Kunde.</span><span class="lang vl-an"> Der Code <span class="vl-code" data-code>HILO10</span> steht schon in jedem Link zur Kasse.</span><span class="lang vl-aus"> Nach der Anmeldung steht der Code in jedem Link zur Kasse.</span></p>
@@ -1975,7 +1964,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <a class="nav-punkt" href="#sattel-start" data-ansicht="sattel-start"><svg aria-hidden="true"><use href="#i-haus"/></svg>Überblick</a>
       <p class="nav-saeule"><b>1</b>Anleitung</p>
       <a class="nav-punkt" href="#sattel-einstellen" data-ansicht="sattel-einstellen"><svg aria-hidden="true"><use href="#i-regler"/></svg>Einbauen und einstellen</a>
-      <a class="nav-punkt" href="#sattel-drueckt" data-ansicht="sattel-drueckt"><svg aria-hidden="true"><use href="#i-ziel"/></svg>Wenn's drückt</a>
+      <a class="nav-punkt" href="#sattel-drueckt" data-ansicht="sattel-drueckt"><svg aria-hidden="true"><use href="#i-ziel"/></svg>Sitz-Check</a>
       <a class="nav-punkt" href="#sattel-fragen" data-ansicht="sattel-fragen"><svg aria-hidden="true"><use href="#i-hilfe"/></svg>Fragen und Hilfe</a>
       <p class="nav-saeule"><b>2</b>Unterwegs</p>
       <a class="nav-punkt" href="#sattel-reise" data-ansicht="sattel-reise"><svg aria-hidden="true"><use href="#i-koffer"/></svg>Reise-Plan</a>
@@ -1999,7 +1988,6 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <header class="topleiste">
         <a class="zurueck" href="#sattel-start" aria-label="Überblick" data-seite-zurueck><svg aria-hidden="true"><use href="#i-zurueck"/></svg><span>Überblick</span></a>
         <button type="button" class="top-produkt" data-wechsel-oeffnen aria-label="Produkt wechseln, jetzt KOMFORO™ Fahrradsattel"><span class="mini"><img src="bilder/sattel-trekking.webp" alt="" data-bild-sattel></span><b>KOMFORO™ Fahrradsattel</b><svg aria-hidden="true"><use href="#i-runter"/></svg></button>
-        <a class="plan-kopf" href="#sattel-reise" data-kopf-plan="sattel"><svg aria-hidden="true"><use href="#i-koffer"/></svg><span>Reise-Plan</span></a>
         <a class="bestell-kopf" href="#bestellungen" aria-label="Meine Bestellungen"><svg aria-hidden="true"><use href="#i-paket"/></svg><span>Meine Bestellungen</span></a>
         <a class="wa-kopf" href="https://wa.me/4367812516280" data-whatsapp target="_blank" rel="noopener" aria-label="HiLo auf WhatsApp schreiben"><span class="wa-logo"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="wa-text">WhatsApp</span></a>
         <button class="team-knopf" type="button" data-team><span class="blase"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>Frag das Team</button>
@@ -2036,7 +2024,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
           <div class="knopf-reihe">
             <a class="knopf" href="#sattel-einstellen">Alle 6 Schritte</a>
             <a class="text-link" href="#sattel-modell">Passt dein Modell zu deiner Haltung?<svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
-            <a class="text-link" href="#sattel-drueckt">Drückt es? Das hilft<svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
+            <a class="text-link" href="#sattel-drueckt">Drückt etwas? Zum Sitz-Check<svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
           </div>
         </section>
         <nav class="mehr-kacheln" aria-label="Mehr in deinem Guide">
@@ -2051,7 +2039,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 
       <!-- 1 Anleitung: Einbauen und einstellen -->
       <section class="ansicht" id="sattel-einstellen" data-saeule="sattel-sitzen">
-        <nav class="saeule-nav" aria-label="Anleitung"><span class="saeule-name"><b>1</b>Anleitung</span><a href="#sattel-einstellen" data-ansicht="sattel-einstellen">Einbauen und einstellen</a><a href="#sattel-drueckt" data-ansicht="sattel-drueckt">Wenn's drückt</a><a href="#sattel-fragen" data-ansicht="sattel-fragen">Fragen und Hilfe</a></nav>
+        <nav class="saeule-nav" aria-label="Anleitung"><span class="saeule-name"><b>1</b>Anleitung</span><a href="#sattel-einstellen" data-ansicht="sattel-einstellen">Einbauen und einstellen</a><a href="#sattel-drueckt" data-ansicht="sattel-drueckt">Sitz-Check</a><a href="#sattel-fragen" data-ansicht="sattel-fragen">Fragen und Hilfe</a></nav>
         <header class="ansicht-kopf"><h1>Einbauen und einstellen</h1><p>So stellt HiLo einen Sattel ein. Nimm dir dafür etwas Zeit, auf die Sitzposition kommt es an.</p></header>
         <section class="block" aria-labelledby="einstellen-titel">
           <h2 id="einstellen-titel">In 6 Schritten</h2>
@@ -2063,7 +2051,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
             <li><span class="schritt-nr">5</span><div><b>Vor oder zurück schieben</b><p>Stell die Kurbel waagerecht und setz den Fußballen auf die Pedalachse. Halte das Pendel am Knie unterhalb der Kniescheibe. Die Schnur soll genau durch die Pedalachse laufen. Hängt sie davor, schieb den Sattel nach hinten, hängt sie dahinter, nach vorn.</p></div></li>
             <li><span class="schritt-nr">6</span><div><b>Lenker anpassen und Probe fahren</b><p>Bei aufrechter Haltung „sollte der Lenker etwa auf Sattelhöhe oder leicht darüber sein“. Arme leicht angewinkelt, Handgelenke gerade. Alles festziehen, kurz Probe fahren und in kleinen Schritten nachstellen.</p></div></li>
           </ol>
-          <p class="quelle">Aus HiLos Ratgebern <a href="https://hilosports.de/blogs/montage-anleitungen/fahrradsattel-einstellen" target="_blank" rel="noopener">Fahrradsattel einstellen</a> und <a href="https://hilosports.de/blogs/montage-anleitungen/richtige-sitzposition-auf-dem-fahrrad" target="_blank" rel="noopener">Richtige Sitzposition</a>. HiLo rät, die Sitzposition mindestens zweimal im Jahr zu prüfen.</p>
+          <p class="hinweis" data-sitz-tipp><svg aria-hidden="true"><use href="#i-uhr"/></svg><span>Prüf deine Sitzposition mindestens zweimal im Jahr und nach längeren Fahrpausen.</span></p>
         </section>
         <section class="block" id="sattel-modell" aria-labelledby="modell-titel">
           <h2 id="modell-titel">Passt dein Modell zu deiner Haltung?</h2>
@@ -2075,24 +2063,24 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
           </div>
           <p class="hinweis"><svg aria-hidden="true"><use href="#i-info"/></svg><span>Passt dein Modell nicht zu deiner Haltung? Du hast 60 Tage: kostenlos zurücksenden und das passende Modell bestellen. Das Team von HiLo hilft dir dabei, <button type="button" class="inline-link" data-team>schreib einfach</button>.</span></p>
         </section>
-        <div class="weiter"><a href="#sattel-drueckt">Weiter: Wenn's drückt<svg aria-hidden="true"><use href="#i-weiter"/></svg></a></div>
+        <div class="weiter"><a href="#sattel-drueckt">Weiter: Sitz-Check<svg aria-hidden="true"><use href="#i-weiter"/></svg></a></div>
       </section>
 
-      <!-- 1 Anleitung: Wenn's drückt -->
+      <!-- 1 Anleitung: Sitz-Check (bis 11.12. „Wenn's drückt“, die Adresse #sattel-drueckt bleibt) -->
       <section class="ansicht" id="sattel-drueckt" data-saeule="sattel-sitzen">
-        <nav class="saeule-nav" aria-label="Anleitung"><span class="saeule-name"><b>1</b>Anleitung</span><a href="#sattel-einstellen" data-ansicht="sattel-einstellen">Einbauen und einstellen</a><a href="#sattel-drueckt" data-ansicht="sattel-drueckt">Wenn's drückt</a><a href="#sattel-fragen" data-ansicht="sattel-fragen">Fragen und Hilfe</a></nav>
-        <header class="ansicht-kopf"><h1>Wenn's drückt</h1><p>Wähle aus, was du spürst, und lies HiLos Tipps dazu.</p></header>
-        <section class="block" aria-labelledby="drueckt-titel">
-          <h2 id="drueckt-titel">Was merkst du?</h2>
-          <div class="chips" role="group" aria-label="Was merkst du?" data-drueckt-chips></div>
-          <div data-drueckt-antwort></div>
+        <nav class="saeule-nav" aria-label="Anleitung"><span class="saeule-name"><b>1</b>Anleitung</span><a href="#sattel-einstellen" data-ansicht="sattel-einstellen">Einbauen und einstellen</a><a href="#sattel-drueckt" data-ansicht="sattel-drueckt">Sitz-Check</a><a href="#sattel-fragen" data-ansicht="sattel-fragen">Fragen und Hilfe</a></nav>
+        <header class="ansicht-kopf"><h1>Sitz-Check</h1><p>Tipp an, was du beim Fahren merkst. Darunter steht, was du tun kannst.</p></header>
+        <section class="block" aria-labelledby="sitz-titel">
+          <h2 id="sitz-titel">Was merkst du beim Fahren?</h2>
+          <div class="kacheln drei sitz-kacheln" role="group" aria-label="Was merkst du beim Fahren?" data-sitz-kacheln></div>
+          <div data-sitz-antwort></div>
         </section>
         <div class="weiter"><a href="#sattel-fragen">Weiter: Fragen und Hilfe<svg aria-hidden="true"><use href="#i-weiter"/></svg></a></div>
       </section>
 
       <!-- 1 Anleitung: Fragen und Hilfe -->
       <section class="ansicht" id="sattel-fragen" data-saeule="sattel-sitzen">
-        <nav class="saeule-nav" aria-label="Anleitung"><span class="saeule-name"><b>1</b>Anleitung</span><a href="#sattel-einstellen" data-ansicht="sattel-einstellen">Einbauen und einstellen</a><a href="#sattel-drueckt" data-ansicht="sattel-drueckt">Wenn's drückt</a><a href="#sattel-fragen" data-ansicht="sattel-fragen">Fragen und Hilfe</a></nav>
+        <nav class="saeule-nav" aria-label="Anleitung"><span class="saeule-name"><b>1</b>Anleitung</span><a href="#sattel-einstellen" data-ansicht="sattel-einstellen">Einbauen und einstellen</a><a href="#sattel-drueckt" data-ansicht="sattel-drueckt">Sitz-Check</a><a href="#sattel-fragen" data-ansicht="sattel-fragen">Fragen und Hilfe</a></nav>
         <header class="ansicht-kopf"><h1>Fragen und Hilfe</h1><p>Hier findest du HiLos Antworten auf häufige Fragen und Kontakt zum Team.</p></header>
         <section class="block" aria-labelledby="sattel-faq-titel">
           <h2 id="sattel-faq-titel">Häufige Fragen zum Sattel</h2>
@@ -2195,7 +2183,6 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
       <header class="topleiste">
         <a class="zurueck" href="#transport-start" aria-label="Überblick" data-seite-zurueck><svg aria-hidden="true"><use href="#i-zurueck"/></svg><span>Überblick</span></a>
         <button type="button" class="top-produkt" data-wechsel-oeffnen aria-label="Produkt wechseln, jetzt E-Bike Transportschutz-Set"><span class="mini"><img src="bilder/transport-set-blau.webp" alt="" data-bild-set></span><b>E-Bike Transportschutz-Set</b><svg aria-hidden="true"><use href="#i-runter"/></svg></button>
-        <a class="plan-kopf" href="#transport-reise" data-kopf-plan="transport"><svg aria-hidden="true"><use href="#i-koffer"/></svg><span>Reise-Plan</span></a>
         <a class="bestell-kopf" href="#bestellungen" aria-label="Meine Bestellungen"><svg aria-hidden="true"><use href="#i-paket"/></svg><span>Meine Bestellungen</span></a>
         <a class="wa-kopf" href="https://wa.me/4367812516280" data-whatsapp target="_blank" rel="noopener" aria-label="HiLo auf WhatsApp schreiben"><span class="wa-logo"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="wa-text">WhatsApp</span></a>
         <button class="team-knopf" type="button" data-team><span class="blase"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>Frag das Team</button>
@@ -2612,7 +2599,7 @@ const NUTZEN = {
   rucksack14: { text: "Leicht auf Tagestouren" },
   rucksack25: { text: "Trocken auch bei Regen" }
 };
-const MOTOR_NEU = { ab: 1000, quelle: "https://hilosports.de/pages/3-tipps-die-e-biker-beim-hecktrager-transport-oft-vergessen" };
+const MOTOR_NEU = { ab: 1000 };
 /* WhatsApp von HiLo: laut Hilfe-Center „WhatsApp: +43 678 12 51 628 (KEIN TELEFON)“, Antwort werktags in der Regel innerhalb von 24 Stunden
    (https://hilo-sports.gorgias.help/de-DE/wie-kann-ich-euch-erreichen-5100027, Stand 11.11.2026) */
 const WHATSAPP = { nummer: "4367812516280", anzeige: "+43 678 12 51 628", antwort: "Antwort werktags meist innerhalb von 24 Stunden" };
@@ -3019,16 +3006,16 @@ function nutzenHtml(typ, preis, { kurz = false } = {}) {
 /* Ersparnis beim Set: der Preis je Set gegen einen neuen E-Bike-Motor laut HiLo. Auch im Kopf des Set-Guides. Seit 09.12. mit
    Überschrift (Niklas: „hier weiß man nicht so richtig worum es geht“), seit der 3. Runde als zwei Felder mit Schild und Werkzeug, je
    mit dem Anteil als Balken, und dem Satz, was das heißt (Niklas: „hier geht bisschen unter was gemeint ist“). „Weniger als ein
-   Zehntel“ steht nur da, wenn es stimmt (Preis unter einem Zehntel von MOTOR_NEU.ab) */
+   Zehntel“ steht nur da, wenn es stimmt (Preis unter einem Zehntel von MOTOR_NEU.ab). Seit 11.12. ohne den Link zu HiLos Ratgeber
+   (Niklas: „die ganzen quelllen im tool zu den hilo ratgebern bitte raus“) */
 function vergleichHtml(preis, name) {
-  const zehntel = preis * 10 < MOTOR_NEU.ab ? `<b>${name[0].toUpperCase()}${name.slice(1)} kostet weniger als ein Zehntel eines neuen Motors.</b> ` : "";
+  const zehntel = preis * 10 < MOTOR_NEU.ab ? `<p class="vg-fazit">${name[0].toUpperCase()}${name.slice(1)} kostet weniger als ein Zehntel eines neuen Motors.</p>` : "";
   return `<div class="vergleich">
     <p class="vg-titel">Schutz kostet weniger als eine Reparatur</p>
     <div class="vg-felder">
       <p class="vg-feld schutz"><span class="vg-ikon">${ikon("i-schild")}</span><span><small>Schutz: ${name}</small><b>${euro(preis)}</b></span><span class="vg-balken" aria-hidden="true"><i style="width:${Math.max(2, Math.round(preis / MOTOR_NEU.ab * 100))}%"></i></span></p>
       <p class="vg-feld motor"><span class="vg-ikon">${ikon("i-werkzeug")}</span><span><small>Reparatur: neuer Motor</small><b>über ${motorPreis()}</b></span><span class="vg-balken" aria-hidden="true"><i></i></span></p>
-    </div>
-    <p class="vg-quelle">${zehntel}Laut <a class="inline-link" href="${MOTOR_NEU.quelle}" target="_blank" rel="noopener">HiLos Ratgeber</a> kostet ein neuer E-Bike-Motor „schnell über ${motorPreis()}“.</p></div>`;
+    </div>${zehntel}</div>`;
 }
 
 /* ---------- Empfehlungen: je ein Anlass als Frage und 3 Gründe, nur mit HiLos Angaben (Quellen in inhalte.md).
@@ -3106,32 +3093,37 @@ function setupFuellen() {
   fuellen("transport", ["warntafel", "rahmenschutz", "zweitesSet", "heckhuelle"]);
 }
 
-/* ---------- Wenn's drückt: nur HiLos eigene Aussagen ---------- */
-const DRUECKT = [
-  { id: "damm", label: "Druck im Dammbereich", text: "Richte den Sattel mit einer Wasserwaage waagerecht aus (Schritt 4). Laut HiLo ist die richtige Neigung „entscheidend, um Druckstellen und Taubheitsgefühle im Dammbereich zu vermeiden“. Optional senkst du die Sattelspitze etwas ab.", quelle: ["Fahrradsattel einstellen", "https://hilosports.de/blogs/montage-anleitungen/fahrradsattel-einstellen"] },
-  { id: "sitzknochen", label: "Die Sitzknochen tun weh", text: "Prüf zuerst, ob dein Sattelmodell zu deiner Sitzhaltung passt. Über die Radunterhose schreibt HiLo: „Das ergonomische Sitzpolster der KOMFORO Radunterhose verteilt den Druck gleichmäßig.“", box: true, quelle: ["Radunterhose Herren", "https://hilosports.de/products/komforo%E2%84%A2-radunterhose-herren-gepolstert"] },
-  { id: "wund", label: "Wunder Po nach der Tour", text: "„Die häufigste Ursache ist Reibung und Druck auf immer dieselben Stellen. Eine gepolsterte Radunterhose dämpft den Druck …“", box: true, quelle: ["Radunterhose Herren", "https://hilosports.de/products/komforo%E2%84%A2-radunterhose-herren-gepolstert"] },
-  { id: "druckstellen", label: "Druckstellen trotz gutem Sattel", text: "„Das Polster fährt im Gegensatz zu Sattelbezug oder Gel-Sattel direkt an deinem Körper mit und bleibt bei jeder Bewegung an der richtigen Stelle.“ Unter der Radunterhose trägst du keine normale Unterwäsche.", box: true, quelle: ["Radunterhose Herren", "https://hilosports.de/products/komforo%E2%84%A2-radunterhose-herren-gepolstert"] },
-  { id: "knie", label: "Das Knie zwickt", text: "„Eine falsch eingestellte Sitzhöhe ist der häufigste Grund für Knieschmerzen beim Radfahren.“ Stell die Höhe neu ein (Schritt 3).", quelle: ["Richtige Sitzposition", "https://hilosports.de/blogs/montage-anleitungen/richtige-sitzposition-auf-dem-fahrrad"] },
-  { id: "rutschen", label: "Ich rutsche hin und her", text: "Laut HiLo deutet das auf eine falsche Sitzposition hin. Prüf die Sattelhöhe (Schritt 3) und ob der Sattel zu weit vorn oder hinten sitzt (Schritt 5).", quelle: ["Richtige Sitzposition", "https://hilosports.de/blogs/montage-anleitungen/richtige-sitzposition-auf-dem-fahrrad"] },
-  { id: "haende", label: "Die Hände kribbeln", text: "Pass die Lenkerhöhe an: Arme leicht angewinkelt, Handgelenke gerade (Schritt 6).", quelle: ["Richtige Sitzposition", "https://hilosports.de/blogs/montage-anleitungen/richtige-sitzposition-auf-dem-fahrrad"] }
+/* ---------- Sitz-Check (bis 11.12. „Wenn's drückt“): was du beim Fahren merkst und was du tun kannst, nur mit HiLos Aussagen aus den
+   Ratgebern „Fahrradsattel einstellen“ und „Richtige Sitzposition“ und von der Seite der Radunterhose (Quellen in inhalte.md). Seit
+   11.12. ohne Quellenangabe und ohne Zitatzeichen (Niklas: „die ganzen quelllen im tool zu den hilo ratgebern bitte raus“).
+   box: darunter die Kaufbox der Radunterhose ---------- */
+const SITZ_CHECK = [
+  { id: "damm", label: "Druck im Dammbereich", text: "Prüf mit einer Wasserwaage, ob dein Sattel waagerecht steht (Schritt 4). Die richtige Neigung hilft, Druckstellen im Dammbereich zu vermeiden. Optional senkst du die Sattelspitze etwas ab." },
+  { id: "sitzknochen", label: "Die Sitzknochen tun weh", text: "Prüf zuerst, ob dein Sattelmodell zu deiner Sitzhaltung passt. Dazu kommt die KOMFORO™ Radunterhose: Ihr Sitzpolster verteilt den Druck gleichmäßig.", box: true },
+  { id: "wund", label: "Wunder Po nach der Tour", text: "Oft entsteht das durch Reibung und Druck auf immer dieselben Stellen. Eine gepolsterte Radunterhose dämpft den Druck.", box: true },
+  { id: "druckstellen", label: "Druckstellen trotz gutem Sattel", text: "Das Polster einer Radunterhose fährt direkt an deinem Körper mit und bleibt bei jeder Bewegung an der richtigen Stelle, anders als ein Sattelbezug oder Gel-Sattel. Unter der Radunterhose trägst du keine normale Unterwäsche.", box: true },
+  { id: "knie", label: "Das Knie zwickt", text: "Oft liegt es an der Sitzhöhe. Stell die Höhe neu ein (Schritt 3)." },
+  { id: "rutschen", label: "Ich rutsche hin und her", text: "Das deutet auf eine falsche Sitzposition hin. Prüf die Sattelhöhe (Schritt 3) und ob der Sattel zu weit vorn oder hinten sitzt (Schritt 5)." },
+  { id: "haende", label: "Die Hände kribbeln", text: "Pass die Lenkerhöhe an: Arme leicht angewinkelt, Handgelenke gerade (Schritt 6)." }
 ];
-function druecktBauen() {
-  const chips = $("[data-drueckt-chips]");
-  const feld = $("[data-drueckt-antwort]");
-  chips.innerHTML = DRUECKT.map(d => `<button type="button" class="chip" data-drueckt="${d.id}" aria-pressed="false">${esc(d.label)}</button>`).join("");
-  chips.addEventListener("click", e => {
-    const b = e.target.closest("[data-drueckt]");
+function sitzCheckBauen() {
+  const kacheln = $("[data-sitz-kacheln]"), feld = $("[data-sitz-antwort]");
+  kacheln.innerHTML = SITZ_CHECK.map(s => `<button type="button" class="kachel" data-sitz="${s.id}" aria-pressed="false"><span>${esc(s.label)}</span><svg class="sk-pfeil" aria-hidden="true"><use href="#i-weiter"/></svg><svg class="sk-haken" aria-hidden="true"><use href="#i-haken"/></svg></button>`).join("");
+  kacheln.addEventListener("click", e => {
+    const b = e.target.closest("[data-sitz]");
     if (!b) return;
-    const d = DRUECKT.find(x => x.id === b.dataset.drueckt);
-    const schon = b.getAttribute("aria-pressed") === "true";
-    $$("[data-drueckt]", chips).forEach(c => c.setAttribute("aria-pressed", String(!schon && c === b)));
+    const s = SITZ_CHECK.find(x => x.id === b.dataset.sitz), schon = b.getAttribute("aria-pressed") === "true";
+    $$("[data-sitz]", kacheln).forEach(k => k.setAttribute("aria-pressed", String(!schon && k === b)));
     if (schon) { feld.replaceChildren(); return; }
     const antwort = document.createElement("div");
     antwort.className = "antwort";
-    antwort.innerHTML = `<p>${d.text}</p><p class="quelle">Quelle: HiLo, <a href="${d.quelle[1]}" target="_blank" rel="noopener">${esc(d.quelle[0])}</a></p>`;
-    if (d.box) antwort.append(kaufbox({ typ: "unterhose", klasse: "kompakt", anlass: "Dazu passt" }));
+    antwort.innerHTML = `<h3>${esc(s.label)}</h3><p>${s.text}</p>`;
+    if (s.box) antwort.append(kaufbox({ typ: "unterhose", klasse: "kompakt", anlass: "Dazu passt" }));
     feld.replaceChildren(antwort);
+    /* Am Handy steht der Tipp unter allen Kacheln und oft unter dem Bildschirmrand (unten liegen dort noch Reiter und Auswahl):
+       dann dorthin, damit man sieht, dass etwas passiert ist */
+    const titel = $("h3", antwort);
+    if (titel.getBoundingClientRect().top > innerHeight - 160) titel.scrollIntoView({ block: "center" });
   });
 }
 
@@ -3322,7 +3314,7 @@ function anleitungMerken() {
   check.innerHTML = `<h3>${esc($("#check-titel").textContent)}</h3>`;
   check.append(kopie("#transport-check .block-text"), kopie("#transport-check .check"), kopie("#transport-check .check-stand"));
   ANLEITUNG.transport = [kopie("#transport-anlegen .huellen"), check];
-  ANLEITUNG.sattel = [kopie("#sattel-einstellen .schritte"), kopie("#sattel-einstellen .quelle")];
+  ANLEITUNG.sattel = [kopie("#sattel-einstellen .schritte"), kopie("[data-sitz-tipp]")];
 }
 
 /* Die Plan-Seite als E-Bike-Reiseplan im Look des Reiselands: oben Flagge, Ziel, das Reiseticket (Strecke, Daten, Tage bis zur
@@ -3391,12 +3383,10 @@ function planZeigen(k) {
         <h3>${land.art === "pflicht" ? `Warntafel ist Pflicht ${imLand(land)}` : land.art === "gut" ? `Keine Warntafel nötig ${imLand(land)}` : "Regeln vor der Abfahrt prüfen"}</h3>
         <p>${land.regel}</p>${land.tipp ? `<p>${land.tipp}</p>` : ""}
         <p class="rh-ueberall"><b>Überall gilt:</b> Rückleuchten, Blinker, Kamera und Kennzeichen dürfen nicht verdeckt sein. HiLo empfiehlt, den Akku auf dem Heckträger immer herauszunehmen.</p>
-        <p class="quelle">Aus HiLos Ratgeber <a href="https://hilosports.de/blogs/fahrrad-wissen-und-ratgeber/fahrrad-sicher-transportieren" target="_blank" rel="noopener">Fahrrad sicher transportieren</a>.</p>
       </div>
       <div class="rp-ebike">
         <h3>Dein E-Bike auf der Reise</h3>
         <ul>${EBIKE_TIPPS.map(([i, kern, text]) => `<li><span class="rp-k-ikon">${ikon(i)}</span><span><b>${kern}</b>${text}</span></li>`).join("")}</ul>
-        <p class="quelle">Aus HiLos Ratgebern <a href="https://hilosports.de/blogs/fahrrad-wissen-und-ratgeber/fahrrad-sicher-transportieren" target="_blank" rel="noopener">Fahrrad sicher transportieren</a> und <a href="https://hilosports.de/blogs/radtouren-ratgeber/radtour-bodensee" target="_blank" rel="noopener">Radtour Bodensee</a>.</p>
       </div>
     </div>`;
   /* 3: HiLos Anleitung zum Produkt statt des Fahrplans (Niklas am 04.12.: „Hier eher dann nochmal die Anleitungn zum Produkt
@@ -3405,7 +3395,7 @@ function planZeigen(k) {
   const anleitung = $("[data-plan-anleitung]", seite);
   anleitung.innerHTML = set
     ? kopf(3, "rp-anleitung-titel", "So legst du dein Set an", `Zu jeder Hülle gibt es ein kurzes Video von HiLo.${aufReise ? "" : " Leg das Set vor der Abfahrt einmal in Ruhe an, dann kennst du die Handgriffe."}`, `<a class="knopf hell klein" href="#transport-fragen">Fragen zum Set</a>`)
-    : kopf(3, "rp-anleitung-titel", "So stellst du deinen Sattel ein", aufReise ? "So stellt HiLo einen Sattel ein. Nimm dir dafür etwas Zeit, auf die Sitzposition kommt es an." : "Prüf vor der Reise in Ruhe Höhe, Neigung und Position. So stellt HiLo einen Sattel ein.", `<a class="knopf hell klein" href="#sattel-drueckt">Wenn's drückt</a>`);
+    : kopf(3, "rp-anleitung-titel", "So stellst du deinen Sattel ein", aufReise ? "So stellt HiLo einen Sattel ein. Nimm dir dafür etwas Zeit, auf die Sitzposition kommt es an." : "Prüf vor der Reise in Ruhe Höhe, Neigung und Position. So stellt HiLo einen Sattel ein.", `<a class="knopf hell klein" href="#sattel-drueckt">Sitz-Check</a>`);
   anleitung.append(...ANLEITUNG[k.produkt].map(x => x.cloneNode(true)));
   $("[data-plan-fehlt]", seite).innerHTML = `${kopf(4, "rp-fehlt-titel", aufReise ? "Für die nächste Reise" : "Das fehlt dir noch", `${aufReise ? "" : bestellText + " "}Als HiLo-Kunde zahlst du immer 10&nbsp;% weniger.`, `<button type="button" class="knopf kauf" data-alle>${typen.length === 2 ? "Beide in die Auswahl" : "In die Auswahl"}</button>`)}
     <div class="empfehlungen rp-boxen" data-plan-boxen></div>`;
@@ -3466,7 +3456,6 @@ function planHinweisSetzen() {
     knopf.href = zuPlan(t.dataset.planTeaser);
     $("[data-pt-stand]", t).textContent = k ? `Dein Plan: ${wann}` : "In einer Minute fertig, die Erinnerungen startest du mit einem Klick.";
   });
-  $$("[data-kopf-plan]").forEach(a => { a.href = zuPlan(a.dataset.kopfPlan); });
   $$("[data-plan-banner]").forEach(b => {
     b.href = zuPlan(b.dataset.planBanner);
     $("b", b).textContent = k ? `Dein Reise-Plan: ${k.ort || zielName(k)}` : b.dataset.titel;
@@ -4207,7 +4196,7 @@ function zumGuide() {
 }
 function startVorteilZeigen() {
   const karte = $("[data-start-vorteil]"), vertrauen = $("[data-sv-vertrauen]");
-  $("[data-start-unter]").textContent = `Hier findest du alles, was du als HiLo-Kunde bekommst: dauerhafte Rabatte, Wissenswertes zu deinen Produkten und ${CLUB_AN ? "den HiLo Club" : "deine Bestellungen mit dem Versandstatus"}. Nur für alle, die schon bei HiLo bestellt haben.`;
+  $("[data-start-unter]").textContent = `Hier bekommst du, was es nur für HiLo-Kunden gibt: einen Rabatt auf Zubehör, der nicht abläuft, Anleitungen und Tipps für deine nächsten Touren und ${CLUB_AN ? "den HiLo Club, der mit jeder Bestellung mehr bringt" : "den Versandstatus deiner Bestellungen"}.`;
   vertrauen.innerHTML = vertrauenHtml();
   vertrauen.hidden = !!(KONTO && KONTO.bestaetigt);
   if (!KONTO) {
@@ -5273,7 +5262,7 @@ function clubZeigen() {
     ${regeln}
     <section class="frei-mitte club-abschnitt" aria-labelledby="club-stufen-titel"><h2 id="club-stufen-titel">Deine Stufe</h2><p class="leise">Deine Stufe richtet sich nach der Zahl deiner versendeten Bestellungen. Bis zum Gipfel bringt jede Stufe mehr, danach sparst du dauerhaft ${prozentText(CLUB_GIPFEL.dauer)}.</p>${clubLeiter(st)}${clubWeg(st, { bilder: false })}</section>
     <section class="frei-mitte club-abschnitt" aria-labelledby="club-extras-titel"><h2 id="club-extras-titel">Deine Extras</h2>${clubExtras(st)}</section>
-    <div class="frei-mitte club-abschnitt club-zwei"><section class="block" aria-labelledby="club-verlauf-titel"><h2 id="club-verlauf-titel">Deine Codes</h2>${clubVerlauf(st)}</section><section class="block" aria-labelledby="club-einsetzen-titel"><h2 id="club-einsetzen-titel">So löst du ihn ein</h2>${clubKasse(st)}</section></div>
+    <div class="frei-mitte club-abschnitt club-zwei"><details class="block club-klapp"><summary><h2>Deine Codes</h2>${ikon("i-plus")}</summary>${clubVerlauf(st)}</details><details class="block club-klapp"><summary><h2>So löst du ihn ein</h2>${ikon("i-plus")}</summary>${clubKasse(st)}</details></div>
     <div class="frei-mitte"><p class="club-konto">Angemeldet als <b>${esc(KONTO.mail)}</b>. <button type="button" class="inline-link" data-abmelden>Abmelden</button></p>${CLUB_NOTIZ}</div>`;
 }
 /* An jeder Bestellung in „Meine Bestellungen“: welchen Code sie gebracht hat oder mit dem Versand bringt */
@@ -5382,13 +5371,14 @@ function clubAktualisieren() {
   clubBandZeigen();
   clubStreifenZeigen();
 }
-/* Nur mit dem Upgrade: Einstiege in den Kopfzeilen (vor „Meine Bestellungen“), in der Seitenleiste beider Guides, der Streifen im
-   Überblick beider Guides, das Band auf der Startseite, die Gruppe „Club“ in der Demo-Leiste und die Knöpfe für Code, E-Book, Geschenk
-   und Mails */
+/* Nur mit dem Upgrade: Einstiege in den Kopfzeilen der Startseite und der Seiten ohne Seitenleiste, in der Seitenleiste beider Guides,
+   der Streifen im Überblick beider Guides, das Band auf der Startseite, die Gruppe „Club“ in der Demo-Leiste und die Knöpfe für Code,
+   E-Book, Geschenk und Mails */
 function clubBauen() {
   if (!CLUB_AN) return;
-  /* In jeder Kopfzeile vor „Meine Bestellungen“, auf der Seite der Bestellungen vor WhatsApp; auf der Club-Seite selbst nicht */
-  $$(".start-kopf, .topleiste").forEach(kopf => { if (!kopf.closest("#club")) ($(".bestell-kopf", kopf) || $(".wa-kopf", kopf))?.insertAdjacentHTML("beforebegin", `<a class="club-kopf" href="#club" data-club-kopf></a>`); });
+  /* Auf der Startseite vor „Meine Bestellungen“, auf den Seiten ohne Seitenleiste davor bzw. vor WhatsApp; auf der Club-Seite selbst
+     nicht und in den Guides nicht mehr (Niklas am 11.12.: „das beides raus“, zusammen mit dem Knopf „Reise-Plan“) */
+  $$(".start-kopf, .frei-top").forEach(kopf => { if (!kopf.closest("#club")) ($(".bestell-kopf", kopf) || $(".wa-kopf", kopf))?.insertAdjacentHTML("beforebegin", `<a class="club-kopf" href="#club" data-club-kopf></a>`); });
   $$(".konto-link").forEach(a => a.insertAdjacentHTML("afterend", `<a class="nav-punkt club-link" href="#club" data-club-leiste></a>`));
   $$("[data-plan-teaser]").forEach(t => t.insertAdjacentHTML("beforebegin", `<a class="club-streifen" href="#club" data-club-streifen></a>`));
   $("[data-club-band]").hidden = false;
@@ -5446,7 +5436,7 @@ document.body.classList.toggle("vorteil-aus", !vorteilAktiv());
 allgemeinFuellen();
 setupFuellen();
 wissenBauen();
-druecktBauen();
+sitzCheckBauen();
 videosBauen();
 checkBauen();
 umfragenBauen();
