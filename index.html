@@ -1288,6 +1288,32 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .cr-info small { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.3; color: var(--muted); }
 .cr-text { margin-top: 16px; font-size: 16px; color: var(--text-2); }
 .cr-text b { color: var(--navy); }
+/* Auf der Club-Seite (seit 12.12., Niklas: „einfach bisschen cleaner“): die Stationen über die ganze Breite statt der drei großen Karten
+   und der Linie darunter. Wie bei den Stufen einer Treue-App ist deine Station größer, die erreichten tragen einen Haken, die offenen
+   sind blasser mit dem, was noch fehlt. Die kleineren Karten schrumpfen nach unten, damit die Linie überall auf einer Höhe bleibt */
+.club-abschnitt > .cr-text { margin-top: 6px; font-size: 17px; }
+.club-weg.gross { max-width: none; margin-top: 26px; }
+.club-weg.gross .cr-bild { width: calc(100% - 40px); max-width: 214px; margin-bottom: 26px; transform-origin: 0 100%; }
+.club-weg.gross li:not(.jetzt) .cr-bild { transform: scale(.84); }
+.club-weg.gross .mini-karte { padding: 12px 14px 13px; border-radius: 12px; }
+.club-weg.gross .mk-logo { height: 18px; }
+.club-weg.gross .mk-wert b { font-size: 32px; }
+.club-weg.gross .mk-wert small { font-size: 14px; }
+.club-weg.gross .cr-extra.buch { width: 56px; right: -18px; }
+.club-weg.gross .cr-extra.buch b { font-size: 10px; }
+.club-weg.gross .cr-extra.geschenk { width: 64px; height: 64px; right: -18px; border-radius: 12px; }
+.club-weg.gross .cr-info { padding: 18px 16px 0 0; }
+.club-weg.gross .cr-info b { font-size: 20px; }
+.club-weg.gross .cr-info span { font-size: 16.5px; }
+.club-weg.gross .cr-info small { font-size: 14.5px; }
+.cr-stand { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 15.5px; font-style: normal; font-weight: 700; color: var(--navy); }
+.cr-stand svg { flex: none; width: 16px; height: 16px; color: var(--muted); }
+.erreicht .cr-stand svg { color: var(--gruen); }
+.club-route .offen .cr-stand { color: var(--muted); }
+.cr-stand.du { padding: 4px 11px; border-radius: 999px; background: var(--blau-hell); box-shadow: inset 0 0 0 1.5px var(--blau); color: var(--blau-tief); }
+/* Deine Station in HiLo-Blau wie „Du bist hier“, statt des dunklen Rings im Band */
+.club-weg.gross .jetzt .mini-karte { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 0 0 3px #fff, 0 0 0 5px var(--blau), 0 16px 28px -18px rgba(22, 35, 46, .8); }
+.club-weg.gross .jetzt .cr-info::before { background: var(--blau); box-shadow: 0 0 0 4px var(--blau-linie); }
 /* Kleine Karte der Stufe über den Stationen und im Streifen im Guide: wie die große Karte, nur Logo, Wert und eine Zeile */
 .mini-karte { --ck-farbe: var(--club-tal); position: relative; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 1.586; padding: 8px 10px 9px; border-radius: 9px; background: radial-gradient(130% 100% at 100% 0%, rgba(255, 255, 255, .17), transparent 58%), var(--ck-farbe); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 10px 20px -14px rgba(22, 35, 46, .7); color: #fff; }
 .mini-karte.pass { --ck-farbe: var(--club-pass); }
@@ -1311,7 +1337,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .cs-faecher .tal { transform: translateX(-22px) rotate(-8deg); }
 .cs-faecher .pass { transform: translateY(-4px) rotate(-1deg); }
 .cs-faecher .gipfel { transform: translateX(22px) translateY(3px) rotate(6deg); }
-/* Club-Seite: oben die eigene Karte auf Navy mit dem Code, dann Stufen, Extras, Codes, So löst du ihn ein, So funktioniert der Club */
+/* Club-Seite: oben die eigene Karte auf Navy mit dem Code, dann So funktioniert der Club, deine Stufe, Extras, Codes, So löst du ihn ein */
 .club-inhalt > * + * { margin-top: 0; }
 .club-held { background: var(--navy); color: #fff; }
 .ch-raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 32px 64px; align-items: center; padding-block: 40px 46px; }
@@ -1321,19 +1347,19 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 /* Der persönliche Code: seit der 2. Runde am 09.12. ohne gestrichelten Gutschein-Rahmen und ohne Rot, eine ruhige weiße Fläche mit
    feiner Linie, der Code groß in der Schrift von HiLo zum Abtippen */
 .club-code { display: grid; gap: 8px; max-width: 470px; margin-top: 22px; padding: 16px 18px; border: 1px solid var(--linie); border-radius: 10px; background: #fff; color: var(--navy); }
-.club-held .club-code { border: 0; padding: 18px 20px; }
+.club-held .club-code { max-width: 580px; border: 0; padding: 18px 20px; }
 .cc-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 15.5px; font-weight: 600; color: var(--text-2); }
 .cc-kopf b { font-size: 24px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
 .cc-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.cc-code { flex: 1; min-width: 0; font-family: var(--schrift); font-size: 29px; font-weight: 700; letter-spacing: .07em; color: var(--navy); overflow-wrap: anywhere; }
+.cc-code { flex: 1 1 180px; min-width: 0; font-family: var(--schrift); font-size: 29px; font-weight: 700; letter-spacing: .07em; color: var(--navy); overflow-wrap: anywhere; }
 .cc-kopieren { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; border: 1.5px solid var(--feld-linie); border-radius: var(--radius); background: #fff; font: inherit; font-size: 15px; font-weight: 700; color: var(--navy); cursor: pointer; }
 .cc-kopieren:hover { border-color: var(--navy); }
 .cc-kopieren svg { width: 17px; height: 17px; }
 .cc-fuss { font-size: 14.5px; line-height: 1.4; color: var(--muted); }
-.ch-hinweis { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 15.5px; font-weight: 600; color: #9cc6ea; }
-.ch-hinweis svg { flex: none; width: 18px; height: 18px; }
-.club-held .knopf-reihe { margin-top: 24px; }
-.club-held .knopf.hell svg { width: 15px; height: 15px; }
+/* Was mit dem Versand kommt: ein ruhiger Hinweis auf Navy wie die Sprechblase einer App, kein Knopf */
+.ch-hinweis { display: flex; align-items: center; gap: 10px; max-width: 580px; margin-top: 12px; padding: 11px 14px; border-radius: 10px; background: rgba(255, 255, 255, .08); font-size: 15.5px; font-weight: 600; color: #fff; }
+.ch-hinweis svg { flex: none; width: 18px; height: 18px; color: #9cc6ea; }
+.cc-zeile .knopf svg { width: 15px; height: 15px; }
 .ch-karte { display: flex; justify-content: center; }
 /* Karte auf Navy: ein heller Rand trennt sie vom Grund, vor allem die nachtblaue am Gipfel */
 .club-held .club-karte { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 0 0 1px rgba(255, 255, 255, .16), 0 24px 44px -24px rgba(0, 0, 0, .6); }
@@ -1347,28 +1373,21 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .club-held .cr-extra.buch { box-shadow: 0 0 0 2px var(--navy), 0 8px 14px -8px rgba(0, 0, 0, .8); }
 .club-held .club-gruender { color: rgba(255, 255, 255, .66); }
 .club-held .club-gruender b { color: #fff; }
-.club-abschnitt { padding-top: 34px; }
+.club-abschnitt { padding-top: 40px; }
 .club-abschnitt h2 { font-size: 26px; }
 .club-abschnitt > .leise { max-width: 60ch; margin-top: 6px; }
-.club-leiter { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 18px 0 22px; }
-.cl-stufe { display: grid; gap: 10px; align-content: start; padding: 14px 14px 16px; border: 1px solid var(--linie); border-radius: 14px; background: #fff; }
-.cl-stufe.jetzt { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
-/* Noch nicht erreicht: die Farbe der Stufe bleibt zu ahnen, darüber ein Schloss */
-.cl-zu { position: relative; }
-.cl-stufe.zu .club-karte { filter: saturate(.45); opacity: .72; }
+/* Noch nicht erreichte Extras: die Farbe bleibt zu ahnen, darüber ein Schloss */
 .cl-schloss { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .94); color: var(--navy); box-shadow: 0 8px 20px -10px rgba(22, 35, 46, .6); }
 .cl-schloss svg { width: 22px; height: 22px; }
-.cl-bedingung { font-size: 16px; line-height: 1.4; color: var(--text-2); }
-.cl-stand { display: flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 700; color: var(--navy); }
-.cl-stand svg { flex: none; width: 17px; height: 17px; }
-.cl-stufe.erreicht .cl-stand svg { color: var(--gruen); }
-.cl-stufe.jetzt .cl-stand svg { color: var(--blau); }
-.cl-stufe.zu .cl-stand { color: var(--muted); }
-.club-zwei { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-/* Deine Codes und So löst du ihn ein zum Aufklappen, anfangs zu (Niklas am 11.12.: „ausklappbar machen“) */
-.club-klapp summary { padding: 0; }
-.club-klapp[open] summary { margin-bottom: 4px; }
-.club-klapp > div { max-width: none; color: inherit; }
+/* Deine Codes und So löst du ihn ein zum Aufklappen, anfangs zu (Niklas am 11.12.: „ausklappbar machen“), seit 12.12. als flache
+   Zeilen mit Linie wie die Fragen im Guide statt zweier Kästen nebeneinander */
+.club-zeilen { padding-top: 32px; }
+.club-klapp:last-child { border-bottom: 1px solid var(--linie); }
+.club-klapp summary { padding: 18px 0; }
+.club-klapp summary b { display: block; font-size: 21px; line-height: 1.2; }
+.club-klapp summary small { display: block; margin-top: 3px; font-size: 15.5px; font-weight: 400; color: var(--muted); }
+.club-klapp summary svg { width: 20px; height: 20px; }
+.club-klapp > div { max-width: 760px; padding-bottom: 22px; }
 .club-verlauf { list-style: none; margin-top: 10px; }
 .club-verlauf li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--linie-hell); }
 .club-verlauf b { display: block; font-size: 17px; color: var(--navy); }
@@ -1389,10 +1408,14 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .club-einsetzen { list-style: none; display: grid; gap: 8px; margin-top: 16px; }
 .club-einsetzen li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; font-size: 16px; color: var(--text-2); }
 .club-einsetzen svg { width: 18px; height: 18px; margin-top: 3px; color: var(--gruen); }
-.club-regeln { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 26px; margin-top: 16px; }
-.club-regeln li { display: grid; gap: 8px; align-content: start; }
-.club-regeln b { font-size: 17.5px; color: var(--navy); }
-.club-regeln p { font-size: 16px; color: var(--text-2); }
+/* So funktioniert der HiLo Club: vier Schritte der Reihe nach auf einer hellen Fläche, dazwischen ein Pfeil wie „Spend › Earn › Redeem“ */
+.club-regeln { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 16px; padding: 22px 0; border-radius: 14px; background: var(--flaeche); }
+.club-regeln li { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 12px; align-content: start; padding: 0 26px; }
+.club-regeln li + li::before { content: ""; position: absolute; top: 14px; left: -6px; width: 10px; height: 10px; border-top: 2px solid var(--feld-linie); border-right: 2px solid var(--feld-linie); transform: rotate(45deg); }
+.cg-ikon { grid-row: span 2; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--blau-tief); box-shadow: inset 0 0 0 1px var(--blau-linie); }
+.cg-ikon svg { width: 20px; height: 20px; }
+.club-regeln b { align-self: center; font-size: 18px; line-height: 1.2; color: var(--navy); }
+.club-regeln p { font-size: 15.5px; line-height: 1.45; color: var(--text-2); }
 .club-konto { margin-top: 30px; color: var(--text-2); }
 .club-inhalt .demo-notiz { margin-block: 18px 56px; }
 .club-inhalt .konto-karte { max-width: 720px; margin: 0; }
@@ -1407,20 +1430,21 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .bestell-summe .club-zeile dt { display: flex; align-items: center; gap: 8px; }
 .auswahl-club { display: inline-flex; align-items: center; gap: 8px; font-size: 15.5px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
 .auswahl-zeile:has(#auswahl-club:not([hidden])) { column-gap: 20px; }
-/* Extras ab Silber und Gold: E-Book und Geschenk als zwei ruhige Kacheln, noch nicht erreicht mit Schloss */
+/* Extras ab Pass und Gipfel: E-Book und Geschenk seit 12.12. flach auf heller Fläche ohne Rahmen, das Bild ohne eigenen Kasten; noch
+   nicht erreicht mit Schloss */
 .club-extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
-.ce-kachel { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; align-items: center; padding: 14px; border: 1px solid var(--linie); border-radius: 14px; background: #fff; }
+.ce-kachel { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 22px; align-items: center; padding: 18px 22px 18px 18px; border-radius: 14px; background: var(--flaeche); }
 .ce-bild { position: relative; }
-.ce-bild > img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 10px; object-fit: contain; background: var(--flaeche); mix-blend-mode: multiply; }
+.ce-bild > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply; }
 .ce-kachel.zu .ce-bild > img, .ce-kachel.zu .club-ebook { filter: saturate(.4); opacity: .6; }
 .ce-text h3 { margin-top: 2px; font-size: 21px; color: var(--navy); }
 .ce-text > p:not(.oberzeile) { margin-top: 6px; font-size: 16px; line-height: 1.45; color: var(--text-2); }
 .ce-text > p.oberzeile { font-size: 15px; }
-.ce-text .knopf { margin-top: 12px; }
+.ce-text .knopf { margin-top: 14px; }
 .ce-text .knopf svg { flex: none; width: 19px; height: 19px; }
 .ce-bild .cl-schloss { top: 10px; right: 10px; bottom: auto; }
 .ce-text > .ce-klein { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
-.ce-zu, .ce-drin { display: flex; align-items: center; gap: 7px; margin-top: 12px; font-size: 16px; font-weight: 700; color: var(--muted); }
+.ce-zu, .ce-drin { display: flex; align-items: center; gap: 7px; margin-top: 14px; font-size: 16px; font-weight: 700; color: var(--muted); }
 .ce-drin { color: var(--navy); }
 .ce-zu svg, .ce-drin svg { flex: none; width: 17px; height: 17px; }
 .ce-drin svg { color: var(--gruen); }
@@ -1475,30 +1499,44 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .club-faecher .ck-profil { margin: 6px 0 2px; }
   .club-faecher .tal { transform: translateX(-76px) translateY(-4px) rotate(-8deg); }
   .club-faecher .gipfel { transform: translateX(76px) translateY(4px) rotate(6deg); }
-  .club-abschnitt { padding-top: 26px; }
+  .club-abschnitt { padding-top: 30px; }
   .club-abschnitt h2 { font-size: 22px; }
-  .club-leiter { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .cl-stufe { grid-template-columns: 132px minmax(0, 1fr); align-items: center; column-gap: 14px; row-gap: 4px; }
-  .cl-stufe > :first-child { grid-row: span 2; }
+  .club-weg.gross .cr-bild { width: calc(100% - 24px); margin-bottom: 20px; }
+  .club-weg.gross .mk-wert b { font-size: 24px; }
+  .club-weg.gross .cr-info b { font-size: 18px; }
+  .club-weg.gross .cr-info span { font-size: 15px; }
+  .club-weg.gross .cr-info small { font-size: 13.5px; }
   .cl-schloss { right: 8px; bottom: 8px; width: 30px; height: 30px; }
   .cl-schloss svg { width: 17px; height: 17px; }
-  .cl-stufe .ck-satz, .cl-stufe .ck-nr { display: none; }
-  .cl-stufe .ck-stufe { font-size: 22px; }
-  .club-zwei { grid-template-columns: minmax(0, 1fr); }
+  .club-klapp summary b { font-size: 19px; }
   .club-verlauf li { grid-template-columns: 22px minmax(0, 1fr); }
   .cv-betrag { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; text-align: left; }
-  .club-regeln { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .club-regeln li { grid-template-columns: 42px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; }
-  .club-regeln .erinnern-ikon { grid-row: span 2; width: 42px; height: 42px; }
+  .club-regeln { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; padding: 20px 0; }
+  .club-regeln li { padding: 0 20px; }
+  .club-regeln li + li::before { display: none; }
   .club-extras { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .ce-kachel { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding: 12px; }
+  .ce-kachel { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 14px 16px 14px 14px; }
   .ce-text h3 { font-size: 19px; }
 }
-/* Handy: die Stationen zu zweit nebeneinander, ohne Linie; deine Station zeigt der Ring an der Karte, offene sind blasser */
+/* Handy: die Stationen zu zweit nebeneinander, ohne Linie; deine Station zeigt der Ring an der Karte, offene sind blasser. Auf der
+   Club-Seite untereinander, die Karte links, daneben Name, Wert und Stand */
 @media (max-width: 599px) {
   .club-route { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; }
   .cr-info { padding-top: 0; border-top: 0; }
   .cr-info::before { display: none; }
+  .club-weg.gross { margin-top: 18px; }
+  .club-weg.gross .club-route { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .club-weg.gross li { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 18px; align-items: center; padding: 14px 0; border-top: 1px solid var(--linie-hell); }
+  .club-weg.gross li:first-child { border-top: 0; }
+  .club-weg.gross .cr-bild { width: 100%; margin: 0; transform-origin: 50% 50%; }
+  .club-weg.gross .cr-extra.buch { width: 40px; right: -10px; }
+  .club-weg.gross .cr-extra.geschenk { width: 46px; height: 46px; right: -10px; }
+  .club-weg.gross .cr-info { padding: 0; }
+  .club-weg.gross .cr-stand { margin-top: 6px; }
+  .club-regeln { grid-template-columns: minmax(0, 1fr); padding: 18px 0; }
+  .club-regeln li { padding: 0 18px; }
+  /* Mit „Im Shop einlösen“: der Code über die ganze Breite, die beiden Knöpfe darunter */
+  .cc-zeile:has(.knopf) .cc-code { flex-basis: 100%; }
 }
 /* Schmale Handys mit Club: In der Kopfzeile wird „Frag das Team“ zum Symbol, sonst bliebe dem Produkt kein Platz */
 @media (max-width: 420px) {
@@ -5114,10 +5152,10 @@ function clubSatz(st) {
 const miniKarte = (id, gross, klein = "") => `<span class="mini-karte ${id}"><img class="mk-logo" src="${BILD("logo.webp")}" alt="" width="107" height="68"><span class="mk-wert"><b>${gross}</b>${klein ? `<small>${klein}</small>` : ""}</span></span>`;
 /* Der Weg im Club (seit der 2. Runde am 09.12. statt bunter Felder und der Liste der Stufen): Tal, Pass, Gipfel und „Danach“ auf einer
    Linie, je mit dem, was sie bringen und ab wann. Seit der 3. Runde (Niklas: „hier bitte noch visualisieren die sachen“) über jeder
-   Station ein Bild: die kleine Karte mit dem Wert des Codes, am Pass dazu das E-Book, am Gipfel das Geschenk; ohne Bilder (bilder:
-   false), wo die großen Karten schon stehen (Club-Seite, „Deine Stufe“). Mit st (angemeldet) sind die erreichten Stationen gefüllt,
-   deine hat einen Ring, die offenen sind blasser; darunter steht, wie weit du bist */
-function clubWeg(st = null, { bilder = true } = {}) {
+   Station ein Bild: die kleine Karte mit dem Wert des Codes, am Pass dazu das E-Book, am Gipfel das Geschenk. Mit st (angemeldet) sind
+   die erreichten Stationen gefüllt, deine hat einen Ring, die offenen sind blasser. Auf der Club-Seite (gross, seit 12.12., Niklas:
+   „einfach bisschen cleaner“) über die ganze Breite statt der drei großen Karten, deine Station größer, an jeder ihr Stand */
+function clubWeg(st = null, { gross = false } = {}) {
   const stationen = [
     ...CLUB_STUFEN.map(s => ({ name: s.name, ab: s.ab, bringt: `${s.dauer ? "einmal " : ""}${prozentText(s.prozent)}${clubPlus(s)}`, karte: [s.id, prozentText(s.prozent), s.dauer ? "einmal" : "Code"], extra: s.extra })),
     { name: "Danach", ab: CLUB_DAUER_AB, bringt: `${prozentText(CLUB_GIPFEL.dauer)} dauerhaft`, karte: [CLUB_GIPFEL.id, prozentText(CLUB_GIPFEL.dauer), "dauerhaft"], extra: null }
@@ -5125,26 +5163,26 @@ function clubWeg(st = null, { bilder = true } = {}) {
   const extraBild = x => (x === "ebook" ? `<span class="cr-extra buch"><img src="${BILD("wissen-radreise.webp")}" alt=""><b>E-Book</b></span>` : x === "geschenk" ? `<img class="cr-extra geschenk" src="${clubGeschenk().bild}" alt="">` : "");
   const jetzt = !st ? -1 : st.code && st.code.dauer ? stationen.length - 1 : CLUB_STUFEN.indexOf(st.stufe);
   const art = i => (!st ? "" : i < jetzt ? ' class="erreicht"' : i === jetzt ? ' class="jetzt" aria-current="step"' : ' class="offen"');
-  const liste = stationen.map((x, i) => `<li${art(i)}>${bilder ? `<span class="cr-bild" aria-hidden="true">${miniKarte(...x.karte)}${extraBild(x.extra)}</span>` : ""}<div class="cr-info"><b>${x.name}</b><span>${x.bringt}</span><small>ab der ${x.ab}.\u00a0Bestellung</small></div></li>`).join("");
-  const text = !st ? "" : st.naechste ? `<b>${st.anzahl} von ${st.naechste.ab} versendeten Bestellungen</b> bis ${st.naechste.zum}` : st.code && st.code.dauer ? `<b>${st.anzahl} versendete Bestellungen</b>, du sparst dauerhaft ${prozentText(st.code.prozent)}` : `<b>${st.anzahl} versendete Bestellungen</b>, du bist am Gipfel`;
-  return `<div class="club-weg"><ol class="club-route" aria-label="Stufen im HiLo Club">${liste}</ol>${text ? `<p class="cr-text">${text}</p>` : ""}</div>`;
+  const stand = (x, i) => {
+    if (!gross || !st) return "";
+    if (i < jetzt) return `<em class="cr-stand">${ikon("i-haken")}Erreicht</em>`;
+    if (i === jetzt) return `<em class="cr-stand du">Du bist hier</em>`;
+    const noch = clubNoch(st, x);
+    return `<em class="cr-stand">${ikon(noch ? "i-schloss" : "i-paket")}${noch ? `Noch ${anzahlBestellungen(noch)}` : "Kommt mit dem Versand"}</em>`;
+  };
+  const liste = stationen.map((x, i) => `<li${art(i)}><span class="cr-bild" aria-hidden="true">${miniKarte(...x.karte)}${extraBild(x.extra)}</span><div class="cr-info"><b>${x.name}</b><span>${x.bringt}</span><small>ab der ${x.ab}.\u00a0Bestellung</small>${stand(x, i)}</div></li>`).join("");
+  const text = gross ? "" : clubWegText(st);
+  return `<div class="club-weg${gross ? " gross" : ""}"><ol class="club-route" aria-label="Stufen im HiLo Club">${liste}</ol>${text ? `<p class="cr-text">${text}</p>` : ""}</div>`;
 }
-/* Alle drei Stufen nebeneinander: erreicht, deine Stufe, noch zu (mit Schloss und wie viele Bestellungen fehlen) */
-function clubLeiter(st) {
-  const jetzt = CLUB_STUFEN.indexOf(st.stufe);
-  return `<ol class="club-leiter">${CLUB_STUFEN.map((s, i) => {
-    const art = i < jetzt ? "erreicht" : i === jetzt ? "jetzt" : "zu";
-    const noch = clubNoch(st, s);
-    const stand = art === "erreicht" ? `${ikon("i-haken")}Erreicht` : art === "jetzt" ? `${ikon("i-stern")}Deine Stufe` : noch ? `${ikon("i-schloss")}Noch ${anzahlBestellungen(noch)}` : `${ikon("i-paket")}Kommt mit dem Versand`;
-    const karte = clubKarte(s, { klasse: "klein" });
-    return `<li class="cl-stufe ${art}">${art === "zu" ? `<div class="cl-zu">${karte}<span class="cl-schloss">${ikon("i-schloss")}</span></div>` : karte}<p class="cl-bedingung">ab der ${s.ab}.\u00a0Bestellung</p><p class="cl-stand">${stand}</p></li>`;
-  }).join("")}</ol>`;
-}
-/* Der persönliche Code wie ein Gutschein: Wert, Code zum Kopieren, bis wann er gilt (nach dem Gipfel: dauerhaft) */
-function clubCodeBox(code) {
+/* Wie weit du bist, unter den Stationen im Band und auf der Club-Seite über ihnen */
+const clubWegText = st => (!st ? "" : st.naechste ? `<b>${st.anzahl} von ${st.naechste.ab} versendeten Bestellungen</b> bis ${st.naechste.zum}` : st.code && st.code.dauer ? `<b>${st.anzahl} versendete Bestellungen</b>, du sparst dauerhaft ${prozentText(st.code.prozent)}` : `<b>${st.anzahl} versendete Bestellungen</b>, du bist am Gipfel`);
+/* Der persönliche Code: Wert, Code zum Kopieren, bis wann er gilt (nach dem Gipfel: dauerhaft). Auf der Club-Seite mit „Im Shop
+   einlösen“ in derselben Fläche, damit Code und Knopf eins sind */
+function clubCodeBox(code, { einloesen = false } = {}) {
   const kopf = code.dauer ? "Dein Code, dauerhaft für jede Bestellung" : "Dein Code für die nächste Bestellung";
   const fuss = code.dauer ? `Gilt dauerhaft und nur für dich, zusammen mit ${VORTEIL.code}.` : `Gilt bis ${clubDatum(code.bis)}, einmal und nur für dich, zusammen mit ${VORTEIL.code}.`;
-  return `<div class="club-code"><p class="cc-kopf"><span>${kopf}</span><b>−${prozentText(code.prozent)}</b></p><p class="cc-zeile"><code class="cc-code">${code.text}</code><button type="button" class="cc-kopieren" data-club-kopieren="${code.text}">${ikon("i-kopieren")}<span>Kopieren</span></button></p><p class="cc-fuss">${fuss}</p></div>`;
+  const shop = einloesen ? `<a class="knopf klein" href="${esc(`${SHOP}/discount/${code.text}?redirect=/`)}" target="_blank" rel="noopener">Im Shop einlösen${ikon("i-extern")}</a>` : "";
+  return `<div class="club-code"><p class="cc-kopf"><span>${kopf}</span><b>−${prozentText(code.prozent)}</b></p><p class="cc-zeile"><code class="cc-code">${code.text}</code><button type="button" class="cc-kopieren" data-club-kopieren="${code.text}">${ikon("i-kopieren")}<span>Kopieren</span></button>${shop}</p><p class="cc-fuss">${fuss}</p></div>`;
 }
 /* Extras: am Pass das E-Book, am Gipfel einmal das Geschenk. Noch nicht erreicht mit Schloss und wie viele Bestellungen fehlen */
 function clubExtras(st) {
@@ -5190,15 +5228,17 @@ function clubKasse(st) {
     </div>
     <ul class="club-einsetzen"><li>${ikon("i-haken")}<span>Oder gib den Code in der Kasse bei „Rabattcode“ ein.</span></li><li>${ikon("i-haken")}<span>Er gilt zusammen mit ${VORTEIL.code}${g ? " und deinem Geschenk" : ""}.</span></li><li>${ikon("i-haken")}<span>${code && code.dauer ? "Für jede Bestellung, nur für dich, ohne Ablauf." : `Einmal einlösbar, nur für dich, ${CLUB_GUELTIG_TAGE} Tage lang.`}</span></li></ul>`;
 }
+/* So funktioniert der HiLo Club: seit 12.12. (Niklas: „einfach bisschen cleaner“, Vorbild eine Treue-App mit „Spend › Earn › Redeem“)
+   die vier Schritte des Clubs der Reihe nach in einer Leiste statt vier Spalten mit grauen Kreisen */
 function clubRegeln() {
   const [tal, pass, gipfel] = CLUB_STUFEN;
   const r = [
-    ["i-paket", "Nach jeder Bestellung", `kommt ein persönlicher Code für die nächste, sobald sie versendet ist: ${prozentText(tal.prozent)} im Tal, ${prozentText(pass.prozent)} am Pass, ${prozentText(gipfel.prozent)} am Gipfel.`],
-    ["i-stern", "Deine Stufe", "richtet sich nach der Zahl deiner versendeten Bestellungen. Bestellungen vor deiner Anmeldung zählen mit."],
-    ["i-geschenk", "Extras", "Am Pass das E-Book, am Gipfel einmal ein Geschenk."],
-    ["i-uhr", `Danach dauerhaft ${prozentText(gipfel.dauer)}`, `Nach dem Gipfel gilt dein Code für jede Bestellung, ohne Ablauf. Die Codes davor gelten ${CLUB_GUELTIG_TAGE} Tage, einmal und nur für dich.`]
+    ["i-paket", "Bestellen", "Jede versendete Bestellung zählt für deine Stufe, auch die vor deiner Anmeldung."],
+    ["i-prozent", "Code bekommen", `Mit dem Versand kommt dein persönlicher Code für die nächste Bestellung. Er gilt ${CLUB_GUELTIG_TAGE} Tage, einmal und nur für dich.`],
+    ["i-gipfel", "Aufsteigen", `${prozentText(tal.prozent)} im Tal, ${prozentText(pass.prozent)} und das <span class="ohne-umbruch">E-Book</span> am Pass, einmal ${prozentText(gipfel.prozent)} und ein Geschenk am Gipfel.`],
+    ["i-uhr", "Dauerhaft sparen", `Nach dem Gipfel gilt dein Code mit ${prozentText(gipfel.dauer)} für jede Bestellung, ohne Ablauf.`]
   ];
-  return `<ul class="club-regeln">${r.map(([i, t, x]) => `<li><span class="erinnern-ikon">${ikon(i)}</span><b>${t}</b><p>${x}</p></li>`).join("")}</ul>`;
+  return `<ol class="club-regeln">${r.map(([i, t, x]) => `<li><span class="cg-ikon">${ikon(i)}</span><b>${t}</b><p>${x}</p></li>`).join("")}</ol>`;
 }
 const CLUB_NOTIZ = `<p class="demo-notiz">Test-Hub, Upgrade „HiLo Club“: Prozente, Laufzeit, E-Book und Geschenk sind Beispiele, die Codes erfunden. Im Shop legt Shopify Flow jeden Code beim Versand an (nur für diese Kundin, bis zum Gipfel einmal und ${CLUB_GUELTIG_TAGE} Tage, danach dauerhaft) und meldet ihn an Klaviyo, das ihn per Mail schickt; der Guide zeigt denselben Code aus dem Kundenkonto. <button type="button" class="inline-link" data-club-mails>So sehen die Mails aus</button>. Im Paket „Hub“ ohne Upgrade gibt es nichts davon.</p>`;
 /* Kopfzeilen und Seitenleiste mit dem Berg als Zeichen (seit der 2. Runde am 09.12. statt bunter Farbfelder): abgemeldet „HiLo Club“,
@@ -5264,14 +5304,15 @@ function clubZeigen() {
   }
   const st = clubStand(), name = kundeVorname();
   const kommt = st.kommt ? `<p class="ch-hinweis">${ikon("i-paket")}Mit dem Versand von ${st.kommt.b.name} kommt dein nächster Code: ${clubBringt(st.kommt)}.</p>` : "";
-  const einloesen = st.code ? `<div class="knopf-reihe"><a class="knopf hell" href="${esc(`${SHOP}/discount/${st.code.text}?redirect=/`)}" target="_blank" rel="noopener">Im Shop einlösen${ikon("i-extern")}</a></div>` : "";
+  /* Deine Codes und So löst du ihn ein: seit 12.12. flache Zeilen zum Aufklappen statt zweier Kästen, anfangs zu */
+  const klapp = (titel, satz, inhalt) => `<details class="club-klapp"><summary><span><b>${titel}</b><small>${satz}</small></span>${ikon("i-plus")}</summary><div>${inhalt}</div></details>`;
   feld.innerHTML = `<section class="club-held"><div class="frei-mitte ch-raster"><div class="ch-text"><p class="oberzeile">HiLo Club</p><h1 id="club-titel">${clubTitel(st, name)}</h1><p>${clubSatz(st)}</p>
-      ${st.code ? clubCodeBox(st.code) : ""}${kommt}${einloesen}</div>
+      ${st.code ? clubCodeBox(st.code, { einloesen: true }) : ""}${kommt}</div>
       <div class="ch-karte">${clubKarte(st.stufe, { klasse: "glanz", kunde: { name, seit: st.seit, code: st.code } })}</div></div></section>
     ${regeln}
-    <section class="frei-mitte club-abschnitt" aria-labelledby="club-stufen-titel"><h2 id="club-stufen-titel">Deine Stufe</h2><p class="leise">Deine Stufe richtet sich nach der Zahl deiner versendeten Bestellungen. Bis zum Gipfel bringt jede Stufe mehr, danach sparst du dauerhaft ${prozentText(CLUB_GIPFEL.dauer)}.</p>${clubLeiter(st)}${clubWeg(st, { bilder: false })}</section>
+    <section class="frei-mitte club-abschnitt" aria-labelledby="club-stufen-titel"><h2 id="club-stufen-titel">Deine Stufe</h2><p class="cr-text">${clubWegText(st)}</p>${clubWeg(st, { gross: true })}</section>
     <section class="frei-mitte club-abschnitt" aria-labelledby="club-extras-titel"><h2 id="club-extras-titel">Deine Extras</h2>${clubExtras(st)}</section>
-    <div class="frei-mitte club-abschnitt club-zwei"><details class="block club-klapp"><summary><h2>Deine Codes</h2>${ikon("i-plus")}</summary>${clubVerlauf(st)}</details><details class="block club-klapp"><summary><h2>So löst du ihn ein</h2>${ikon("i-plus")}</summary>${clubKasse(st)}</details></div>
+    <div class="frei-mitte club-abschnitt club-zeilen">${klapp("Deine Codes", "Was dir jede Bestellung gebracht hat", clubVerlauf(st))}${klapp("So löst du ihn ein", "Dein Code in der Kasse von hilosports.de", clubKasse(st))}</div>
     <div class="frei-mitte"><p class="club-konto">Angemeldet als <b>${esc(KONTO.mail)}</b>. <button type="button" class="inline-link" data-abmelden>Abmelden</button></p>${CLUB_NOTIZ}</div>`;
 }
 /* An jeder Bestellung in „Meine Bestellungen“: welchen Code sie gebracht hat oder mit dem Versand bringt */
