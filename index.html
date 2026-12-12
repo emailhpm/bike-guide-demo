@@ -5389,7 +5389,8 @@ function clubMailHtml(m) {
     <div class="mv-text">
       <p class="mv-copy">Hallo${name ? ` ${esc(name)}` : ""}, ${satz}</p>
       <div class="mv-code"><small>Dein Code</small><b>${code}</b><span>−${prozentText(prozent)} ${m.dauer ? "auf jede Bestellung" : "auf deine nächste Bestellung"}</span><small>${gilt}</small></div>
-      <p class="mv-mitte"><a class="mv-knopf navy" href="#club" data-dialog-zu>Deinen Club im HiLo Guide ansehen</a></p>
+      <p class="mv-mitte"><a class="mv-knopf" href="${esc(`${SHOP}/discount/${code}?redirect=/`)}" target="_blank" rel="noopener">Im Shop einlösen</a></p>
+      <p class="mv-mitte"><a class="mv-link" href="#club" data-dialog-zu>Deinen Club im HiLo Guide ansehen</a></p>
       ${block}
     </div>
     <div class="mv-fuss"><p class="mv-claim">Von Radfahrern für Radfahrer</p><p>Du bekommst diese Mail als Mitglied im HiLo Club. <span>Abmelden</span></p></div>`;
@@ -5401,7 +5402,7 @@ function clubMailZeigen(i) {
   const wann = m.dauer ? `Sobald die ${CLUB_DAUER_AB}.\u00a0Bestellung versendet ist, einmal. Der Code gilt danach für jede weitere Bestellung` : `Sobald die ${s.ab}.\u00a0Bestellung versendet ist`;
   $("[data-club-mv-reiter]", d).innerHTML = CLUB_MAILS.map((x, j) => `<button type="button" data-club-mv-nr="${j}" aria-pressed="${j === i}"><b>Mail ${j + 1}</b><span>${x.dauer ? "Danach" : x.s.name}</span></button>`).join("");
   $("[data-club-mv-inhalt]", d).innerHTML = `
-    <dl class="mv-meta"><dt>Wann</dt><dd>${wann}</dd><dt>Auslöser</dt><dd>Shopify Flow legt den Code an und meldet ihn an Klaviyo (Ereignis „Club Code“)</dd><dt>Von</dt><dd>Rebekka und Sebastian von HiLo sports</dd><dt>Betreff</dt><dd class="mv-betreff">${esc(betreff)}</dd><dt>Vorschau</dt><dd>${esc(vorschau)}</dd></dl>
+    <dl class="mv-meta"><dt>Wann</dt><dd>${wann}</dd><dt>Auslöser</dt><dd>Shopify Flow legt den Code an und meldet ihn an Klaviyo (Ereignis „Club Code“), der Flow „HiLo Club: dein Code“ schickt die Mail der Stufe</dd><dt>Von</dt><dd>Rebekka und Sebastian von HiLo sports</dd><dt>Betreff</dt><dd class="mv-betreff">${esc(betreff)}</dd><dt>Vorschau</dt><dd>${esc(vorschau)}</dd></dl>
     <div class="mv-buehne"><article class="mv-mail" aria-label="Mail ${i + 1}: ${esc(betreff)}">${clubMailHtml(m)}</article></div>
     <p class="demo-notiz">Test-Hub: So kämen die Mails aus Klaviyo. Der Code ist derselbe wie im Guide, weil Shopify Flow ihn einmal anlegt und an beide gibt. Verschickt wird nichts.</p>`;
 }
