@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin-Dashboard</title>
+<!-- Admin-Dashboard für alle Hubs (seit 17.12.2026, Spec docs/superpowers/specs/2026-12-17-admin-dashboard-design.md). Niklas:
+     „admin dashboard sollte aber für jeden hub kunden ungefähr gleiche funktion haben, mitt kleinen abweichungen wenn nötig“.
+     Diese Datei ist für alle Kunden gleich. Was je Kunde abweicht, steht in kunden/<kunde>/admin/kunde.js (window.ADMIN_KUNDE,
+     Felder erklärt in kunden/_vorlage/admin/kunde.js). Ansehen: im Repo admin/index.html?kunde=<kunde> (ohne Server), im Demo-Link
+     des Kunden unter /admin/ (kunde.js liegt daneben), als Einzeldatei aus admin/einzeldatei.js. Im Test rechnet das Dashboard
+     Beispieldaten aus den Werten in kunde.js; live kämen sie aus Hub, Shopify und Klaviyo (Spec, „Daten live“) -->
+<style>
+/* Neutral für alle Kunden (Niklas am 17.12.: „Neutral, mit Logo und Farbe des Shops“). Nur --akzent kommt aus kunde.js */
+:root {
+  --akzent: #2f6fd0;
+  --akzent-hell: color-mix(in srgb, var(--akzent) 10%, #fff);
+  --akzent-linie: color-mix(in srgb, var(--akzent) 32%, #fff);
+  --akzent-tief: color-mix(in srgb, var(--akzent) 80%, #000);
+  --text: #171a20; --text-2: #3d4451; --muted: #5f6775; --leise: #858c98;
+  --grund: #fff; --flaeche: #f5f6f8; --spur: #eceef2;
+  --linie: #e1e4e9;
+  --gut: #1c7a3d; --gut-hell: #e8f3ec; --schlecht: #b3261e;
+  --radius: 8px;
+  --schrift: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { font: 15px/1.45 var(--schrift); color: var(--text); background: var(--grund); -webkit-font-smoothing: antialiased; }
+a { color: var(--akzent-tief); }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+.zahl { font-variant-numeric: tabular-nums; }
+.versteckt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Kopf: Logo des Shops, Titel, Zeitraum und Produkt */
+.kopf { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 12px 32px; background: rgba(255, 255, 255, .97); border-bottom: 1px solid var(--linie); }
+.marke { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.logo { display: block; width: auto; height: 30px; max-width: 150px; object-fit: contain; }
+.marke-text { padding-left: 14px; border-left: 1px solid var(--linie); line-height: 1.25; }
+.marke-text b { display: block; font-size: 16px; font-weight: 650; }
+.marke-text small { display: block; font-size: 13px; color: var(--muted); }
+.beispiel { padding: 2px 9px; border: 1px dashed var(--leise); border-radius: 999px; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.segment { display: inline-flex; padding: 3px; border-radius: var(--radius); background: var(--flaeche); }
+.segment button { padding: 6px 12px; border: 0; border-radius: 6px; background: none; font-size: 14px; color: var(--text-2); white-space: nowrap; cursor: pointer; }
+.segment button:hover { color: var(--text); }
+.segment button[aria-pressed="true"] { background: #fff; box-shadow: inset 0 0 0 1px var(--linie); font-weight: 600; color: var(--text); }
+.wahl { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.wahl select { max-width: 280px; padding: 7px 32px 7px 11px; border: 1px solid var(--linie); border-radius: var(--radius); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235f6775' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center / 11px; color: var(--text); appearance: none; cursor: pointer; }
+
+/* Menü links, Inhalt rechts */
+.rahmen { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 48px; max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+.leiste { position: sticky; top: 72px; align-self: start; display: grid; gap: 2px; padding: 26px 0; }
+.leiste a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 6px; font-size: 14.5px; color: var(--text-2); text-decoration: none; }
+.leiste a:hover { background: var(--flaeche); color: var(--text); }
+.leiste a[aria-current="true"] { background: var(--akzent-hell); font-weight: 600; color: var(--akzent-tief); }
+.zaehler { min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--akzent); font-size: 12px; font-weight: 600; line-height: 20px; color: #fff; text-align: center; }
+main { min-width: 0; }
+
+/* Abschnitte: flach, durch Linien getrennt, kein Kasten im Kasten */
+.abschnitt { padding: 30px 0 38px; border-bottom: 1px solid var(--linie); }
+.abschnitt:last-child { border-bottom: 0; }
+.abschnitt-kopf { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin-bottom: 18px; }
+.abschnitt h2 { font-size: 21px; font-weight: 650; letter-spacing: -.005em; }
+.quelle { font-size: 13px; color: var(--leise); }
+.block { min-width: 0; }
+.block + .block { margin-top: 30px; }
+.block h3 { margin-bottom: 12px; font-size: 15.5px; font-weight: 600; }
+.block h3 small { margin-left: 4px; font-size: 13.5px; font-weight: 400; color: var(--muted); }
+.block h4 { margin-bottom: 10px; font-size: 14.5px; font-weight: 600; color: var(--text-2); }
+.block h3 + .hinweis { margin: -6px 0 12px; }
+.raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 52px; }
+.raster > .block + .block { margin-top: 0; }
+.raster .breit { grid-column: 1 / -1; }
+.abstand { margin-top: 26px; }
+.hinweis { font-size: 13.5px; color: var(--muted); }
+.leer { padding: 18px 0; color: var(--muted); }
+
+/* Kennzahlen als eine Leiste mit Trennlinien statt einzelner Karten. Flex statt Raster: Bricht die Leiste um (am Handy zu zweit),
+   füllt die letzte Zeile die ganze Breite, ohne leere graue Felder */
+.kennzahlen { display: flex; flex-wrap: wrap; gap: 1px; background: var(--linie); border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; }
+.kz { flex: 1 1 160px; padding: 15px 18px 14px; background: #fff; }
+.kz-label { font-size: 13px; color: var(--muted); }
+.kz-wert { margin-top: 3px; font-size: 27px; font-weight: 650; line-height: 1.15; letter-spacing: -.01em; }
+.kz-fuss { margin-top: 3px; font-size: 13px; color: var(--muted); }
+.kennzahlen + .hinweis { margin-top: 10px; }
+.plus { font-weight: 600; color: var(--gut); }
+.minus { font-weight: 600; color: var(--schlecht); }
+
+/* Säulen: Verlauf über die Zeit, Monate im Plan */
+.diagramm { margin-top: 28px; }
+.diagramm-kopf { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin-bottom: 10px; }
+.diagramm-kopf h3, .diagramm-kopf h4 { margin: 0; }
+.diagramm-kopf span { font-size: 13px; color: var(--muted); }
+.saeulen { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; align-items: end; gap: 3px; height: 150px; border-bottom: 1px solid var(--linie); }
+.saeulen.klein { height: 110px; }
+.saeule { display: block; height: var(--h); min-height: 2px; border-radius: 3px 3px 0 0; background: var(--akzent); }
+.saeule:hover { background: var(--akzent-tief); }
+/* Beschriftung unter den Säulen: mittig unter der Säule, die erste und letzte bündig am Rand, damit nichts über die Seite ragt */
+.achse { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 3px; height: 18px; margin-top: 6px; font-size: 12px; color: var(--leise); }
+.achse span { position: relative; }
+.achse i { position: absolute; top: 0; left: 50%; font-style: normal; white-space: nowrap; transform: translateX(-50%); }
+.achse span:first-child i { left: 0; transform: none; }
+.achse span:last-child i { left: auto; right: 0; transform: none; }
+
+/* Balken: Name, Balken, Zahl und Anteil */
+.balken { list-style: none; display: grid; gap: 9px; }
+.balken li { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr) 96px; align-items: center; gap: 12px; font-size: 14px; }
+.b-name { line-height: 1.3; color: var(--text-2); }
+.b-name small { font-size: 12.5px; color: var(--leise); }
+.zweizeilig .b-name small { display: block; margin-top: 1px; }
+.b-spur { display: block; height: 8px; border-radius: 4px; background: var(--spur); overflow: hidden; }
+.b-fuell { display: block; height: 100%; border-radius: 4px; background: var(--akzent); }
+.b-wert { text-align: right; white-space: nowrap; color: var(--text); }
+.b-wert small { display: inline-block; min-width: 38px; margin-left: 6px; font-size: 12.5px; color: var(--leise); }
+
+/* Einblick: eine Frage, ein geteilter Balken (bei HiLo „Eher daheim oder auf Reisen?“) */
+.einblick { margin-bottom: 30px; padding: 18px 20px 16px; border-radius: var(--radius); background: var(--flaeche); }
+.einblick h3 { margin-bottom: 4px; }
+.einblick > .hinweis { max-width: 72ch; }
+.teilung { display: flex; height: 14px; margin-top: 14px; border-radius: 7px; background: var(--spur); overflow: hidden; }
+.teilung span:nth-child(1), .legende li:nth-child(1) .punkt { background: var(--akzent); }
+.teilung span:nth-child(2), .legende li:nth-child(2) .punkt { background: var(--akzent-linie); }
+.teilung span:nth-child(3), .legende li:nth-child(3) .punkt { background: var(--leise); }
+.legende { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 10px; font-size: 14px; color: var(--text-2); }
+.legende li { display: flex; align-items: baseline; gap: 8px; }
+.legende b { color: var(--text); white-space: nowrap; }
+.punkt { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+.einblick-fuss { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+
+/* Tabelle der Top-Produkte */
+.tabelle { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabelle th { padding: 0 0 8px; border-bottom: 1px solid var(--linie); font-size: 12.5px; font-weight: 500; color: var(--muted); text-align: left; }
+.tabelle td { padding: 9px 0; border-bottom: 1px solid var(--linie); vertical-align: top; color: var(--text-2); }
+.tabelle th + th, .tabelle td + td { padding-left: 16px; text-align: right; white-space: nowrap; }
+.tabelle td + td { font-variant-numeric: tabular-nums; color: var(--text); }
+.tabelle td small { display: block; font-size: 12.5px; color: var(--leise); }
+
+/* Stufen (bei HiLo der Club): eine Leiste mit Trennlinien wie die Kennzahlen */
+.stufen { display: flex; flex-wrap: wrap; gap: 1px; background: var(--linie); border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; }
+.stufe { flex: 1 1 140px; display: grid; gap: 4px; padding: 14px 16px; background: #fff; }
+.stufe-name { font-size: 13.5px; font-weight: 600; color: var(--text-2); }
+.stufe-wert { font-size: 22px; font-weight: 650; }
+.stufe .b-spur { height: 6px; margin-top: 4px; }
+
+/* Feedback */
+.fb-filter { display: inline-flex; gap: 6px; margin-bottom: 14px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid var(--linie); border-radius: 999px; background: #fff; font-size: 13.5px; cursor: pointer; }
+.chip[aria-pressed="true"] { border-color: var(--akzent-linie); background: var(--akzent-hell); font-weight: 600; color: var(--akzent-tief); }
+.fb-liste { list-style: none; border-top: 1px solid var(--linie); }
+.fb { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid var(--linie); }
+.fb:last-child { border-bottom: 0; }
+.fb-meta { display: grid; align-content: start; justify-items: start; gap: 6px; font-size: 13px; color: var(--muted); }
+.status { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.status.neu { background: var(--akzent-hell); color: var(--akzent-tief); }
+.status.gelesen { background: var(--spur); color: var(--text-2); }
+.status.erledigt { background: var(--gut-hell); color: var(--gut); }
+.fb-wo { font-size: 13px; color: var(--muted); }
+.fb-text { margin-top: 2px; max-width: 72ch; font-size: 15px; }
+.fb-von { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.fb.erledigt .fb-text { color: var(--muted); }
+.fb-aktionen { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+.knopf { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 6px; background: var(--text); font-size: 14px; font-weight: 600; color: #fff; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.knopf:hover { background: #2c323c; }
+.knopf.zweit { background: #fff; box-shadow: inset 0 0 0 1px var(--linie); color: var(--text); }
+.knopf.zweit:hover { box-shadow: inset 0 0 0 1px var(--leise); }
+
+/* Mehr Details: Links zu den Werkzeugen */
+.werkzeuge { list-style: none; border-top: 1px solid var(--linie); }
+.werkzeuge li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--linie); }
+.werkzeuge b { font-size: 15px; }
+.werkzeuge p { font-size: 13.5px; color: var(--muted); }
+.werkzeuge a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.werkzeuge a:hover { text-decoration: underline; }
+.werkzeuge svg { width: 13px; height: 13px; }
+
+.fuss { max-width: 1320px; margin: 0 auto; padding: 8px 32px 40px; }
+.demo-notiz { max-width: 980px; margin-left: 244px; padding: 11px 14px; border: 1.5px dashed var(--linie); border-radius: var(--radius); font-size: 13px; color: var(--muted); }
+.fehler { margin: 40px auto; max-width: 640px; padding: 16px 18px; border-radius: var(--radius); background: #fdeceb; color: var(--schlecht); }
+
+@media (max-width: 980px) {
+  .kopf { position: static; padding: 12px 18px; }
+  .rahmen { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 18px; }
+  .leiste { position: sticky; top: 0; z-index: 9; display: flex; gap: 4px; margin: 0 -18px; padding: 8px 18px; overflow-x: auto; background: rgba(255, 255, 255, .97); border-bottom: 1px solid var(--linie); scrollbar-width: none; }
+  .leiste a { flex: none; padding: 6px 10px; }
+  html { scroll-padding-top: 64px; }
+  .raster { grid-template-columns: minmax(0, 1fr); }
+  .fuss { padding: 8px 18px 32px; }
+  .demo-notiz { margin-left: 0; }
+}
+@media (max-width: 600px) {
+  .marke-text small { max-width: 160px; }
+  .filter { width: 100%; }
+  .segment { flex: 1; }
+  .segment button { flex: 1; padding: 6px 4px; }
+  .wahl { width: 100%; }
+  .wahl select { flex: 1; max-width: none; }
+  .abschnitt h2 { font-size: 19px; }
+  .kz { padding: 13px 14px 12px; }
+  .kz-wert { font-size: 23px; }
+  .balken li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .b-spur { grid-column: 1 / -1; grid-row: 2; }
+  .fb { grid-template-columns: minmax(0, 1fr); }
+  .fb-meta { display: flex; align-items: center; gap: 10px; }
+  .fb-aktionen { flex-direction: row; }
+  .werkzeuge li { align-items: flex-start; flex-direction: column; gap: 6px; }
+}
+</style>
+</head>
+<body>
+<header class="kopf">
+  <div class="marke">
+    <img class="logo" data-logo alt="">
+    <div class="marke-text"><b>Admin-Dashboard</b><small data-untertitel></small></div>
+    <span class="beispiel" title="Im Test ausgedachte Zahlen, live kommen sie aus Hub, Shopify und Klaviyo">Beispieldaten</span>
+  </div>
+  <div class="filter">
+    <div class="segment" role="group" aria-label="Zeitraum" data-zeitraum></div>
+    <label class="wahl"><span>Produkt</span><select data-produkt></select></label>
+  </div>
+</header>
+<div class="rahmen">
+  <nav class="leiste" aria-label="Bereiche des Dashboards" data-nav></nav>
+  <main data-inhalt></main>
+</div>
+<footer class="fuss"><p class="demo-notiz" data-notiz></p></footer>
+
+<script>
+"use strict";
+/* Tage mit Beispieldaten: 730, damit auch 12 Monate einen Zeitraum davor zum Vergleich haben */
+const TAGE = 730;
+const ZEITRAEUME = [[7, "7 Tage"], [30, "30 Tage"], [90, "90 Tage"], [365, "12 Monate"]];
+/* Anteile wachsen mit dem Zeitraum: Wer länger dabei ist, öffnet mehr Bereiche */
+const LAENGE = { 7: .78, 30: 1, 90: 1.12, 365: 1.24 };
+const STATUS_TEXT = { neu: "Neu", gelesen: "Gelesen", erledigt: "Erledigt" };
+/* Für alle Kunden gleich, in kunde.js unter links ersetzbar */
+const STANDARD_LINKS = [
+  ["Microsoft Clarity", "Heatmaps und Aufnahmen: wo Kunden im Hub klicken und wie weit sie scrollen", "https://clarity.microsoft.com/"],
+  ["Klaviyo", "Mails, Flows und die Ereignisse aus dem Hub", "https://www.klaviyo.com/dashboard"],
+  ["Shopify", "Bestellungen und Rabattcodes", "https://admin.shopify.com/"]
+];
+const IKON_EXTERN = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5h-3v9h9v-3M9.5 2.5h4v4M13.5 2.5L8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const PARAM = new URLSearchParams(location.search);
+const stand = { tage: 30, produkt: "", feedback: "offen" };
+let K, DATEN, FEEDBACK;
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const zahl = n => Math.round(n).toLocaleString("de-DE");
+const euro = n => Math.round(n).toLocaleString("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+const euroGenau = n => n.toLocaleString("de-DE", { style: "currency", currency: "EUR" });
+const prozent = (a, b) => (b > 0 ? Math.round(a / b * 100) : 0);
+const summe = (liste, f = x => x) => liste.reduce((s, x) => s + f(x), 0);
+const tagMonat = d => d.toLocaleDateString("de-DE", { day: "numeric", month: "numeric" });
+const datumLang = d => d.toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
+const monatKurz = d => d.toLocaleDateString("de-DE", { month: "short" }).replace(".", "");
+const MONATE = Array.from({ length: 12 }, (_, m) => new Date(2026, m, 15));
+
+/* Fester Zufall je Kunde und Ansicht: dieselbe Ansicht zeigt immer dieselben Beispielzahlen */
+function zufall(text) {
+  let h = 2166136261;
+  for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => {
+    h = (h + 0x6d2b79f5) | 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ---------- Beispieldaten: je Tag Besuche, neue Anmeldungen und Bestellungen aus dem Hub, nach Saison und Wochenende aus kunde.js.
+   Angemeldet am Ende jedes Tages rückwärts ab heute (beispiel.angemeldet, bei HiLo 1.000 wie auf der Startseite des Hubs) ---------- */
+function tageBauen() {
+  const b = K.beispiel, r = zufall(`${K.id}|tage`), heute = new Date();
+  heute.setHours(12, 0, 0, 0);
+  const tage = [];
+  for (let i = TAGE - 1; i >= 0; i--) {
+    const d = new Date(heute);
+    d.setDate(heute.getDate() - i);
+    const saison = b.saison[d.getMonth()], we = d.getDay() === 0 || d.getDay() === 6 ? b.wochenende ?? 1 : 1;
+    tage.push({
+      d,
+      besuche: b.besucheProTag * saison * we * (.72 + r() * .56),
+      neu: b.neuProTag * saison * (.4 + r() * 1.2),
+      bestellungen: K.verkaeufe.bestellungenProTag * saison * we * (.55 + r() * .9),
+      wert: .85 + r() * .3
+    });
+  }
+  let angemeldet = b.angemeldet;
+  for (let i = tage.length - 1; i >= 0; i--) { tage[i].angemeldet = angemeldet; angemeldet -= tage[i].neu; }
+  return tage;
+}
+const produkt = id => K.produkte.find(p => p.id === id);
+/* Gilt ein Eintrag (mit oder ohne Produkt) für den gewählten Produkt-Filter? */
+const gilt = id => !stand.produkt || !id || id === stand.produkt;
+const produktAnteil = id => (id ? produkt(id).anteil : 1);
+/* ⌀ Bestellwert aus den Produkten, die im gewählten Guide verkauft werden: Preis nach Anteil, Artikel je Bestellung, Rabatt */
+function bestellwert() {
+  const v = K.verkaeufe, liste = v.produkte.filter(p => gilt(p[3]));
+  return summe(liste, p => p[1] * p[2]) / summe(liste, p => p[2]) * v.artikelProBestellung * (1 - v.rabatt);
+}
+/* Zeitraum (versatz 1 = der gleich lange Zeitraum davor). Aktiv sind angemeldete Kunden, die den Hub im Zeitraum mindestens
+   einmal geöffnet haben: bei vielen Besuchen nähert sich das allen Angemeldeten an. wiederkehr = Besuche je aktivem Kunde in 30 Tagen,
+   in längeren Zeiträumen kommen aktive Kunden öfter wieder (Faktor (Tage / 30) hoch 0,6) */
+function zeitraum(versatz = 0) {
+  const n = stand.tage, ende = TAGE - n * versatz, teil = DATEN.slice(ende - n, ende), f = produktAnteil(stand.produkt);
+  const angemeldet = teil.at(-1).angemeldet * f, besuche = summe(teil, t => t.besuche) * f;
+  const aktiv = angemeldet * (1 - Math.exp(-besuche / (angemeldet * K.beispiel.wiederkehr * (n / 30) ** .6)));
+  const wert = bestellwert();
+  return {
+    n, teil, f, angemeldet, besuche, aktiv, wert,
+    neu: summe(teil, t => t.neu) * f,
+    bestellungen: summe(teil, t => t.bestellungen) * f,
+    umsatz: summe(teil, t => t.bestellungen * t.wert) * f * wert
+  };
+}
+/* Verteilt eine Zahl nach Gewichten, je Ansicht leicht anders, damit Filter sichtbar etwas ändern */
+function verteilen(gesamt, gewichte, schluessel) {
+  const r = zufall(`${K.id}|${stand.tage}|${stand.produkt}|${schluessel}`);
+  const g = gewichte.map(w => w * (.88 + r() * .24)), s = summe(g);
+  return g.map(x => (s > 0 ? gesamt * x / s : 0));
+}
+const schwanken = (wert, schluessel) => wert * (.92 + zufall(`${K.id}|${stand.tage}|${stand.produkt}|${schluessel}`)() * .16);
+const planZahl = z => (K.plan ? schwanken(z.aktiv * Math.min(.95, K.plan.anteil * LAENGE[z.n]), `plan-${z.teil[0].d.toDateString()}`) : 0);
+
+/* ---------- Bausteine ---------- */
+const kz = (label, wert, fuss = "") => `<div class="kz"><p class="kz-label">${label}</p><p class="kz-wert zahl">${wert}</p>${fuss ? `<p class="kz-fuss">${fuss}</p>` : ""}</div>`;
+function veraenderung(jetzt, vorher) {
+  if (vorher < 1) return "";
+  const p = Math.round((jetzt / vorher - 1) * 100);
+  return p === 0 ? "wie im Zeitraum davor" : `<span class="${p > 0 ? "plus" : "minus"}">${p > 0 ? "+" : "−"}${Math.abs(p)}\u00a0%</span> zum Zeitraum davor`;
+}
+const abschnitt = (id, titel, quelle, inhalt) => `<section class="abschnitt" id="${id}" aria-labelledby="t-${id}"><div class="abschnitt-kopf"><h2 id="t-${id}">${esc(titel)}</h2>${quelle ? `<p class="quelle">${quelle}</p>` : ""}</div>${inhalt}</section>`;
+/* Balken je Zeile { name, zusatz, wert }. Mit basis zeigt jede Zeile ihren Anteil daran, und 100 % Breite ist die basis.
+   zweizeilig: der Zusatz steht unter dem Namen (bei langen Zusätzen wie den Codes) */
+function balken(zeilen, { basis = 0, format = zahl, zweizeilig = false } = {}) {
+  const voll = basis || Math.max(...zeilen.map(z => z.wert), 1);
+  return `<ul class="balken${zweizeilig ? " zweizeilig" : ""}">${zeilen.map(z => `<li><span class="b-name">${esc(z.name)}${z.zusatz ? ` <small>${esc(z.zusatz)}</small>` : ""}</span><span class="b-spur" aria-hidden="true"><span class="b-fuell" style="width:${Math.min(100, z.wert / voll * 100).toFixed(1)}%"></span></span><span class="b-wert zahl">${format(z.wert)}${basis ? `<small>${prozent(z.wert, basis)}\u00a0%</small>` : ""}</span></li>`).join("")}</ul>`;
+}
+const absteigend = zeilen => [...zeilen].sort((a, b) => b.wert - a.wert);
+/* Säulen über die Zeit: bis 30 Tage je Tag, 90 Tage je Woche, 12 Monate je Monat */
+function eimer(teil, wert) {
+  const n = teil.length;
+  if (n <= 30) {
+    return teil.map((t, i) => ({
+      wert: wert([t]), titel: t.d.toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "numeric" }),
+      achse: n <= 7 ? t.d.toLocaleDateString("de-DE", { weekday: "short" }).replace(".", "") : (n - 1 - i) % 7 === 0 ? tagMonat(t.d) : ""
+    }));
+  }
+  if (n <= 90) {
+    const liste = [];
+    for (let ende = n; ende > 0; ende -= 7) liste.unshift(teil.slice(Math.max(0, ende - 7), ende));
+    return liste.map((w, i) => ({ wert: wert(w), titel: `${tagMonat(w[0].d)} bis ${tagMonat(w.at(-1).d)}`, achse: (liste.length - 1 - i) % 2 === 0 ? tagMonat(w[0].d) : "" }));
+  }
+  const monate = new Map();
+  for (const t of teil) {
+    const k = `${t.d.getFullYear()}-${t.d.getMonth()}`;
+    if (!monate.has(k)) monate.set(k, []);
+    monate.get(k).push(t);
+  }
+  return [...monate.values()].slice(-12).map(m => ({ wert: wert(m), titel: m[0].d.toLocaleDateString("de-DE", { month: "long", year: "numeric" }), achse: monatKurz(m[0].d) }));
+}
+const eimerName = n => (n <= 30 ? "je Tag" : n <= 90 ? "je Woche" : "je Monat");
+function saeulen(liste, format, name, klasse = "") {
+  const max = Math.max(...liste.map(e => e.wert), 1);
+  return `<div class="saeulen ${klasse}" role="img" aria-label="${esc(`${name}: ${liste.length} Säulen, höchster Wert ${format(max)}`)}">${liste.map(e => `<span class="saeule" style="--h:${Math.max(1.5, e.wert / max * 100).toFixed(1)}%" title="${esc(`${e.titel}: ${format(e.wert)}`)}"></span>`).join("")}</div><div class="achse" aria-hidden="true">${liste.map(e => `<span>${e.achse ? `<i>${esc(e.achse)}</i>` : ""}</span>`).join("")}</div>`;
+}
+const zeitraumText = z => `${datumLang(z.teil[0].d)} bis ${datumLang(z.teil.at(-1).d)}`;
+const vergleichText = n => (n === 365 ? "den 12 Monaten" : `den ${n} Tagen`);
+const nurText = id => (id && !stand.produkt ? `nur ${produkt(id).kurz}` : "");
+
+/* ---------- Abschnitte ---------- */
+function ueberblick(z, v) {
+  const fb = FEEDBACK.filter(f => gilt(f.produkt) && f.tage < z.n), offen = FEEDBACK.filter(f => gilt(f.produkt) && f.status !== "erledigt").length;
+  const plan = planZahl(z), planVorher = planZahl(v);
+  return abschnitt("ueberblick", "Überblick", `${zeitraumText(z)}, verglichen mit ${vergleichText(z.n)} davor`, `
+    <div class="kennzahlen">
+      ${kz("Angemeldete Kunden", zahl(z.angemeldet), `+${zahl(z.neu)} neu im Zeitraum`)}
+      ${kz("Aktiv im Zeitraum", zahl(z.aktiv), veraenderung(z.aktiv, v.aktiv))}
+      ${kz("Umsatz aus dem Hub", euro(z.umsatz), veraenderung(z.umsatz, v.umsatz))}
+      ${K.plan ? kz(esc(K.plan.kennzahl), zahl(plan), veraenderung(plan, planVorher)) : ""}
+      ${kz("Feedback", zahl(fb.length), `${offen} offen`)}
+    </div>
+    <p class="hinweis">Aktiv: angemeldete Kunden, die den Hub im Zeitraum mindestens einmal geöffnet haben.</p>
+    <div class="block diagramm">
+      <div class="diagramm-kopf"><h3>Besuche im Hub</h3><span>${eimerName(z.n)}, zusammen ${zahl(z.besuche)}</span></div>
+      ${saeulen(eimer(z.teil, ts => summe(ts, t => t.besuche) * z.f), zahl, "Besuche im Hub")}
+    </div>`);
+}
+function nutzung(z) {
+  const lf = LAENGE[z.n];
+  const bereiche = absteigend(K.bereiche.filter(b => gilt(b.produkt)).map(b => ({
+    name: b.name, zusatz: nurText(b.produkt),
+    wert: schwanken(z.aktiv * (stand.produkt ? 1 : produktAnteil(b.produkt)) * Math.min(.97, b.anteil * lf), `bereich-${b.name}`)
+  })));
+  const zeilen = (liste, gesamt, schluessel) => { const w = verteilen(gesamt, liste.map(x => x[1]), schluessel); return liste.map((x, i) => ({ name: x[0], wert: w[i] })); };
+  const inhalte = K.inhalte ? K.inhalte.werte.filter(i => gilt(i[2])) : [];
+  const gelesen = z.besuche * (K.inhalte?.anteil ?? 0);
+  return abschnitt("nutzung", "Nutzung", `Aus dem Hub, anonym gezählt${stand.produkt ? `, nur der Guide zu ${esc(produkt(stand.produkt).name)}` : ""}`, `
+    <div class="raster">
+      <div class="block"><h3>Bereiche im Hub <small>Anteil der aktiven Kunden</small></h3>${balken(bereiche, { basis: z.aktiv })}</div>
+      <div class="block">
+        <h3>Einstieg <small>Besuche nach Herkunft</small></h3>${balken(absteigend(zeilen(K.einstiege, z.besuche, "einstieg")), { basis: z.besuche })}
+        <h3 class="abstand">Gerät</h3>${balken(zeilen(K.geraete, z.besuche, "geraet"), { basis: z.besuche })}
+        ${inhalte.length ? `<h3 class="abstand">${esc(K.inhalte.titel)} <small>Aufrufe</small></h3>${balken(absteigend(zeilen(inhalte, gelesen, "inhalte")).slice(0, 5))}` : ""}
+      </div>
+    </div>`);
+}
+function einblick(e, z, plan) {
+  const w = verteilen(100, e.teile.map(t => t[1]), `einblick-${e.titel}`), pct = w.map(Math.round);
+  pct[0] += 100 - summe(pct);
+  return `<div class="einblick"><h3>${esc(e.titel)}</h3>${e.text ? `<p class="hinweis">${esc(e.text)}</p>` : ""}
+    <div class="teilung" role="img" aria-label="${esc(e.teile.map((t, i) => `${t[0]} ${pct[i]} %`).join(", "))}">${pct.map(p => `<span style="width:${p}%"></span>`).join("")}</div>
+    <ul class="legende">${e.teile.map((t, i) => `<li><span class="punkt" aria-hidden="true"></span><span>${esc(t[0])}</span><b class="zahl">${pct[i]}\u00a0%</b></li>`).join("")}</ul>
+    ${K.plan ? `<p class="einblick-fuss">${prozent(plan, z.aktiv)}\u00a0% der aktiven Kunden haben im Zeitraum ${esc(K.plan.satz)}.</p>` : ""}</div>`;
+}
+function frage(f, gesamt, i) {
+  const w = verteilen(gesamt, f.art === "monate" ? f.werte : f.werte.map(x => x[1]), `frage-${i}`);
+  if (f.art === "monate") {
+    const liste = MONATE.map((d, m) => ({ wert: w[m], titel: d.toLocaleDateString("de-DE", { month: "long" }), achse: monatKurz(d) }));
+    return `<div class="block breit"><div class="diagramm-kopf"><h4>${esc(f.titel)}</h4><span>Pläne je Monat</span></div>${saeulen(liste, zahl, f.titel, "klein")}</div>`;
+  }
+  const zeilen = f.werte.map((x, j) => ({ name: x[0], wert: w[j] }));
+  return `<div class="block"><h4>${esc(f.titel)}</h4>${balken(f.sortieren === false ? zeilen : absteigend(zeilen), { basis: gesamt })}</div>`;
+}
+function check(c, z) {
+  if (!gilt(c.produkt)) return `<div class="block"><h3>${esc(c.name)}</h3><p class="hinweis">Den ${esc(c.name)} gibt es nur im Guide zu ${esc(produkt(c.produkt).name)}.</p></div>`;
+  const gesamt = schwanken(z.aktiv * (stand.produkt ? 1 : produktAnteil(c.produkt)) * Math.min(.9, c.anteil * LAENGE[z.n]), `check-${c.name}`);
+  const w = verteilen(gesamt, c.werte.map(x => x[1]), `check-${c.name}`);
+  return `<div class="block"><h3>${esc(c.name)} <small>${zahl(gesamt)} Antworten auf „${esc(c.frage)}“${c.produkt && !stand.produkt ? `, ${esc(nurText(c.produkt))}` : ""}</small></h3>${balken(absteigend(c.werte.map((x, i) => ({ name: x[0], wert: w[i] }))), { basis: gesamt })}</div>`;
+}
+function antworten(z) {
+  const plan = planZahl(z), p = K.plan;
+  const teile = (K.einblicke ?? []).map(e => einblick(e, z, plan));
+  if (p) teile.push(`<div class="block"><h3>${esc(p.name)} <small>${zahl(plan)} im Zeitraum, davon ${prozent(plan * p.mitMail, plan)}\u00a0% ${esc(p.mitMailText)}</small></h3><div class="raster">${p.fragen.map((f, i) => frage(f, plan, i)).join("")}</div></div>`);
+  for (const c of K.checks ?? []) teile.push(check(c, z));
+  const quellen = [p ? `aus Klaviyo (Ereignis „${esc(p.ereignis)}“)` : "", K.checks?.length || K.einblicke?.length ? "aus dem Hub (anonym gezählt)" : ""].filter(Boolean).join(" und ");
+  return abschnitt("antworten", "Was deine Kunden angeben", quellen[0].toUpperCase() + quellen.slice(1), teile.join(""));
+}
+function verkaeufe(z, v) {
+  const V = K.verkaeufe, liste = V.produkte.filter(p => gilt(p[3]));
+  const anteil = verteilen(1, liste.map(p => p[1] * p[2]), "produkte");
+  const top = liste.map((p, i) => ({ name: p[0], preis: p[1], umsatz: z.umsatz * anteil[i], stueck: z.umsatz * anteil[i] / (p[1] * (1 - V.rabatt)) }))
+    .filter(p => Math.round(p.stueck) > 0).sort((a, b) => b.umsatz - a.umsatz).slice(0, 8);
+  const orte = V.orte.filter(o => gilt(o[2])), ortWerte = verteilen(z.bestellungen, orte.map(o => o[1]), "orte");
+  const codes = V.codes.map(c => ({ name: c[0], zusatz: c[1], wert: schwanken(z.bestellungen * c[2], `code-${c[0]}`) }));
+  const kaeufer = Math.min(z.bestellungen * .9, z.aktiv);
+  return abschnitt("verkaeufe", "Verkäufe aus dem Hub", "Aus Shopify: Bestellungen über Links aus dem Hub und aus den Mails zum Hub, mit ihren Rabattcodes", `
+    <div class="kennzahlen">
+      ${kz("Umsatz", euro(z.umsatz), veraenderung(z.umsatz, v.umsatz))}
+      ${kz("Bestellungen", zahl(z.bestellungen), veraenderung(z.bestellungen, v.bestellungen))}
+      ${kz("⌀ Bestellwert", z.bestellungen >= 1 ? euroGenau(z.umsatz / z.bestellungen) : "–")}
+      ${kz("Aktive Kunden mit Kauf", `${prozent(kaeufer, z.aktiv)}\u00a0%`, `${zahl(kaeufer)} von ${zahl(z.aktiv)}`)}
+    </div>
+    <div class="block diagramm">
+      <div class="diagramm-kopf"><h3>Umsatz</h3><span>${eimerName(z.n)}</span></div>
+      ${saeulen(eimer(z.teil, ts => summe(ts, t => t.bestellungen * t.wert) * z.f * z.wert), euro, "Umsatz aus dem Hub")}
+    </div>
+    <div class="raster abstand">
+      <div class="block"><h3>Top-Produkte</h3>
+        <table class="tabelle"><thead><tr><th scope="col">Produkt</th><th scope="col">Stück</th><th scope="col">Umsatz</th></tr></thead>
+        <tbody>${top.map(p => `<tr><td>${esc(p.name)}<small>${euroGenau(p.preis)}</small></td><td>${zahl(p.stueck)}</td><td>${euro(p.umsatz)}</td></tr>`).join("")}</tbody></table>
+      </div>
+      <div class="block"><h3>Wo im Hub gekauft <small>Bestellungen</small></h3>${balken(absteigend(orte.map((o, i) => ({ name: o[0], zusatz: nurText(o[2]), wert: ortWerte[i] }))), { basis: z.bestellungen })}
+        <h3 class="abstand">Codes in den Bestellungen</h3>${balken(codes, { basis: z.bestellungen, zweizeilig: true })}
+      </div>
+    </div>`);
+}
+function feedbackDatum(f) {
+  return f.tage === 0 ? "heute" : f.tage === 1 ? "gestern" : f.datum.toLocaleDateString("de-DE", { day: "numeric", month: "short" });
+}
+function feedbackZeile(f) {
+  const vorname = f.name.split(" ")[0];
+  const mail = `mailto:${f.mail}?subject=${encodeURIComponent(`Dein Feedback zum ${K.hub}`)}&body=${encodeURIComponent(`Hallo ${vorname},\n\ndanke für dein Feedback zum ${K.hub}.\n\n\nViele Grüße`)}`;
+  return `<li class="fb ${f.status}"><div class="fb-meta"><time datetime="${f.datum.toISOString().slice(0, 10)}">${feedbackDatum(f)}</time><span class="status ${f.status}">${STATUS_TEXT[f.status]}</span></div>
+    <div><p class="fb-wo">${esc([f.produkt ? produkt(f.produkt).name : "", f.seite].filter(Boolean).join(", "))}</p><p class="fb-text">${esc(f.text)}</p><p class="fb-von">${esc(f.name)}, ${esc(f.mail)}</p></div>
+    <div class="fb-aktionen"><a class="knopf" href="${esc(mail)}">Antworten</a><button type="button" class="knopf zweit" data-fb-status="${f.nr}">${f.status === "erledigt" ? "Wieder öffnen" : "Erledigt"}</button></div></li>`;
+}
+function feedback() {
+  const liste = FEEDBACK.filter(f => gilt(f.produkt)), offen = liste.filter(f => f.status !== "erledigt");
+  const zeigen = stand.feedback === "alle" ? liste : offen;
+  return abschnitt("feedback", "Feedback", "Aus dem Feedback im Hub. Neues kommt zusätzlich per Mail an dich und an HPM", `
+    <div class="fb-filter" role="group" aria-label="Feedback filtern">
+      <button type="button" class="chip" data-fb="offen" aria-pressed="${stand.feedback !== "alle"}">Offen <span class="zahl">${offen.length}</span></button>
+      <button type="button" class="chip" data-fb="alle" aria-pressed="${stand.feedback === "alle"}">Alle <span class="zahl">${liste.length}</span></button>
+    </div>
+    ${zeigen.length ? `<ul class="fb-liste">${zeigen.map(feedbackZeile).join("")}</ul>` : `<p class="leer">Alles erledigt. Neues Feedback erscheint hier und kommt per Mail.</p>`}`);
+}
+/* Extras je Kunde: Kennzahlen aus einer Basis (angemeldet, aktiv, besuche, bestellungen, plan) mal faktor, mit quote als Anteil davon;
+   dazu Stufen (Leiste wie die Kennzahlen) oder eine Verteilung als Balken */
+function extra(x, z) {
+  const basis = { angemeldet: z.angemeldet, aktiv: z.aktiv, besuche: z.besuche, bestellungen: z.bestellungen, plan: planZahl(z) };
+  /* Bestände (Basis angemeldet) genau, Bewegungen leicht schwankend. Gleiche Basis und gleicher Faktor ergeben dieselbe Zahl, damit
+     z. B. „Codes eingelöst“ zu „Codes verschickt“ passt und eine Verteilung zu ihrer Kennzahl */
+  const menge = (name = "aktiv", faktor = 1) => (name === "angemeldet" ? basis[name] * faktor : schwanken(basis[name] * faktor, `extra-${x.id}-${name}-${faktor}`));
+  const zahlen = x.kennzahlen.map(k => {
+    const b = menge(k.basis, k.faktor);
+    if (k.quote == null) return kz(esc(k.label), zahl(b), esc(k.text ?? ""));
+    const q = Math.min(.99, schwanken(k.quote, `quote-${x.id}-${k.label}`));
+    return kz(esc(k.label), `${Math.round(q * 100)}\u00a0%`, `${zahl(b * q)} von ${zahl(b)}${k.text ? ` ${esc(k.text)}` : ""}`);
+  }).join("");
+  let unten = "";
+  if (x.stufen) {
+    const gesamt = menge(x.stufen.basis ?? "angemeldet", x.stufen.faktor), w = verteilen(gesamt, x.stufen.werte.map(s => s[1]), `stufen-${x.id}`);
+    unten = `<div class="block abstand"><h3>${esc(x.stufen.titel)}</h3><div class="stufen">${x.stufen.werte.map((s, i) => `<div class="stufe"><p class="stufe-name">${esc(s[0])}</p><p class="stufe-wert zahl">${zahl(w[i])}</p><p class="kz-fuss">${prozent(w[i], gesamt)}\u00a0%</p><span class="b-spur" aria-hidden="true"><span class="b-fuell" style="width:${prozent(w[i], gesamt)}%"></span></span></div>`).join("")}</div></div>`;
+  }
+  if (x.verteilung) {
+    const gesamt = menge(x.verteilung.basis, x.verteilung.faktor), w = verteilen(gesamt, x.verteilung.werte.map(s => s[1]), `verteilung-${x.id}`);
+    unten += `<div class="block abstand"><h3>${esc(x.verteilung.titel)}</h3>${balken(x.verteilung.werte.map((s, i) => ({ name: s[0], wert: w[i] })), { basis: gesamt })}</div>`;
+  }
+  return abschnitt(`extra-${x.id}`, x.titel, esc(x.quelle ?? ""), `<div class="kennzahlen">${zahlen}</div>${unten}`);
+}
+function werkzeuge() {
+  return abschnitt("werkzeuge", "Mehr Details", "Für alles, was das Dashboard nicht zeigt", `<ul class="werkzeuge">${(K.links ?? STANDARD_LINKS).map(([name, text, url]) => `<li><div><b>${esc(name)}</b><p>${esc(text)}</p></div><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)} öffnen${IKON_EXTERN}</a></li>`).join("")}</ul>`);
+}
+
+/* ---------- Zeichnen, Menü, Filter ---------- */
+function zeichnen() {
+  const z = zeitraum(), v = zeitraum(1), hatAntworten = K.plan || K.checks?.length || K.einblicke?.length;
+  $("[data-inhalt]").innerHTML = [ueberblick(z, v), nutzung(z), hatAntworten ? antworten(z) : "", verkaeufe(z, v), feedback(), ...(K.extras ?? []).map(x => extra(x, z)), werkzeuge()].join("");
+  const offen = FEEDBACK.filter(f => gilt(f.produkt) && f.status !== "erledigt").length;
+  const punkte = [["ueberblick", "Überblick"], ["nutzung", "Nutzung"], ...(hatAntworten ? [["antworten", "Antworten"]] : []), ["verkaeufe", "Verkäufe"], ["feedback", "Feedback", offen], ...(K.extras ?? []).map(x => [`extra-${x.id}`, x.titel]), ["werkzeuge", "Mehr Details"]];
+  const aktuell = $("[data-nav] [aria-current='true']")?.dataset.ziel ?? "ueberblick";
+  $("[data-nav]").innerHTML = punkte.map(([id, name, n]) => `<a href="#${id}" data-ziel="${id}" aria-current="${id === aktuell}">${esc(name)}${n ? `<span class="zaehler" aria-label="${n} offen">${n}</span>` : ""}</a>`).join("");
+  $$("[data-zeitraum] button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.tage) === stand.tage)));
+  beobachten();
+}
+let beobachter;
+/* Menü zeigt, welcher Abschnitt gerade oben steht */
+function beobachten() {
+  beobachter?.disconnect();
+  beobachter = new IntersectionObserver(eintraege => {
+    const sichtbar = eintraege.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+    if (!sichtbar) return;
+    $$("[data-nav] a").forEach(a => a.setAttribute("aria-current", String(a.dataset.ziel === sichtbar.target.id)));
+  }, { rootMargin: "-90px 0px -55% 0px" });
+  $$(".abschnitt").forEach(s => beobachter.observe(s));
+}
+function linkSetzen() {
+  const q = new URLSearchParams(location.search);
+  q.set("zeitraum", stand.tage);
+  if (stand.produkt) q.set("produkt", stand.produkt); else q.delete("produkt");
+  try { history.replaceState(null, "", `${location.pathname}?${q}${location.hash}`); } catch { /* file:// in manchen Browsern: Link bleibt, wie er ist */ }
+}
+function start() {
+  K = window.ADMIN_KUNDE;
+  if (!K) { fehler("Keine Einstellungen gefunden (window.ADMIN_KUNDE fehlt)."); return; }
+  document.documentElement.style.setProperty("--akzent", K.farbe);
+  document.title = `Admin-Dashboard ${K.name}`;
+  const logo = $("[data-logo]");
+  logo.src = K.logo.startsWith("data:") ? K.logo : `${window.ADMIN_BASIS ?? "../"}${K.logo}`;
+  logo.alt = K.name;
+  $("[data-untertitel]").textContent = K.untertitel ?? `für den ${K.hub}`;
+  $("[data-notiz]").textContent = `Beispieldaten: Im Test rechnet das Dashboard die Zahlen aus festen Werten für ${K.name}, das Feedback ist ausgedacht. Live kommen die Zahlen aus dem Hub (anonym gezählt), aus Shopify und aus Klaviyo. „Erledigt“ gilt hier nur bis zum Neuladen.`;
+  const tage = Number(PARAM.get("zeitraum"));
+  stand.tage = ZEITRAEUME.some(([t]) => t === tage) ? tage : 30;
+  stand.produkt = produkt(PARAM.get("produkt")) ? PARAM.get("produkt") : "";
+  $("[data-zeitraum]").innerHTML = ZEITRAEUME.map(([t, name]) => `<button type="button" data-tage="${t}" aria-pressed="${t === stand.tage}">${name}</button>`).join("");
+  $("[data-produkt]").innerHTML = `<option value="">Alle Produkte</option>${K.produkte.map(p => `<option value="${esc(p.id)}"${p.id === stand.produkt ? " selected" : ""}>${esc(p.name)}</option>`).join("")}`;
+  const heute = new Date();
+  heute.setHours(12, 0, 0, 0);
+  FEEDBACK = (K.feedback ?? []).map((f, nr) => ({ ...f, nr, datum: new Date(heute.getTime() - f.tage * 86400000) })).sort((a, b) => a.tage - b.tage);
+  DATEN = tageBauen();
+  zeichnen();
+  $("[data-zeitraum]").addEventListener("click", e => {
+    const b = e.target.closest("[data-tage]");
+    if (!b) return;
+    stand.tage = Number(b.dataset.tage);
+    linkSetzen();
+    zeichnen();
+  });
+  $("[data-produkt]").addEventListener("change", e => { stand.produkt = e.target.value; linkSetzen(); zeichnen(); });
+  $("[data-inhalt]").addEventListener("click", e => {
+    const filter = e.target.closest("[data-fb]"), status = e.target.closest("[data-fb-status]");
+    if (filter) { stand.feedback = filter.dataset.fb; zeichnen(); $("#feedback").scrollIntoView({ block: "start" }); }
+    if (status) {
+      const f = FEEDBACK.find(x => x.nr === Number(status.dataset.fbStatus));
+      f.status = f.status === "erledigt" ? "neu" : "erledigt";
+      zeichnen();
+    }
+  });
+}
+function fehler(text) {
+  $("[data-inhalt]").innerHTML = `<p class="fehler">${esc(text)} Im Repo: admin/index.html?kunde=&lt;kunde&gt; öffnen.</p>`;
+}
+
+/* Woher die Einstellungen kommen: in der Einzeldatei stehen sie schon drin, im Repo ../kunden/<kunde>/admin/kunde.js (?kunde=),
+   im Demo-Link kunde.js im selben Ordner. ADMIN_BASIS ist der Hub-Ordner, von dem aus das Logo liegt */
+(() => {
+  if (window.ADMIN_KUNDE) { start(); return; }
+  const id = PARAM.get("kunde"), imRepo = !!id && /^[a-z0-9_-]+$/.test(id);
+  window.ADMIN_BASIS = imRepo ? `../kunden/${id}/hub/` : "../";
+  const s = document.createElement("script");
+  s.src = imRepo ? `../kunden/${id}/admin/kunde.js` : "kunde.js";
+  s.onload = start;
+  s.onerror = () => fehler(`Einstellungen nicht gefunden: ${s.src}.`);
+  document.head.append(s);
+})();
+</script>
+</body>
+</html>
