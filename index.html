@@ -1095,44 +1095,45 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .mv-meta { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 14px; padding: 14px 16px; border-radius: 10px; background: var(--flaeche); font-size: 15.5px; }
 .mv-meta dt { color: var(--muted); }
 .mv-betreff { font-size: 17px; font-weight: 700; color: var(--navy); }
-.mv-buehne { margin-top: 14px; padding: 22px; border-radius: 10px; background: var(--grau); }
-/* Die Mail selbst: 600 px wie im Postfach. Jede Mail im selben Muster: Überschrift, Bild 1000 × 750 (hier 600 × 450), Text, ein
-   Knopf, ein Inhaltsblock zum Thema, am Ende eine Kundenstimme oder HiLos Vorteile. Unten Social, WhatsApp und Adresse */
-.mv-mail { max-width: 600px; margin: 0 auto; border-radius: 8px; background: #fff; box-shadow: 0 2px 10px rgba(22, 35, 46, .12); overflow: hidden; font-size: 16.5px; }
-.mv-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 30px; }
-.mv-kopf span { font-size: 14px; font-weight: 700; letter-spacing: .02em; color: var(--muted); }
-.mv-headline { padding: 10px 30px 20px; font-size: 31px; line-height: 1.12; color: var(--navy); text-wrap: balance; }
+.mv-buehne { margin-top: 14px; padding: 22px; border-radius: 10px; background: #eee; }
+/* Die Mail selbst: 600 px wie im Postfach, seit 18.12. im Design von HiLos Mails aus Klaviyo (Niklas: „so sind unsere mails aufgebaut,
+   bitte passe erstmal alle aktuellen hub mails auf das design, vor allem footwr und header an“; Vorlage „HiLo | K | Last Call
+   Gutscheine Geschenk“, Y3kPyC): oben HiLos Kopf (Logo auf Weiß), Helvetica, Überschriften fett in Großbuchstaben, „Hey Lena,“ fett,
+   Text mittig, Knöpfe in HiLo-Blau mit Großbuchstaben, unten HiLos Fuß. Der Inhalt bleibt im Muster vom 25.11.: Überschrift, Bild
+   1000 × 750, Text, ein Knopf, ein Inhaltsblock zum Thema, am Ende eine Kundenstimme oder HiLos Vorteile */
+.mv-mail { max-width: 600px; margin: 0 auto; background: #fff; overflow: hidden; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 16px; color: #000; }
+.mv-kopf { display: block; width: 100%; height: auto; }
+.mv-headline { padding: 30px 30px 22px; font-size: 25px; font-weight: 700; line-height: 1.35; letter-spacing: 0; text-transform: uppercase; text-align: center; color: #050505; text-wrap: balance; }
 .mv-bild { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 .mv-bild.frei { padding: 48px; object-fit: contain; background: var(--flaeche); mix-blend-mode: multiply; }
-.mv-text { padding: 24px 30px 30px; }
+.mv-text { padding: 30px 30px 34px; text-align: center; }
 .mv-text > * + * { margin-top: 18px; }
-.mv-copy { font-size: 17px; line-height: 1.55; color: var(--text); }
-.mv-klein { font-size: 15px; color: var(--muted); }
+.mv-gruss { font-size: 16px; font-weight: 700; line-height: 2; }
+.mv-text > .mv-gruss + .mv-copy { margin-top: 0; }
+.mv-copy { font-size: 16px; line-height: 2; color: #000; }
+.mv-klein { font-size: 14px; line-height: 1.5; color: #444; }
 .mv-mitte { text-align: center; }
-.mv-knopf { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 260px; padding: 15px 28px; border: 0; border-radius: var(--radius); background: var(--blau); color: #fff; font-size: 17.5px; font-weight: 700; text-align: center; cursor: pointer; }
-.mv-knopf svg { width: 20px; height: 20px; }
-.mv-knopf:hover { background: var(--blau-tief); }
-.mv-knopf.navy { background: var(--navy); }
-.mv-knopf.navy:hover { background: var(--navy-hell); }
-.mv-link { font-size: 16px; font-weight: 700; color: var(--blau-tief); text-decoration: underline; text-underline-offset: 2px; }
-/* Inhaltsblock zum Thema: helle Fläche, Überschrift, darin Gründe, Tipps, Touren, Schritte oder Produkte */
-.mv-text > .mv-block { margin-top: 28px; }
-.mv-block { padding: 22px 22px 24px; border-radius: 12px; background: var(--flaeche); }
+.mv-knopf { display: inline-block; padding: 12px 20px; border-radius: 3px; background: #0f6fb9; color: #fff; font-size: 18px; font-weight: 400; line-height: 1.2; text-transform: uppercase; text-align: center; cursor: pointer; }
+.mv-knopf:hover { background: #0b5a96; }
+.mv-link { font-size: 16px; color: #127bd1; text-decoration: underline; text-underline-offset: 2px; }
+/* Inhaltsblock zum Thema: flach auf Hellgrau wie die Flächen in HiLos Mails, die Überschrift fett in Großbuchstaben */
+.mv-text > .mv-block { margin-top: 30px; }
+.mv-block { padding: 26px 22px 24px; background: #f2f2f2; text-align: left; }
 .mv-block > * + * { margin-top: 14px; }
-.mv-block h4 { font-size: 22px; line-height: 1.25; color: var(--navy); }
+.mv-block h4 { font-size: 20px; line-height: 1.35; text-transform: uppercase; text-align: center; color: #050505; }
 .mv-punkte, .mv-schritte, .mv-touren { list-style: none; }
 .mv-punkte { display: grid; gap: 12px; }
 .mv-punkte li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 16px; line-height: 1.45; color: var(--text); }
-.mv-p-ikon { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--blau-tief); }
+.mv-p-ikon { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #0f6fb9; }
 .mv-p-ikon svg { width: 20px; height: 20px; }
 .mv-punkte b { color: var(--navy); }
-.mv-produktzeile { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px; border-radius: 10px; background: #fff; }
+.mv-produktzeile { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px; background: #fff; }
 .mv-produktzeile img { width: 76px; height: 76px; border-radius: 6px; object-fit: contain; background: var(--flaeche); mix-blend-mode: multiply; }
 .mv-produktzeile .sterne-wert, .mv-produktzeile .kb-sterne { font-size: 14px; }
 .mv-produkte { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.mv-produkt { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 8px; background: #fff; }
+.mv-produkt { display: flex; flex-direction: column; gap: 4px; padding: 12px; background: #fff; }
 .mv-produkt img { width: 100%; height: auto; aspect-ratio: 1; margin-bottom: 6px; border-radius: 6px; object-fit: cover; background: var(--flaeche); }
-.mv-produkt small { font-size: 14px; font-weight: 700; color: var(--blau-tief); }
+.mv-produkt small { font-size: 14px; font-weight: 700; color: #0f6fb9; }
 .mv-name { font-size: 17px; line-height: 1.25; color: var(--navy); }
 .mv-produkt .kb-sterne { font-size: 14px; }
 .mv-produkt .sterne-wert { font-size: 15px; }
@@ -1150,34 +1151,46 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .mv-vorteil { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 8px; background: #fdecee; font-size: 15.5px; font-weight: 600; color: var(--navy); }
 .mv-vorteil span { flex: none; padding: 2px 8px; border-radius: var(--radius); background: var(--rot); color: #fff; font-weight: 700; }
 .mv-schritte { display: grid; gap: 10px; }
-.mv-schritte li { display: grid; grid-template-columns: 84px 30px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px; border-radius: 8px; background: #fff; }
+.mv-schritte li { display: grid; grid-template-columns: 84px 30px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px; background: #fff; }
 .mv-schritte img { width: 84px; height: 84px; border-radius: 6px; object-fit: cover; background: #fff; }
 .mv-nr { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 15px; font-weight: 700; }
 .mv-schritte b, .mv-touren b { display: block; font-size: 17px; color: var(--navy); }
 .mv-schritte p { margin-top: 2px; font-size: 15px; line-height: 1.4; color: var(--text-2); }
 .mv-touren { display: grid; gap: 8px; }
-.mv-touren li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 12px; border-radius: 10px; background: #fff; }
-.mv-touren .mv-nr { justify-self: center; background: var(--blau); }
+.mv-touren li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 12px; background: #fff; }
+.mv-touren .mv-nr { justify-self: center; background: #0f6fb9; }
 .mv-strecke { display: block; width: 64px; height: 64px; }
 .mv-touren small { display: block; font-size: 14.5px; color: var(--muted); }
 /* Zum Schluss: eine echte Kundenstimme oder HiLos vier Vorteile wie auf hilosports.de */
-.mv-stimme { position: relative; margin: 28px 0 0; padding: 16px 20px 14px 54px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--linie); text-align: left; }
-.mv-stimme::before { content: "„"; position: absolute; left: 16px; top: -10px; font-size: 64px; font-weight: 700; line-height: 1; color: var(--blau); }
+.mv-stimme { position: relative; margin: 30px 0 0; padding: 16px 20px 14px 54px; background: #fff; box-shadow: inset 0 0 0 1px #e8e8e8; text-align: left; }
+.mv-stimme::before { content: "„"; position: absolute; left: 16px; top: -10px; font-size: 64px; font-weight: 700; line-height: 1; color: #0f6fb9; }
 .mv-stimme blockquote { font-size: 16.5px; line-height: 1.45; color: var(--navy); }
 .mv-stimme figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 8px; font-size: 14px; color: var(--muted); }
 .mv-stimme .sterne-wert { font-size: 15px; }
-.mv-text > .mv-usps { margin-top: 28px; }
-.mv-usps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; padding: 24px 22px; border-radius: 12px; background: var(--grau); }
+.mv-text > .mv-usps { margin-top: 30px; }
+.mv-usps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; padding: 24px 22px; background: #f2f2f2; text-align: left; }
 .mv-usps p { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 12px; align-items: center; }
 .mv-usps svg { width: 42px; height: 42px; color: var(--text); }
 .mv-usps b { display: block; font-size: 17px; line-height: 1.2; color: var(--text); }
 .mv-usps span { font-size: 15px; line-height: 1.35; color: var(--text-2); }
-.mv-fuss { padding: 20px 30px 22px; background: var(--flaeche); font-size: 13.5px; line-height: 1.5; color: var(--muted); text-align: center; }
-.mv-fuss > * + * { margin-top: 8px; }
-.mv-fuss span, .mv-fuss a { text-decoration: underline; }
-.mv-claim { font-size: 16px; font-weight: 700; color: var(--navy); }
-.mv-social { display: flex; justify-content: center; gap: 18px; font-size: 14.5px; font-weight: 700; }
-.mv-social a { color: var(--blau-tief); text-underline-offset: 2px; }
+/* HiLos Fuß wie in Klaviyo: Kategorien, „Bis zum nächsten Mal!“ mit Rebekka und Sebastian, Social, Adresse, Abmelden */
+.mv-kategorien { list-style: none; padding: 20px 40px; text-align: left; }
+.mv-kategorien li + li { border-top: 1px solid #e8e8e8; }
+.mv-kategorien a { display: block; padding: 12px 0; font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: .5px; color: #16232e; }
+.mv-gruender { display: block; width: 100%; height: auto; }
+.mv-dunkel { background: #16232e; text-align: center; }
+.mv-social { display: flex; justify-content: center; gap: 10px; padding: 20px 9px 9px; }
+.mv-social img { display: block; width: 32px; height: 32px; }
+.mv-adresse, .mv-abmelden { border-top: 1px solid #3b4651; font-family: Arial, Helvetica, sans-serif; }
+.mv-adresse { padding: 20px 30px; font-size: 12px; line-height: 1.5; color: rgba(255, 255, 255, .7); }
+.mv-adresse p + p { margin-top: 8px; }
+.mv-adresse a { color: #fff; text-decoration: underline; }
+.mv-adresse .mv-einstellungen { font-size: 11px; color: rgba(255, 255, 255, .7); }
+.mv-einstellungen span { text-decoration: underline; }
+.mv-abmelden { padding: 9px 18px 12px; font-size: 11px; line-height: 1.3; color: #bdbdbd; }
+.mv-abmelden p + p { margin-top: 14px; }
+.mv-abmelden span { text-decoration: underline; }
+.mv-klein a { color: #127bd1; text-decoration: underline; }
 .mail-vorschau .demo-notiz { margin-top: 14px; }
 
 /* ---------- HiLo Club: Upgrade zum Hub (Konzept seit 06.12., nur mit ?club=1). Niklas am 06.12.: „es soll sich für den kunden dann
@@ -1454,8 +1467,8 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .club-ebook p { position: absolute; inset: auto 0 0; display: grid; gap: 4px; padding: 12px 12px 14px; background: linear-gradient(rgba(22, 35, 46, 0), rgba(22, 35, 46, .92) 38%); }
 .club-ebook small { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #9cc6ea; }
 .club-ebook b { font-size: 15px; line-height: 1.2; }
-/* Der Code in der Mail: derselbe wie im Guide, seit der 2. Runde am 09.12. wie dort ruhig auf heller Fläche statt gestrichelt und rot */
-.mv-code { display: grid; justify-items: center; gap: 6px; padding: 20px 16px; border-radius: 12px; background: var(--flaeche); text-align: center; }
+/* Der Code in der Mail: derselbe wie im Guide, ruhig auf heller Fläche; seit 18.12. flach auf Hellgrau wie die Flächen in HiLos Mails */
+.mv-code { display: grid; justify-items: center; gap: 6px; padding: 20px 16px; background: #f2f2f2; text-align: center; }
 .mv-code small { font-size: 14.5px; color: var(--muted); }
 .mv-code b { font-size: 30px; letter-spacing: .07em; color: var(--navy); }
 .mv-code span { font-size: 16.5px; font-weight: 700; color: var(--navy); }
@@ -1805,9 +1818,8 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .mv-meta { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .mv-meta dd + dt { margin-top: 8px; }
   .mv-buehne { margin: 14px -22px 0; padding: 14px 10px; border-radius: 0; }
-  .mv-text { padding: 20px 18px 24px; }
-  .mv-headline { padding: 6px 18px 16px; font-size: 25px; }
-  .mv-kopf { padding: 12px 18px; }
+  .mv-text { padding: 22px 18px 26px; }
+  .mv-headline { padding: 22px 18px 16px; font-size: 22px; }
   .mv-block { padding: 18px 14px 20px; }
   .mv-usps { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 20px 18px; }
   .mv-produkte { grid-template-columns: minmax(0, 1fr); }
@@ -1818,8 +1830,8 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .mv-schritte img { width: 64px; height: 64px; grid-row: span 2; }
   .mv-schritte .mv-nr { display: none; }
   .mv-bild.frei { padding: 28px; }
-  .mv-fuss { padding: 14px 18px 18px; }
-  .mv-knopf { display: flex; width: 100%; min-width: 0; }
+  .mv-kategorien { padding: 14px 22px; }
+  .mv-knopf { display: block; width: 100%; }
 }
 /* Handy: kein QR-Code zum Scannen (man ist ja schon am Handy), der Knopf heißt „Teilen“ */
 @media (max-width: 640px) {
@@ -3336,6 +3348,22 @@ const reiseBild = (land, motiv) => ({ src: BILD(`reise/${land}-${motiv}.webp`), 
 /* HiLos eigene Fotos für die Mails, auf 1000 × 750 zugeschnitten (bilder/QUELLEN.md) */
 const MAIL_ALT = { warntafel: "Eine rot-weiße Warntafel hängt am Heckträger hinter zwei Rädern.", set: "E-Bikes mit Lenker-, Akku- und Motorschutz stehen auf dem Heckträger.", rahmenschutz: "Rahmenschützer aus Neopren schützen die Räder auf dem Heckträger.", "huelle-heck": "Eine schwarze Hülle schützt zwei Räder am Heckträger im Regen.", rucksack14: "Ein Radfahrer mit dem Allrounder 14 steht am See.", rucksack25: "Ein Radfahrer trägt den Rolltop-Rucksack Urban 25.", unterhose: "Ein Mann mit Helm fährt lächelnd Rad.", pflege: "Eine Hand reinigt die Kette am Hinterrad." };
 const mailBild = id => ({ src: BILD(`mail/${id}.webp`), alt: MAIL_ALT[id] });
+/* Kopf und Fuß jeder Mail wie in HiLos Mails aus Klaviyo (seit 18.12., Vorlage Y3kPyC, Bilder in bilder/QUELLEN.md): oben das Logo auf
+   Weiß; unten die Kategorien, „Bis zum nächsten Mal!“ mit Rebekka und Sebastian, Social, Adresse und Abmelden. Die letzte Zeile setzt
+   Klaviyo aus den Kontodaten ({{ organization.name }} {{ organization.full_address }}, dort steht Meiningen statt Dornbirn [prüfen]) */
+const MAIL_KATEGORIEN = [["SCHUTZHÜLLEN", "/collections/fahrrad-schutzhuellen"], ["KOMFORT", "/collections/komfort"], ["TRINKFLASCHEN", "/collections/fahrrad-trinkflaschen-und-flaschenhalter"], ["ÜBER UNS", "/pages/leitbild"]];
+const MAIL_SOCIAL = [["Facebook", "https://www.facebook.com/HiLosports", "social-facebook.png"], ["Instagram", "https://www.instagram.com/hilo_sports", "social-instagram.png"], ["YouTube", "https://www.youtube.com/channel/UCa0koDyeQY1gKgIH8429X4g", "social-youtube.png"]];
+const mailKopf = () => `<img class="mv-kopf" src="${BILD("mail-kopf.webp")}" alt="HiLo sports" width="600" height="95">`;
+const mailFuss = () => `<ul class="mv-kategorien">${MAIL_KATEGORIEN.map(([text, pfad]) => `<li><a href="${SHOP}${pfad}" target="_blank" rel="noopener">${text}</a></li>`).join("")}</ul>
+    <img class="mv-gruender" src="${BILD("mail-fuss.webp")}" alt="Bis zum nächsten Mal! Deine Rebekka und Sebastian" width="600" height="200">
+    <div class="mv-dunkel">
+      <p class="mv-social">${MAIL_SOCIAL.map(([name, href, bild]) => `<a href="${href}" target="_blank" rel="noopener"><img src="${BILD(bild)}" alt="${name}" width="32" height="32"></a>`).join("")}</p>
+      <div class="mv-adresse"><p>HiLo Sports HILO GmbH | Färbergasse 13, Haus A | 6850 Dornbirn | Österreich</p><p>📧 <a href="mailto:info@hilosports.de">info@hilosports.de</a></p><p class="mv-einstellungen"><span>Einstellungen ändern</span></p></div>
+      <div class="mv-abmelden"><p>Du möchtest nicht länger Teil der Community sein? <span>Abmelden</span>.</p><p>HiLo sports - HILO GmbH, Hadeldorfstrasse 10, 6812 Meiningen, Österreich</p></div>
+    </div>`;
+/* Gruß wie in HiLos Mails, fett in einer eigenen Zeile; der Text danach beginnt groß */
+const mailGruss = name => `<p class="mv-gruss">Hey${name ? ` ${esc(name)}` : ""},</p>`;
+const grossAnfang = s => s.charAt(0).toUpperCase() + s.slice(1);
 
 /* Gestartet heißt: Plan und Einwilligung sind an Klaviyo übergeben, im Shop [Vorschlag] Ziel, Abfahrt und Rückkehr ins Profil, die
    Liste „Reise-Plan“ und das Ereignis „Reise-Plan erstellt“ mit dem Link zum Plan (im Test-Hub geht nichts raus). Gilt für den Plan
@@ -3533,12 +3561,10 @@ function reiseMails(k, boxen, rucksackBox) {
   const vorAbfahrt = s => Math.round((k.abfahrt - s.tag) / 86400000);
   const mitCfg = b => ({ ...b._posten(), cfg: b._cfg });
   const posten = boxen.map(mitCfg), rucksack = mitCfg(rucksackBox);
-  const logo = $(".logo-zeile img").getAttribute("src");
   const touren = finderListe.find(x => x.id === "plan")?.ergebnis?.daten?.touren || [];
-  const hallo = `Hallo${ZUSTAND.name ? ` ${esc(ZUSTAND.name)}` : ""},`;
   const nochTage = n => `Noch ${n} ${n === 1 ? "Tag" : "Tage"} bis zur Abfahrt`;
-  /* Ein Knopf je Mail: navy in den Guide, blau zum Kaufen */
-  const knopf = (text, attr, kauf) => `<p class="mv-mitte"><a class="mv-knopf${kauf ? "" : " navy"}" ${attr}>${text}</a></p>`;
+  /* Ein Knopf je Mail, wie in HiLos Mails immer blau */
+  const knopf = (text, attr) => `<p class="mv-mitte"><a class="mv-knopf" ${attr}>${text}</a></p>`;
   const guide = (text, ziel) => knopf(text, `href="${ziel}" data-dialog-zu`);
   const kasse = (liste, inhalt) => `href="${esc(kassenLink(liste, inhalt, true))}" target="_blank" rel="noopener"`;
   /* Produktseite im Shop, mit Vorteil über Shopifys Rabatt-Link (/discount/CODE?redirect=…) */
@@ -3567,17 +3593,19 @@ function reiseMails(k, boxen, rucksackBox) {
   };
   const usps = () => `<div class="mv-usps">${USPS.map(([i, kern, text]) => `<p>${ikon(i)}<span><b>${kern}</b>${text}</span></p>`).join("")}</div>`;
   const produktBild = p => (PRODUKT_MAILBILD[p.cfg.empf] ? mailBild(PRODUKT_MAILBILD[p.cfg.empf]) : { src: p.cfg.bild || p.bild, alt: p.name, frei: true });
-  /* Das Muster jeder Mail */
-  const muster = m => `<div class="mv-kopf"><img src="${logo}" alt="HiLo sports" width="86" height="55"><span>Dein HiLo Guide</span></div>
+  /* Das Muster jeder Mail, in HiLos Kopf und Fuß */
+  const muster = m => `${mailKopf()}
     <h3 class="mv-headline">${m.titel}</h3>
     <img class="mv-bild${m.bild.frei ? " frei" : ""}" src="${m.bild.src}" alt="${esc(m.bild.alt)}" width="1000" height="750">
     <div class="mv-text">
-      <p class="mv-copy">${hallo} ${m.copy}</p>
+      ${mailGruss(ZUSTAND.name)}
+      <p class="mv-copy">${grossAnfang(m.copy)}</p>
       ${m.cta}
       <section class="mv-block"><h4>${m.blockTitel}</h4>${m.block}</section>
       ${m.stimme && KUNDENSTIMMEN[m.stimme] ? stimme(m.stimme) : usps()}
+      <p class="mv-klein">Fragen zur Reise? Schreib uns auf <a href="https://wa.me/${WHATSAPP.nummer}" data-whatsapp="${esc(`Hallo HiLo-Team, ich habe eine Frage zu meiner Reise (${zielName(k)}): `)}" target="_blank" rel="noopener">WhatsApp</a>, ${WHATSAPP.anzeige}.</p>
     </div>
-    <div class="mv-fuss"><p class="mv-claim">Von Radfahrern für Radfahrer</p><p class="mv-social"><a href="https://www.instagram.com/hilo_sports/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/HiLosports" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@hilo_sports" target="_blank" rel="noopener">YouTube</a></p><p>Fragen zur Reise? Schreib uns auf <a href="https://wa.me/${WHATSAPP.nummer}" data-whatsapp="${esc(`Hallo HiLo-Team, ich habe eine Frage zu meiner Reise (${zielName(k)}): `)}" target="_blank" rel="noopener">WhatsApp</a>, ${WHATSAPP.anzeige}.</p><p>HiLo sports, HILO GmbH, Färbergasse 13, Haus A, 6850 Dornbirn, Österreich<br>Du bekommst diese Mail, weil du im HiLo Guide deinen Reise-Plan gestartet hast. <span>Abmelden</span></p></div>`;
+    ${mailFuss()}`;
   const M = {
     plan: s => {
       const n = tageBis(k.abfahrt);
@@ -3592,7 +3620,7 @@ function reiseMails(k, boxen, rucksackBox) {
     touren: s => ({ betreff: k.ort ? `Deine Touren rund um ${k.ort}` : "Deine Touren für die Reise", vorschau: "Eine Rundtour ab deinem Urlaubsort und fünf echte Touren, mit Karte und Strecke.",
       titel: k.ort ? `Deine Touren rund um ${ort}` : "Deine Touren am Ziel", bild: reiseBild(k.land, "touren"),
       copy: `${vorAbfahrt(s)} Tage vor der Abfahrt ist ein guter Moment, deine Touren auszusuchen. Wir haben ${k.ort ? `rund um ${ort}` : "an deinem Ziel"} Touren für dein E-Bike herausgesucht, jede mit Länge und Höhenmetern. Schick dir deine Favoriten gleich aufs Handy.`,
-      cta: guide(`${ikon("i-pin")}Alle Touren auf der Karte`, "#rp-touren"),
+      cta: guide("Alle Touren auf der Karte", "#rp-touren"),
       blockTitel: touren.length ? "3 Touren für dein E-Bike" : "Deine Touren im HiLo Guide",
       block: tourenBlock(),
       stimme: rucksackTyp(k) }),
@@ -3601,7 +3629,7 @@ function reiseMails(k, boxen, rucksackBox) {
       return { betreff: "Noch 2 Wochen bis zur Abfahrt: Ist alles da?", bedingung: "aus dem Plan noch nichts bestellt ist", vorschau: `Bestell bis ${datumKurz(bestellBis)}, dann bleibt genug Zeit für den Versand.`,
         titel: "Noch 2 Wochen: Ist alles da?", bild: produktBild(p),
         copy: `in zwei Wochen geht's los ${nachZiel}, und aus deinem Reise-Plan fehlt noch etwas. Bestellst du bis ${datumLang(bestellBis)}, bleibt genug Zeit für den Versand.`,
-        cta: knopf(posten.length === 2 ? "Beide jetzt bestellen" : "Jetzt bestellen", kasse(posten, "mail-erinnerung"), true),
+        cta: knopf(posten.length === 2 ? "Beide jetzt bestellen" : "Jetzt bestellen", kasse(posten, "mail-erinnerung")),
         blockTitel: `3 Gründe für ${GRUND_NAME[p.cfg.empf] || esc(p.name)}`,
         block: `${gruende(p)}${vorteilText}`,
         stimme: null };
@@ -3614,7 +3642,7 @@ function reiseMails(k, boxen, rucksackBox) {
         vorschau: "Drei Tipps zum Packen und dein Rucksack mit 10 % Rabatt für HiLo-Kunden.",
         titel: "Was kommt in den Rucksack?", bild: mailBild(typ),
         copy: `in 10 Tagen geht's los. Für die Touren ${k.ort ? `rund um ${ort}` : "am Ziel"} passt ${RUCKSACK_KURZ[typ]}. Und weil du schon HiLo-Kunde bist, bekommst du 10&nbsp;% Rabatt auf deinen Rucksack.`,
-        cta: knopf("Rucksack mit 10\u00a0% Rabatt bestellen", kasse([rucksack], "mail-rucksack"), true),
+        cta: knopf("Rucksack mit 10\u00a0% Rabatt bestellen", kasse([rucksack], "mail-rucksack")),
         blockTitel: "3 Tipps fürs Packen",
         block: punkte([["i-werkzeug", "Für kleine Pannen:", "Multitool, Ersatzschlauch, Reifenheber und Flickzeug, schreibt HiLo."], ["i-rucksack", "Klein reicht:", "Für unterwegs reichen laut HiLo ein kleines Flickset und eine kompakte Minipumpe."], ["i-rad", "Reifendruck mit Gepäck:", "Laut HiLo zählen Helm, Rucksack und Taschen beim Reifendruck mit."]]),
         stimme: typ };
@@ -3624,7 +3652,7 @@ function reiseMails(k, boxen, rucksackBox) {
       return { betreff: "Einmal zur Probe anlegen, bevor es losgeht", vorschau: "Akku-, Motor- und Lenker-Hülle: zu jeder gibt es ein kurzes Video von HiLo.",
         titel: "Einmal zur Probe anlegen", bild: mailBild("set"),
         copy: `noch eine Woche bis zur Abfahrt. Leg das Set jetzt einmal in Ruhe an, damit du am Abfahrtstag die Handgriffe schon kennst. Richtig angelegt schützt es Akku-Schacht, Motor und Lenker auf der Hin- und Rückreise.${tafel ? " Teste dabei auch gleich die Warntafel am Träger." : ""}`,
-        cta: guide(`${ikon("i-video")}Zu den 3 Videos`, "#transport-anlegen"),
+        cta: guide("Zu den 3 Videos", "#transport-anlegen"),
         blockTitel: "In 3 Schritten angelegt",
         block: `<ol class="mv-schritte">${$$("#transport-start .schritte li").map((li, i) => `<li><img src="${BILD(bilder[i])}" alt="" width="84" height="84"><span class="mv-nr">${i + 1}</span><div><b>${esc($("b", li).textContent)}</b><p>${esc($("p", li).textContent)}</p></div></li>`).join("")}</ol>`,
         stimme: "anlegen" };
@@ -3635,7 +3663,7 @@ function reiseMails(k, boxen, rucksackBox) {
       return { betreff: "Bereit für lange Tourentage?", vorschau: "Drei Tipps für deine Sitzposition, dazu die gepolsterte Radunterhose.",
         titel: `Bereit für lange Tourentage ${imZiel}?`, bild: mailBild("unterhose"),
         copy: "noch eine Woche bis zur Abfahrt. Damit du auch auf langen Touren gemütlich sitzt, prüf jetzt in Ruhe, ob dein KOMFORO™ Sattel richtig eingestellt ist: Höhe, Neigung und Position. Für lange Touren empfiehlt HiLo im Ratgeber eine gepolsterte Radunterhose.",
-        cta: knopf("Radunterhose mit 10\u00a0% Rabatt ansehen", produktSeite(`komforo%E2%84%A2-radunterhose-${ZUSTAND.fuer}-gepolstert`, "mail-sitzen"), true),
+        cta: knopf("Radunterhose mit 10\u00a0% Rabatt ansehen", produktSeite(`komforo%E2%84%A2-radunterhose-${ZUSTAND.fuer}-gepolstert`, "mail-sitzen")),
         blockTitel: "3 Tipps für deine Sitzposition",
         block: `${punkte([["i-regler", "", tipp("sitzposition", 1)], ["i-ziel", "", tipp("sattel-guide", 2)], ["i-rad", "", tipp("sitzposition", 2)]])}<p class="mv-mitte"><a class="mv-link" href="#sattel-einstellen" data-dialog-zu>Zur Anleitung in 6 Schritten</a></p>`,
         stimme: "sattel" };
@@ -3652,7 +3680,7 @@ function reiseMails(k, boxen, rucksackBox) {
       vorschau: "Deine Touren mit Karte, dazu drei Tipps für die erste Fahrt.",
       titel: k.ort ? `Willkommen in ${ort}` : "Willkommen am Ziel", bild: reiseBild(k.land, "ankunft"),
       copy: `wir hoffen, du bist gut angekommen. Jetzt geht's aufs Rad: Deine Touren ${k.ort ? `rund um ${ort}` : "am Ziel"} warten im HiLo Guide, mit Karte und Strecke.`,
-      cta: guide(`${ikon("i-pin")}Zu deinen Touren`, "#rp-touren"),
+      cta: guide("Zu deinen Touren", "#rp-touren"),
       blockTitel: "3 Tipps für die erste Tour",
       block: punkte(set
         ? [["i-schild", "Motor-Hülle ab.", "Zum Radfahren nimmst du sie laut HiLo immer ab."], ["i-akku", "Akku-Hülle bei Kälte.", "Unter 16 °C kann sie laut HiLo auch beim Fahren dranbleiben."], ["i-handy", "Tour aufs Handy.", "Im HiLo Guide schickst du dir jede Tour mit einem Klick aufs Handy."]]
@@ -3669,7 +3697,7 @@ function reiseMails(k, boxen, rucksackBox) {
       : { betreff: "Wieder zuhause? Touren in deiner Nähe warten", vorschau: "Wie war die Reise? Hier sind Touren ab deiner Haustür.",
         titel: `Wie war's ${k.ort ? `in ${ort}` : imZiel}?`, bild: reiseBild("de", "touren"),
         copy: "willkommen zurück! Wir hoffen, du hattest eine schöne Reise. Zuhause geht's weiter: Im HiLo Guide findest du Touren in deiner Nähe, mit einer Rundtour ab deiner Haustür. Und wenn du magst: Erzähl anderen, wie du auf deinem KOMFORO™ Sattel sitzt.",
-        cta: guide(`${ikon("i-route")}Touren in deiner Nähe`, "#sattel-touren"),
+        cta: guide("Touren in deiner Nähe", "#sattel-touren"),
         blockTitel: "3 Tipps für deine nächste E-Bike-Tour",
         block: `${punkte([["i-route", "Weit kommen:", "Mit dem E-Bike sind laut HiLo oft 80 bis 100\u00a0km am Tag möglich, je nach Akku und Fahrstil."], ["i-akku", "Mehr Reichweite:", "Akku über Nacht voll laden und den Dauer-Turbo meiden, er kostet viel Reichweite."], ["i-rucksack", "Stabil packen:", "Schweres tief und mittig packen, dann bleibt das Rad stabil."]])}<p class="mv-mitte"><a class="mv-link" href="${SHOP}/products/komforo-fahrradsattel" target="_blank" rel="noopener">Sattel bewerten</a></p>`,
         stimme: null })
@@ -5380,20 +5408,21 @@ function clubMailHtml(m) {
         ? `<section class="mv-block"><h4>Dein Geschenk wartet</h4><div class="mv-produktzeile"><img src="${g.bild}" alt="" width="96" height="96"><div><b class="mv-name">${esc(g.name)}</b><p class="mv-grund">${esc(g.variante)}, gratis statt ${euro(g.preis)}</p></div></div><p>Dein Code fürs Geschenk: <b>${geschenkCode}</b>. Einmal, zusammen mit deiner nächsten Bestellung.</p><p class="mv-mitte"><a class="mv-link" href="${esc(`${SHOP}/cart/${g.vid}:1?discount=${geschenkCode}`)}" target="_blank" rel="noopener">Geschenk in den Warenkorb</a></p><p class="mv-klein">Danach sparst du mit deinem Code dauerhaft ${prozentText(s.dauer)} auf jede Bestellung.</p></section>`
         : `<section class="mv-block"><h4>So geht es weiter im HiLo Club</h4>${punkte(CLUB_STUFEN.slice(1).map(x => [x.extra === "ebook" ? "i-buch" : "i-geschenk", `${x.name}, ab der ${x.ab}.\u00a0Bestellung:`, clubVorteil(x)]))}</section>`;
   const satz = m.dauer
-    ? `deine Bestellung ist unterwegs. Du warst am Gipfel, ab jetzt sparst du mit deinem persönlichen Code dauerhaft ${prozentText(prozent)} auf jede Bestellung:`
-    : `deine Bestellung ist unterwegs. Als Mitglied im HiLo Club bekommst du dafür ${prozentText(prozent)} auf deine nächste Bestellung, mit deinem persönlichen Code:`;
+    ? `Deine Bestellung ist unterwegs. Du warst am Gipfel, ab jetzt sparst du mit deinem persönlichen Code dauerhaft ${prozentText(prozent)} auf jede Bestellung:`
+    : `Deine Bestellung ist unterwegs. Als Mitglied im HiLo Club bekommst du dafür ${prozentText(prozent)} auf deine nächste Bestellung, mit deinem persönlichen Code:`;
   const gilt = m.dauer ? `Gilt dauerhaft und nur für dich, zusammen mit ${VORTEIL.code}` : `Gilt bis ${clubDatum(bis)}, einmal und nur für dich, zusammen mit ${VORTEIL.code}`;
-  return `<div class="mv-kopf"><img src="${BILD("logo.webp")}" alt="HiLo sports" width="86" height="55"><span>HiLo Club</span></div>
+  return `${mailKopf()}
     <h3 class="mv-headline">${titel}</h3>
     <img class="mv-bild" src="${BILD(bild)}" alt="${alt}" width="1000" height="750">
     <div class="mv-text">
-      <p class="mv-copy">Hallo${name ? ` ${esc(name)}` : ""}, ${satz}</p>
+      ${mailGruss(name)}
+      <p class="mv-copy">${satz}</p>
       <div class="mv-code"><small>Dein Code</small><b>${code}</b><span>−${prozentText(prozent)} ${m.dauer ? "auf jede Bestellung" : "auf deine nächste Bestellung"}</span><small>${gilt}</small></div>
       <p class="mv-mitte"><a class="mv-knopf" href="${esc(`${SHOP}/discount/${code}?redirect=/`)}" target="_blank" rel="noopener">Im Shop einlösen</a></p>
       <p class="mv-mitte"><a class="mv-link" href="#club" data-dialog-zu>Deinen Club im HiLo Guide ansehen</a></p>
       ${block}
     </div>
-    <div class="mv-fuss"><p class="mv-claim">Von Radfahrern für Radfahrer</p><p>Du bekommst diese Mail als Mitglied im HiLo Club. <span>Abmelden</span></p></div>`;
+    ${mailFuss()}`;
 }
 function clubMailZeigen(i) {
   const d = $("#club-mail-dialog"), m = CLUB_MAILS[i], s = m.s, name = kundeVorname();
