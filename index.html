@@ -129,13 +129,16 @@ button.vl-link { border: 0; cursor: pointer; }
 .sv-liste small { display: block; margin-top: 1px; font-size: 14.5px; line-height: 1.35; color: var(--text-2); }
 .sv-liste .vl-code { padding: 0 5px; border: 1px solid var(--linie); background: var(--flaeche); color: var(--navy); }
 /* Vertrauen unter der Karte (Niklas: „darunter bitte noch ein trust symbol ‚Bereits 1.000 Bestandskunden sind angemeldet‘“), nur
-   abgemeldet; dieselbe Zeile im Fenster zum Anmelden */
+   abgemeldet; dieselbe Zeile im Fenster zum Anmelden. Seit 21.12. statt des Symbols vier Gesichter nebeneinander, leicht überlappend
+   (Niklas: „hier bitte echte menschen abbilden aber auch so nebeneinander“), aus HiLos eigenen Fotos (bilder/QUELLEN.md) */
 .sv-vertrauen { display: flex; align-items: center; gap: 12px; padding-inline: 4px; font-size: 16px; line-height: 1.35; color: rgba(255, 255, 255, .8); }
 .sv-vertrauen b { color: #fff; }
-.sv-siegel { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--blau); color: #fff; }
-.sv-siegel svg { width: 21px; height: 21px; }
+.sv-gesichter { flex: none; display: flex; }
+.sv-gesichter img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--navy); }
+.sv-gesichter img + img { margin-left: -10px; }
 .dialog .sv-vertrauen { margin-top: 14px; padding-inline: 0; color: var(--text-2); }
 .dialog .sv-vertrauen b { color: var(--navy); }
+.dialog .sv-gesichter img { box-shadow: 0 0 0 2px #fff; }
 /* Der Reise-Plan seit 09.12. als eigener Abschnitt unter den Handy-Bildern (vorher die Karte im Navy-Band). Ohne Anmeldung fragt die
    Karte nach dem Produkt, dort geht auch die Anmeldung mit der E-Mail der Bestellung */
 .start-reise { background: var(--navy); color: #fff; }
@@ -1908,9 +1911,8 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   <symbol id="i-geschenk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12"/><path d="M12 8.5c-1.5-3.5-5.5-4-5.5-1.6 0 1.6 2.8 1.6 5.5 1.6zM12 8.5c1.5-3.5 5.5-4 5.5-1.6 0 1.6-2.8 1.6-5.5 1.6z"/></g></symbol>
   <symbol id="i-gipfel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5 9.2 8.5l3.4 5.2 2.3-3.4 6.6 9.2z"/><path d="M9.2 8.5V3.8l3.3 1.4-3.3 1.4"/></g></symbol>
   <symbol id="i-wechsel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14M14.5 4.5 18 8l-3.5 3.5"/><path d="M20 16H6M9.5 12.5 6 16l3.5 3.5"/></g></symbol>
-  <!-- Rabatt und Kunden: Pfade von Lucide (badge-percent, users; ISC-Lizenz, Copyright Lucide Contributors) -->
+  <!-- Rabatt: Pfad von Lucide (badge-percent; ISC-Lizenz, Copyright Lucide Contributors) -->
   <symbol id="i-prozent" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m15 9-6 6"/><path d="M9 9h.01M15 15h.01" stroke-width="2.6"/></g></symbol>
-  <symbol id="i-kunden" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g></symbol>
 </svg>
 
 <!-- Demo-Leiste: nur im Test-Hub. Im Shop kommen Modell, Farbe, Lieferdatum und Name aus dem Link der Mail oder der QR-Karte. Auf dem Reise-Plan zeigt sie die Mails dazu -->
@@ -4262,7 +4264,7 @@ function vorteilListe() {
   return `<ul class="sv-liste">${zeilen.map(([zeichen, titel, text]) => `<li><span class="sv-zeichen">${ikon(zeichen)}</span><span><b>${titel}</b><small>${text}</small></span></li>`).join("")}</ul>`;
 }
 /* Vertrauen unter der Anmeldung (Niklas am 09.12.: „trust symbol ‚Bereits 1.000 Bestandskunden sind angemeldet‘“) */
-const vertrauenHtml = () => `<span class="sv-siegel">${ikon("i-kunden")}</span><span>Bereits <b>${ANGEMELDET.toLocaleString("de-DE")} Bestandskunden</b> sind angemeldet</span>`;
+const vertrauenHtml = () => `<span class="sv-gesichter" aria-hidden="true">${[1, 2, 3, 4].map(i => `<img src="${BILD(`vertrauen-${i}.webp`)}" alt="" width="40" height="40">`).join("")}</span><span>Bereits <b>${ANGEMELDET.toLocaleString("de-DE")} Bestandskunden</b> sind angemeldet</span>`;
 /* Nach der Anmeldung auf der Startseite direkt in den Guide der letzten Bestellung, dort stehen auch Club und Vorteile (3. Runde am
    09.12., Niklas: „hier nach bitte direkt in den Hub, der Club ist ja auch da zu finden“) */
 function zumGuide() {
@@ -4288,14 +4290,16 @@ function startVorteilZeigen() {
   const po = letzterGuide();
   karte.innerHTML = `${konto}<h2 id="sv-titel">Das gilt für dich</h2>${vorteilListe()}<div class="knopf-reihe">${po ? `<a class="knopf" href="${esc(guideLink(po))}">Zu deinem Guide</a>` : ""}${CLUB_AN ? `<a class="knopf hell" href="#club">Zu deinem Club</a>` : `<a class="knopf hell" href="#bestellungen">Meine Bestellungen</a>`}</div>`;
 }
-/* Anmelden von überall, wo der Rabatt erst danach gilt: Vorteil-Leiste, Kaufboxen, Auswahl. Danach zeigt kontoAktualisieren die Preise
-   mit Rabatt */
+/* Anmelden von überall, wo der Rabatt erst danach gilt: Vorteil-Leiste, Kaufboxen, Auswahl, seit 21.12. auch „Anmelden und mitmachen“
+   beim HiLo Club (Niklas: „wenn der kunde hier klickt soll er direkt zur hub anmeldung kommen, es gibt keinen seperaten hub anmelde
+   bereich“). Danach zeigt kontoAktualisieren Preise mit Rabatt und den Club. Über den Link aus Klaviyo erkannt: die Mail steht schon drin */
 function anmeldeDialogBauen() {
   const d = $("#anmelde-dialog"), feld = $("[data-anmelde-inhalt]", d);
   document.addEventListener("click", e => {
     if (!e.target.closest("[data-anmelde-dialog]")) return;
+    e.preventDefault();
     feld.innerHTML = `<p>Nur für HiLo-Kunden: mit der E-Mail deiner Bestellung. Danach hast du hier:</p>${vorteilListe()}<div class="sv-anmelden" data-dialog-anmelden></div><p class="sv-vertrauen">${vertrauenHtml()}</p>`;
-    anmeldenBauen($("[data-dialog-anmelden]", feld), { kopf: false, fertig: () => d.close() });
+    anmeldenBauen($("[data-dialog-anmelden]", feld), { kopf: false, mail: KONTO ? KONTO.mail : "", fertig: () => d.close() });
     d.showModal();
     $("input", feld).focus();
   });
@@ -5280,13 +5284,13 @@ function clubKopfSetzen() {
   $$("[data-club-leiste]").forEach(a => { a.innerHTML = `${ikon("i-gipfel")}HiLo Club${wert ? `<span class="cl-wert">${wert}</span>` : ""}`; });
 }
 /* Streifen im Überblick beider Guides (3. Runde am 09.12., Niklas: „Club im Tool nur etwas auffälliger platzieren“): angemeldet deine
-   Karte, Stufe und Code, sonst die drei Karten und der Weg zur Anmeldung auf der Club-Seite */
+   Karte, Stufe und Code, sonst die drei Karten; abgemeldet öffnet ein Klick seit 21.12. gleich die Anmeldung des Hubs */
 function clubStreifenZeigen() {
   const st = clubMitglied() ? clubStand() : null;
   const html = st
     ? `<span class="cs-bild">${miniKarte(st.stufe.id, st.stufe.name, st.code ? `−${prozentText(st.code.prozent)} ${st.code.dauer ? "dauerhaft" : "nächste Bestellung"}` : "")}</span><span class="cs-text"><small>Dein HiLo Club</small><b>${clubTitel(st, kundeVorname())}</b><span>${st.code ? `Dein Code <strong>${st.code.text}</strong> steckt schon in jedem Link zur Kasse.` : "Dein erster Code kommt, sobald deine Bestellung versendet ist."}</span></span><span class="knopf klein hell">Zu deinem Club</span>`
     : `<span class="cs-faecher">${CLUB_STUFEN.map(s => miniKarte(s.id, s.name)).join("")}</span><span class="cs-text"><small>HiLo Club, nur für HiLo-Kunden</small><b>Mit jeder Bestellung mehr Vorteile</b><span>${KONTO ? "Bestätige einmal deine E-Mail, dann siehst du Stufe und Code." : `Bis ${prozentText(CLUB_GIPFEL.prozent)}, ein E-Book und ein Geschenk, danach dauerhaft ${prozentText(CLUB_GIPFEL.dauer)}.`}</span></span><span class="knopf klein">${KONTO ? "Zum Club" : "Anmelden und mitmachen"}</span>`;
-  $$("[data-club-streifen]").forEach(a => { a.innerHTML = html; });
+  $$("[data-club-streifen]").forEach(a => { a.innerHTML = html; a.toggleAttribute("data-anmelde-dialog", !st && !KONTO); });
 }
 /* Was der Club ist, in einem Satz (2. Runde am 09.12.: „hier mehr erklären was das wirklich ist“) [Vorschlag], abgemeldet mit Rebekka und
    Sebastian, die auf hilosports.de für HiLo stehen und die Mails des Clubs schicken (Foto aus dem Shop, bilder/gruender.webp) */
@@ -5299,7 +5303,7 @@ function clubBandZeigen() {
   if (!clubMitglied()) {
     band.innerHTML = `<div class="cb-raster start-breite"><div class="cb-text"><p class="oberzeile">HiLo Club</p><h2 id="club-band-titel">Mit jeder Bestellung mehr Vorteile</h2>
       <p>${CLUB_ERKLAERUNG} Nur für angemeldete HiLo-Kunden, deine bisherigen Bestellungen zählen schon mit.</p>${clubGruender()}
-      ${clubWeg()}<div class="knopf-reihe"><a class="knopf" href="#club">Anmelden und mitmachen</a></div></div>
+      ${clubWeg()}<div class="knopf-reihe"><button type="button" class="knopf" data-anmelde-dialog>Anmelden und mitmachen</button></div></div>
       <div class="club-faecher" aria-hidden="true">${CLUB_STUFEN.map(s => clubKarte(s)).join("")}</div></div>`;
     return;
   }
