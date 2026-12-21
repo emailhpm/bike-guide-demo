@@ -470,6 +470,9 @@ button.vl-link { border: 0; cursor: pointer; }
 .video-feld iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
 .huelle ul { display: grid; gap: 6px; margin-top: 8px; padding-left: 20px; font-size: 16.5px; color: var(--text-2); }
 .zusatz { margin-top: 10px; font-size: 15px; color: var(--muted); }
+/* Fotos von Kunden mit dem Set (seit 21.12.) */
+.kundenfotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; list-style: none; }
+.kundenfotos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 10px; object-fit: cover; background: var(--flaeche); }
 
 /* Check vor der Abfahrt */
 .check { list-style: none; display: grid; gap: 2px; margin-top: 12px; }
@@ -1260,9 +1263,9 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .cb-text > p:not(.oberzeile) { max-width: 36em; margin-top: 10px; font-size: 18px; color: var(--text-2); }
 .cb-text .knopf-reihe { margin-top: 26px; }
 .cb-karte { display: flex; justify-content: center; }
-.club-gruender { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 15px; line-height: 1.3; color: var(--muted); }
-.club-gruender img { flex: none; width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
-.club-gruender b { display: block; font-size: 16px; color: var(--navy); }
+.gruender { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 15px; line-height: 1.3; color: var(--muted); }
+.gruender img { flex: none; width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+.gruender b { display: block; font-size: 16px; color: var(--navy); }
 /* Drei Karten als Fächer, für alle, die noch nicht angemeldet sind. Versetzt, damit der Name jeder Stufe lesbar bleibt */
 .club-faecher { position: relative; height: 262px; }
 .club-faecher .club-karte { position: absolute; top: 26px; left: 50%; width: 268px; margin-left: -134px; padding: 14px 16px; }
@@ -1387,8 +1390,8 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .club-held .cr-info small { color: rgba(255, 255, 255, .6); }
 .club-held .mini-karte { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 0 0 1px rgba(255, 255, 255, .16); }
 .club-held .cr-extra.buch { box-shadow: 0 0 0 2px var(--navy), 0 8px 14px -8px rgba(0, 0, 0, .8); }
-.club-held .club-gruender { color: rgba(255, 255, 255, .66); }
-.club-held .club-gruender b { color: #fff; }
+.club-held .gruender { color: rgba(255, 255, 255, .66); }
+.club-held .gruender b { color: #fff; }
 .club-abschnitt { padding-top: 40px; }
 .club-abschnitt h2 { font-size: 26px; }
 .club-abschnitt > .leise { max-width: 60ch; margin-top: 6px; }
@@ -1725,6 +1728,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .modell > span { align-self: start; }
   .huelle { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .video { aspect-ratio: 16 / 10; }
+  .kundenfotos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .tipp { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 20px; }
   .finder-form.mit-bild { grid-template-columns: minmax(0, 1fr); }
   .finder-bild { min-height: 150px; }
@@ -1994,7 +1998,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
         <p>Dein Reise-Plan zeigt dir Touren an deinem Ziel, was im Reiseland gilt und was dir für die Reise noch fehlt. Vor der Abfahrt erinnert dich HiLo an das, was gerade wichtig ist.</p>
       </div>
       <section class="start-plan" aria-labelledby="sp-titel" data-start-plan></section>
-      <div class="pt-bilder" aria-hidden="true"><img src="bilder/reise/it-touren.webp" alt=""><img src="bilder/reise/at-ziel.webp" alt=""><img src="bilder/reise/fr-touren.webp" alt=""></div>
+      <div class="pt-bilder" aria-hidden="true"><img src="bilder/fotos/kunde-wohnmobil.webp" alt=""><img src="bilder/fotos/bergwiese.webp" alt=""><img src="bilder/fotos/bergstrasse.webp" alt=""></div>
     </div>
   </section>
   <section class="start-katalog" aria-labelledby="katalog-titel">
@@ -2070,7 +2074,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
         </header>
         <section class="plan-teaser" aria-labelledby="sattel-plan-teaser" data-plan-teaser="sattel">
           <div class="pt-text"><p class="oberzeile">Dein E-Bike-Reiseplan</p><h2 id="sattel-plan-teaser">Wohin geht die nächste Reise?</h2><p>Wähl dein Reiseland. In einer Minute steht dein Plan: Touren am Ziel, was dort gilt und was dir für die Reise noch fehlt.</p></div>
-          <div class="pt-bilder" aria-hidden="true"><img src="bilder/reise/it-touren.webp" alt=""><img src="bilder/reise/at-ziel.webp" alt=""><img src="bilder/reise/fr-touren.webp" alt=""></div>
+          <div class="pt-bilder" aria-hidden="true"><img src="bilder/fotos/kunde-wohnmobil.webp" alt=""><img src="bilder/fotos/bergwiese.webp" alt=""><img src="bilder/fotos/bergstrasse.webp" alt=""></div>
           <div class="pt-laender" data-plan-laender></div>
           <div class="pt-fuss"><a class="knopf" href="#sattel-reise" data-pt-knopf>Reise-Plan erstellen</a><small data-pt-stand></small></div>
         </section>
@@ -2266,7 +2270,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
         </header>
         <section class="plan-teaser" aria-labelledby="transport-plan-teaser" data-plan-teaser="transport">
           <div class="pt-text"><p class="oberzeile">Dein E-Bike-Reiseplan</p><h2 id="transport-plan-teaser">Wohin geht die nächste Reise?</h2><p>Wähl dein Reiseland. In einer Minute steht dein Plan: Touren am Ziel, was dort gilt und was dir für die Reise noch fehlt.</p></div>
-          <div class="pt-bilder" aria-hidden="true"><img src="bilder/reise/it-touren.webp" alt=""><img src="bilder/reise/at-ziel.webp" alt=""><img src="bilder/reise/fr-touren.webp" alt=""></div>
+          <div class="pt-bilder" aria-hidden="true"><img src="bilder/fotos/kunde-wohnmobil.webp" alt=""><img src="bilder/fotos/bergwiese.webp" alt=""><img src="bilder/fotos/bergstrasse.webp" alt=""></div>
           <div class="pt-laender" data-plan-laender></div>
           <div class="pt-fuss"><a class="knopf" href="#transport-reise" data-pt-knopf>Reise-Plan erstellen</a><small data-pt-stand></small></div>
         </section>
@@ -2337,6 +2341,11 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
               </div>
             </div>
           </div>
+        </section>
+        <section class="block" aria-labelledby="kundenfotos-titel">
+          <h2 id="kundenfotos-titel">So sieht das Set bei HiLo-Kunden aus</h2>
+          <p class="block-text">Angelegt am Auto, am Wohnmobil und daheim.</p>
+          <ul class="kundenfotos" data-kundenfotos></ul>
         </section>
         <section class="block" id="transport-check" aria-labelledby="check-titel">
           <h2 id="check-titel">Check vor der Abfahrt</h2>
@@ -2527,6 +2536,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   <div class="dialog-kopf"><span class="dialog-symbol"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><h2 id="team-titel">Frag das Team von HiLo</h2><button class="dialog-zu" type="button" data-dialog-zu aria-label="Schließen"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="dialog-inhalt">
     <p>Das Team von HiLo in Vorarlberg hilft dir. Am schnellsten per WhatsApp, werktags meist innerhalb von 24 Stunden.</p>
+    <div class="gruender"><img src="bilder/gruender.webp" alt="" width="240" height="240"><span><b>Rebekka und Sebastian</b>Gründer von HiLo sports</span></div>
     <div class="hilfe-liste">
       <a class="hilfe-zeile wa-zeile" href="https://wa.me/4367812516280" data-whatsapp target="_blank" rel="noopener"><span class="ikon wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><b>WhatsApp an +43 678 12 51 628</b><small>Dein Produkt steht schon in der Nachricht. Nur Nachrichten, keine Anrufe</small></span><svg aria-hidden="true"><use href="#i-extern"/></svg></a>
       <a class="hilfe-zeile" href="mailto:info@hilosports.de" data-mail><span class="ikon"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span><b>E-Mail an info@hilosports.de</b><small>Dein Produkt steht schon in der Mail</small></span><svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
@@ -3217,9 +3227,8 @@ function checkBauen() {
 /* ---------- Reise-Plan: Ziel, Abfahrt, Fahrzeug und Räder. Daraus: was dort gilt (HiLos Ratgeber „Fahrrad sicher transportieren“),
    die 2 passenden Empfehlungen, HiLos Anleitung zum Produkt und die Termine der Reise-Mails. Die Mails kommen im Shop aus Klaviyo:
    Der Hub schreibt Ziel und Abfahrt ins Profil, ein Flow mit dem Abfahrtsdatum zählt die Tage herunter. Im Test-Hub geht nichts raus ---------- */
-/* farben: Grundfarbe und helle Fläche des Landes. Damit färbt sich die Plan-Seite (Kopf, Nummern, Symbole), die Bilder in bilder/reise/
-   sind in denselben Farben gemalt (ki/prompts.md). flagge: Flagge in der Umfrage und im Teaser, als Streifen über dem Plan.
-   tipp: was HiLo im Ratgeber „Fahrrad sicher transportieren“ zum Land noch schreibt */
+/* farben: Grundfarbe und helle Fläche des Landes. Damit färbt sich die Plan-Seite (Kopf, Nummern, Symbole). flagge: Flagge in der
+   Umfrage und im Teaser, als Streifen über dem Plan. tipp: was HiLo im Ratgeber „Fahrrad sicher transportieren“ zum Land noch schreibt */
 const LAENDER = {
   it: { name: "Italien", art: "pflicht", regel: "In Italien ist laut HiLo eine 50 × 50 cm große Warntafel mit rot-weißen Streifen zwingend vorgeschrieben.", tipp: "Sie muss laut HiLo „aus Aluminium oder Kunststoff bestehen, 50 × 50 cm groß sein und am äußersten Punkt der Ladung befestigt werden“.", farben: ["#0e6b4f", "#f3ebdd"], flagge: "linear-gradient(90deg,#009246 33.3%,#fff 33.3% 66.6%,#ce2b37 66.6%)" },
   es: { name: "Spanien", art: "pflicht", regel: "In Spanien ist die Warntafel laut HiLo gesetzlich vorgeschrieben. HiLo schreibt: „Bei zwei überstehenden Rädern zwei Warntafeln versetzt anbringen.“", tipp: "„Die Tafeln müssen genormt, reflektierend und stabil befestigt sein – lose Spanngummis reichen nicht aus.“", farben: ["#b3261e", "#fbf1dc"], flagge: "linear-gradient(#aa151b 25%,#f1bf00 25% 75%,#aa151b 75%)" },
@@ -3333,22 +3342,34 @@ function rucksackZeigen(k, typ) {
   feld.append(kaufbox(empfehlung(typ, k)));
 }
 
-/* Bilder zum Reiseland: KI-Bilder in den Farben des Landes (ki/prompts.md, [prüfen] Freigabe durch HiLo), je 1000 × 750 wie alle
-   Mail-Bilder. ziel: Kopf der Plan-Seite und Mail zum Plan, touren: Touren-Mail, anreise: Mail vor der Abfahrt, ankunft: Mail am Ziel */
-const REISE_MOTIVE = ["ziel", "touren", "anreise", "ankunft"];
-const REISE_ALT = {
-  it: ["Zwei E-Bikes stehen am Ufer eines Sees in Italien, dahinter Zypressen und ein Dorf.", "Zwei Radfahrer mit Helm fahren zwischen Olivenbäumen über einem italienischen See.", "Ein Auto mit zwei E-Bikes auf dem Heckträger fährt am See entlang.", "Das Auto steht vor einem Ferienhaus am See, die E-Bikes sind schon abgeladen."],
-  es: ["Zwei E-Bikes stehen an der Küste Spaniens, dahinter ein weißes Dorf.", "Zwei Radfahrer fahren durch trockene Hügel am Mittelmeer.", "Ein Auto mit E-Bikes auf dem Heckträger fährt die Küstenstraße entlang.", "Das Auto parkt vor einem weißen Haus, die E-Bikes stehen daneben."],
-  pt: ["Zwei E-Bikes stehen an den Klippen Portugals, daneben Häuser mit Kacheln.", "Zwei Radfahrer fahren auf einem Weg über der Atlantikküste.", "Ein Auto mit E-Bikes auf dem Heckträger fährt an der Küste entlang.", "Das Auto steht vor einem gekachelten Haus, die E-Bikes sind abgeladen."],
-  fr: ["Zwei E-Bikes stehen vor Lavendelfeldern in der Provence.", "Zwei Radfahrer fahren zwischen Platanen und Lavendel.", "Ein Auto mit E-Bikes auf dem Heckträger fährt durch die Lavendelfelder.", "Das Auto parkt vor einem Bauernhaus aus Stein, die E-Bikes stehen daneben."],
-  at: ["Zwei E-Bikes stehen an einem See in den österreichischen Alpen.", "Zwei Radfahrer fahren über Almwiesen zu einem Bergsee.", "Ein Auto mit E-Bikes auf dem Heckträger fährt ins Alpental.", "Das Auto steht vor einem Holzchalet, die E-Bikes sind abgeladen."],
-  ch: ["Zwei E-Bikes stehen an einem Bergsee vor verschneiten Gipfeln.", "Zwei Radfahrer fahren auf einem Weg hoch über dem See.", "Ein Auto mit E-Bikes auf dem Heckträger fährt die Bergstraße entlang.", "Das Auto parkt vor einem Chalet in den Bergen, die E-Bikes stehen daneben."],
-  de: ["Zwei E-Bikes stehen am Fluss, darüber Weinberge und eine Burgruine.", "Zwei Radfahrer fahren durch die Weinberge im Flusstal.", "Ein Auto mit E-Bikes auf dem Heckträger fährt durch das Flusstal.", "Das Auto steht vor einem Fachwerkhaus, die E-Bikes sind abgeladen."],
-  anders: ["Zwei E-Bikes stehen auf einem Aussichtspunkt über Hügeln und Meer.", "Zwei Radfahrer fahren über grüne Hügel zur Küste.", "Ein Auto mit E-Bikes auf dem Heckträger fährt durch die Hügel.", "Das Auto parkt vor einem Ferienhaus, die E-Bikes stehen daneben."]
+/* Fotos seit 21.12. (Niklas: „hier hast du einige bilder von hilo und auch stock fotos,bitte spiele die überall ins tool sinnvoll ein
+   wir wollen ja die aktuellen bilder austuaschen, bitte auch in den mails“), je 1000 × 750 in bilder/fotos/ (bilder/QUELLEN.md). Sie
+   ersetzen die 32 KI-Bilder je Reiseland, das Land zeigen jetzt Flagge und Farben. kunde-*: Fotos von Kunden mit dem Set, versand und
+   verpacken: HiLos Versand, die übrigen: Stockfotos aus Canva, nie als Kunden ausgegeben */
+const FOTO_ALT = {
+  bergwiese: "Ein E-Mountainbike steht auf einer Bergwiese, dahinter Gipfel und Wolken.",
+  bergstrasse: "Ein Radfahrer fährt mit Kinderanhänger eine Bergstraße entlang.",
+  rast: "Ein Radfahrer sitzt lachend neben seinem E-Bike auf einer Bergwiese.",
+  park: "Ein Mann fährt auf dem E-Mountainbike durch einen Park.",
+  pass: "Ein E-Mountainbike liegt im Gras, dahinter ein Berggipfel.",
+  gipfel: "Eine Radfahrerin reißt am Gipfel die Arme hoch.",
+  versand: "Eine Mitarbeiterin von HiLo hält ein Paket.",
+  verpacken: "Ein Paket von HiLo wird mit Klebeband verschlossen.",
+  "kunde-auto": "Zwei E-Bikes mit dem Transportschutz-Set auf dem Heckträger eines Autos.",
+  "kunde-wohnmobil": "Zwei E-Bikes mit dem Transportschutz-Set auf dem Heckträger eines Wohnmobils.",
+  "kunde-regen": "Ein E-Bike mit dem Transportschutz-Set auf dem Heckträger, die Straße ist nass vom Regen.",
+  "kunde-garage": "Zwei Räder mit dem Transportschutz-Set stehen in der Garage.",
+  "kunde-balkon": "Ein E-Bike mit dem Transportschutz-Set steht auf dem Balkon.",
+  "kunde-garten": "Ein E-Bike mit dem Transportschutz-Set steht im Garten."
 };
-const reiseBild = (land, motiv) => ({ src: BILD(`reise/${land}-${motiv}.webp`), alt: REISE_ALT[land][REISE_MOTIVE.indexOf(motiv)] });
+const foto = id => ({ src: BILD(`fotos/${id}.webp`), alt: FOTO_ALT[id] });
+/* Anleitung des Sets: Fotos von Kunden mit dem Set, 3 nebeneinander (am Handy 2) */
+const KUNDENFOTOS = ["kunde-auto", "kunde-wohnmobil", "kunde-regen", "kunde-garage", "kunde-balkon", "kunde-garten"];
+function kundenfotosBauen() {
+  $("[data-kundenfotos]").innerHTML = KUNDENFOTOS.map(id => { const f = foto(id); return `<li><img src="${f.src}" alt="${esc(f.alt)}" width="1000" height="750" loading="lazy"></li>`; }).join("");
+}
 /* HiLos eigene Fotos für die Mails, auf 1000 × 750 zugeschnitten (bilder/QUELLEN.md) */
-const MAIL_ALT = { warntafel: "Eine rot-weiße Warntafel hängt am Heckträger hinter zwei Rädern.", set: "E-Bikes mit Lenker-, Akku- und Motorschutz stehen auf dem Heckträger.", rahmenschutz: "Rahmenschützer aus Neopren schützen die Räder auf dem Heckträger.", "huelle-heck": "Eine schwarze Hülle schützt zwei Räder am Heckträger im Regen.", rucksack14: "Ein Radfahrer mit dem Allrounder 14 steht am See.", rucksack25: "Ein Radfahrer trägt den Rolltop-Rucksack Urban 25.", unterhose: "Ein Mann mit Helm fährt lächelnd Rad.", pflege: "Eine Hand reinigt die Kette am Hinterrad." };
+const MAIL_ALT = { warntafel: "Eine rot-weiße Warntafel hängt am Heckträger hinter zwei Rädern.", set: "E-Bikes mit Lenker-, Akku- und Motorschutz stehen auf dem Heckträger.", rahmenschutz: "Rahmenschützer aus Neopren schützen die Räder auf dem Heckträger.", "huelle-heck": "Eine schwarze Hülle schützt zwei Räder am Heckträger im Regen.", rucksack14: "Ein Radfahrer mit dem Allrounder 14 steht am See.", rucksack25: "Ein Radfahrer trägt den Rolltop-Rucksack Urban 25.", unterhose: "Ein Mann mit Helm fährt lächelnd Rad." };
 const mailBild = id => ({ src: BILD(`mail/${id}.webp`), alt: MAIL_ALT[id] });
 /* Kopf und Fuß jeder Mail wie in HiLos Mails aus Klaviyo (seit 18.12., Vorlage Y3kPyC, Bilder in bilder/QUELLEN.md): oben das Logo auf
    Weiß; unten die Kategorien, „Bis zum nächsten Mal!“ mit Rebekka und Sebastian, Social, Adresse und Abmelden. Die letzte Zeile setzt
@@ -3421,7 +3442,7 @@ function planZeigen(k) {
   $("[data-plan-vl]", seite).innerHTML = `${aufReise ? "Für die nächste Reise" : "Was dir noch fehlt"}${ikon("i-weiter")}`;
   $("[data-plan-leer]", seite).hidden = true;
   $("[data-plan]", seite).hidden = false;
-  const bild = reiseBild(k.land, "ziel");
+  const bild = foto("bergwiese");
   $("[data-plan-held]", seite).innerHTML = `
     <div class="rp-held-text">
       <p class="rp-ober"><span class="rp-flagge${k.land === "ch" ? " ch" : ""}" aria-hidden="true"></span>${ZUSTAND.name ? `${esc(ZUSTAND.name)}, dein E-Bike-Reiseplan` : "Dein E-Bike-Reiseplan"}</p>
@@ -3612,7 +3633,7 @@ function reiseMails(k, boxen, rucksackBox) {
     plan: s => {
       const n = tageBis(k.abfahrt);
       return { betreff: `Dein E-Bike-Reiseplan: ${zielName(k)}`, vorschau: `${nochTage(n)}. Touren, Regeln und was dir noch fehlt.`,
-        titel: `Dein Reiseplan für ${k.ort ? ort : k.land === "anders" ? "dein Ziel" : landName}`, bild: reiseBild(k.land, "ziel"),
+        titel: `Dein Reiseplan für ${k.ort ? ort : k.land === "anders" ? "dein Ziel" : landName}`, bild: foto("bergwiese"),
         copy: `${n === 1 ? "morgen" : `in ${n} Tagen`} geht's los ${nachZiel}. In deinem Reise-Plan findest du Touren am Ziel, Hinweise zu den Regeln ${imZiel} und Zubehör, das dir noch fehlt.`,
         cta: guide("Deinen Reise-Plan öffnen", "#reiseplan"),
         blockTitel: `Das fehlt dir noch für ${k.land === "anders" ? "die Reise" : landName}`,
@@ -3620,7 +3641,7 @@ function reiseMails(k, boxen, rucksackBox) {
         stimme: STIMME_ZU[posten[0].cfg.empf] };
     },
     touren: s => ({ betreff: k.ort ? `Deine Touren rund um ${k.ort}` : "Deine Touren für die Reise", vorschau: "Eine Rundtour ab deinem Urlaubsort und fünf echte Touren, mit Karte und Strecke.",
-      titel: k.ort ? `Deine Touren rund um ${ort}` : "Deine Touren am Ziel", bild: reiseBild(k.land, "touren"),
+      titel: k.ort ? `Deine Touren rund um ${ort}` : "Deine Touren am Ziel", bild: foto("bergstrasse"),
       copy: `${vorAbfahrt(s)} Tage vor der Abfahrt ist ein guter Moment, deine Touren auszusuchen. Wir haben ${k.ort ? `rund um ${ort}` : "an deinem Ziel"} Touren für dein E-Bike herausgesucht, jede mit Länge und Höhenmetern. Schick dir deine Favoriten gleich aufs Handy.`,
       cta: guide("Alle Touren auf der Karte", "#rp-touren"),
       blockTitel: touren.length ? "3 Touren für dein E-Bike" : "Deine Touren im HiLo Guide",
@@ -3652,7 +3673,7 @@ function reiseMails(k, boxen, rucksackBox) {
     anlegen: () => {
       const bilder = ["transport-akku.webp", "transport-motor.webp", "transport-lenker.webp"];
       return { betreff: "Einmal zur Probe anlegen, bevor es losgeht", vorschau: "Akku-, Motor- und Lenker-Hülle: zu jeder gibt es ein kurzes Video von HiLo.",
-        titel: "Einmal zur Probe anlegen", bild: mailBild("set"),
+        titel: "Einmal zur Probe anlegen", bild: foto("kunde-balkon"),
         copy: `noch eine Woche bis zur Abfahrt. Leg das Set jetzt einmal in Ruhe an, damit du am Abfahrtstag die Handgriffe schon kennst. Richtig angelegt schützt es Akku-Schacht, Motor und Lenker auf der Hin- und Rückreise.${tafel ? " Teste dabei auch gleich die Warntafel am Träger." : ""}`,
         cta: guide("Zu den 3 Videos", "#transport-anlegen"),
         blockTitel: "In 3 Schritten angelegt",
@@ -3673,14 +3694,14 @@ function reiseMails(k, boxen, rucksackBox) {
     check: () => {
       const alle = [["i-akku", "Akku raus.", "Auf dem Heckträger sollte er laut HiLo immer raus."], tafel && ["i-warnung", "Warntafel dran.", `${imLand(land).replace(/^i/, "I")} ist sie laut HiLo Pflicht.`], set && ["i-schild", "Hüllen an.", "Akku-Schacht, Motor und Lenker sind geschützt, laut HiLo auch bei Autobahntempo."], ["i-auto", "Licht und Kennzeichen frei.", "Rückleuchten, Blinker, Kamera und Kennzeichen dürfen nicht verdeckt sein."], ["i-uhr", "Alle 200 km prüfen.", "Kurz anhalten und nachsehen, ob sich etwas gelockert hat, rät HiLo."]].filter(Boolean).slice(0, 3);
       return { betreff: "Morgen geht's los: dein Check vor der Abfahrt", vorschau: `${alle.map(x => x[1].replace(".", "")).join(", ")}.`,
-        titel: `Morgen geht's los ${nachZiel}`, bild: reiseBild(k.land, "anreise"),
+        titel: `Morgen geht's los ${nachZiel}`, bild: foto(k.fahrzeug === "auto" ? "kunde-auto" : "kunde-wohnmobil"),
         copy: "morgen geht's los! Hak vor der Abfahrt diese drei Punkte in Ruhe ab. Wir wünschen dir eine gute Fahrt.",
         cta: set ? guide("Zum ganzen Check im HiLo Guide", "#transport-check") : guide(`Was ${imZiel} gilt`, "#rp-regeln"),
         blockTitel: "3 Dinge vor der Abfahrt", block: punkte(alle), stimme: null };
     },
     ankunft: () => ({ betreff: k.ort ? `Willkommen in ${k.ort}! Deine Touren warten` : "Gut angekommen? Deine Touren warten",
       vorschau: "Deine Touren mit Karte, dazu drei Tipps für die erste Fahrt.",
-      titel: k.ort ? `Willkommen in ${ort}` : "Willkommen am Ziel", bild: reiseBild(k.land, "ankunft"),
+      titel: k.ort ? `Willkommen in ${ort}` : "Willkommen am Ziel", bild: foto("rast"),
       copy: `wir hoffen, du bist gut angekommen. Jetzt geht's aufs Rad: Deine Touren ${k.ort ? `rund um ${ort}` : "am Ziel"} warten im HiLo Guide, mit Karte und Strecke.`,
       cta: guide("Zu deinen Touren", "#rp-touren"),
       blockTitel: "3 Tipps für die erste Tour",
@@ -3690,14 +3711,14 @@ function reiseMails(k, boxen, rucksackBox) {
       stimme: set ? "zuhause" : null }),
     zuhause: () => (set
       ? { betreff: "Wieder zuhause? So pflegst du dein Set", vorschau: "Drei Handgriffe für dein Set und eine Frage: Wie war die Reise?",
-        titel: `Wie war's ${k.ort ? `in ${ort}` : imZiel}?`, bild: mailBild("pflege"),
+        titel: `Wie war's ${k.ort ? `in ${ort}` : imZiel}?`, bild: foto("kunde-garage"),
         copy: "willkommen zurück! Wir hoffen, du hattest eine schöne Reise. Mit drei Handgriffen ist dein Set bereit für die nächste Reise. Und wenn du magst: Erzähl anderen E-Bike-Fahrern, wie die Reise mit dem Set war.",
         cta: knopf("Set bewerten", `href="${SHOP}/products/transportschutz-set" target="_blank" rel="noopener"`),
         blockTitel: "3 Tipps für die Pflege",
         block: punkte([["i-werkzeug", "Akku-Hülle waschen:", "laut HiLo „bei 30°C in der Waschmaschine waschen“."], ["i-akku", "Zum Laden abnehmen:", "Die Akku-Hülle beim Laden des Akkus immer abnehmen."], ["i-haus", "Über den Winter:", "Die drei Hüllen halten auch Staub von Akku, Motor und Lenker fern."]]),
         stimme: null }
       : { betreff: "Wieder zuhause? Touren in deiner Nähe warten", vorschau: "Wie war die Reise? Hier sind Touren ab deiner Haustür.",
-        titel: `Wie war's ${k.ort ? `in ${ort}` : imZiel}?`, bild: reiseBild("de", "touren"),
+        titel: `Wie war's ${k.ort ? `in ${ort}` : imZiel}?`, bild: foto("park"),
         copy: "willkommen zurück! Wir hoffen, du hattest eine schöne Reise. Zuhause geht's weiter: Im HiLo Guide findest du Touren in deiner Nähe, mit einer Rundtour ab deiner Haustür. Und wenn du magst: Erzähl anderen, wie du auf deinem KOMFORO™ Sattel sitzt.",
         cta: guide("Touren in deiner Nähe", "#sattel-touren"),
         blockTitel: "3 Tipps für deine nächste E-Bike-Tour",
@@ -5295,14 +5316,14 @@ function clubStreifenZeigen() {
 /* Was der Club ist, in einem Satz (2. Runde am 09.12.: „hier mehr erklären was das wirklich ist“) [Vorschlag], abgemeldet mit Rebekka und
    Sebastian, die auf hilosports.de für HiLo stehen und die Mails des Clubs schicken (Foto aus dem Shop, bilder/gruender.webp) */
 const CLUB_ERKLAERUNG = "Der HiLo Club ist unser Dankeschön an alle, die bei HiLo bestellen: Jede Bestellung bringt dir einen persönlichen Code für die nächste, und mit jeder Stufe wird er mehr wert.";
-const clubGruender = () => `<div class="club-gruender"><img src="${BILD("gruender.webp")}" alt="" width="240" height="240"><span><b>Rebekka und Sebastian</b>Gründer von HiLo sports</span></div>`;
+const gruender = () => `<div class="gruender"><img src="${BILD("gruender.webp")}" alt="" width="240" height="240"><span><b>Rebekka und Sebastian</b>Gründer von HiLo sports</span></div>`;
 /* Startseite: abgemeldet was der Club ist, die Stationen und die drei Karten als Fächer, angemeldet dazu dein Code, dein Weg und deine Karte */
 function clubBandZeigen() {
   if (!CLUB_AN) return;
   const band = $("[data-club-band]");
   if (!clubMitglied()) {
     band.innerHTML = `<div class="cb-raster start-breite"><div class="cb-text"><p class="oberzeile">HiLo Club</p><h2 id="club-band-titel">Mit jeder Bestellung mehr Vorteile</h2>
-      <p>${CLUB_ERKLAERUNG} Nur für angemeldete HiLo-Kunden, deine bisherigen Bestellungen zählen schon mit.</p>${clubGruender()}
+      <p>${CLUB_ERKLAERUNG} Nur für angemeldete HiLo-Kunden, deine bisherigen Bestellungen zählen schon mit.</p>${gruender()}
       ${clubWeg()}<div class="knopf-reihe"><button type="button" class="knopf" data-anmelde-dialog>Anmelden und mitmachen</button></div></div>
       <div class="club-faecher" aria-hidden="true">${CLUB_STUFEN.map(s => clubKarte(s)).join("")}</div></div>`;
     return;
@@ -5328,7 +5349,7 @@ function clubZeigen() {
   const regeln = `<section class="frei-mitte club-abschnitt" aria-labelledby="club-regeln-titel"><h2 id="club-regeln-titel">So funktioniert der HiLo Club</h2>${clubRegeln()}</section>`;
   if (!clubMitglied()) {
     feld.innerHTML = `<section class="club-held"><div class="frei-mitte ch-raster"><div class="ch-text"><p class="oberzeile">HiLo Club</p><h1 id="club-titel">Mit jeder Bestellung mehr Vorteile</h1>
-      <p>${CLUB_ERKLAERUNG} Melde dich einmal an, deine bisherigen Bestellungen zählen schon mit.</p>${clubGruender()}${clubWeg()}</div>
+      <p>${CLUB_ERKLAERUNG} Melde dich einmal an, deine bisherigen Bestellungen zählen schon mit.</p>${gruender()}${clubWeg()}</div>
       <div class="club-faecher" aria-hidden="true">${CLUB_STUFEN.map(s => clubKarte(s)).join("")}</div></div></section>
       <div class="frei-mitte club-abschnitt"><section class="konto-karte" data-club-anmelden aria-label="Anmelden"></section></div>${regeln}<div class="frei-mitte">${CLUB_NOTIZ}</div>`;
     clubAnmeldung($("[data-club-anmelden]", feld));
@@ -5396,11 +5417,12 @@ function clubMailHtml(m) {
   const name = kundeVorname(), prozent = m.dauer ? s.dauer : s.prozent, geschenkCode = clubCode("GESCHENK", clubMail());
   const code = clubCode(m.dauer ? `CLUB${s.dauer}` : clubPraefix(s), clubMail()), bis = eigen ? st.code.bis : plusTage(heute(), CLUB_GUELTIG_TAGE);
   const naechste = m.dauer ? null : CLUB_STUFEN[CLUB_STUFEN.indexOf(s) + 1] || null, g = clubGeschenk();
-  const [titel, bild, alt] = {
-    tal: [`Danke für deine Bestellung! Hier sind ${prozentText(s.prozent)} für die nächste`, "stimmung-touren.webp", "Frau auf dem E-Bike auf einer Landstraße"],
-    pass: [`Du bist am Pass: ${prozentText(s.prozent)} und dein E-Book`, "wissen-radreise.webp", "Radtour planen"],
-    gipfel: [`Du bist am Gipfel: ${prozentText(s.prozent)} und ein Geschenk für dich`, "stimmung-komfort.webp", "Radfahrer im Grünen"],
-    dauer: [`Ab jetzt sparst du dauerhaft ${prozentText(s.dauer)}`, "wissen-bodensee.webp", "Blick über Weinberge auf den Bodensee"]
+  /* Fotos seit 21.12.: am Tal und danach HiLos Versand („Deine Bestellung ist unterwegs“), am Pass und am Gipfel die Berge */
+  const [titel, bild] = {
+    tal: [`Danke für deine Bestellung! Hier sind ${prozentText(s.prozent)} für die nächste`, foto("versand")],
+    pass: [`Du bist am Pass: ${prozentText(s.prozent)} und dein E-Book`, foto("pass")],
+    gipfel: [`Du bist am Gipfel: ${prozentText(s.prozent)} und ein Geschenk für dich`, foto("gipfel")],
+    dauer: [`Ab jetzt sparst du dauerhaft ${prozentText(s.dauer)}`, foto("verpacken")]
   }[m.id];
   const punkte = liste => `<ul class="mv-punkte">${liste.map(([i, kern, text]) => `<li><span class="mv-p-ikon">${ikon(i)}</span><span><b>${kern}</b>${text ? ` ${text}` : ""}</span></li>`).join("")}</ul>`;
   const weiter = naechste ? `<p class="mv-klein">Noch 1 Bestellung bis ${naechste.zum}: ${clubVorteil(naechste)}.</p>` : "";
@@ -5417,7 +5439,7 @@ function clubMailHtml(m) {
   const gilt = m.dauer ? `Gilt dauerhaft und nur für dich, zusammen mit ${VORTEIL.code}` : `Gilt bis ${clubDatum(bis)}, einmal und nur für dich, zusammen mit ${VORTEIL.code}`;
   return `${mailKopf()}
     <h3 class="mv-headline">${titel}</h3>
-    <img class="mv-bild" src="${BILD(bild)}" alt="${alt}" width="1000" height="750">
+    <img class="mv-bild" src="${bild.src}" alt="${esc(bild.alt)}" width="1000" height="750">
     <div class="mv-text">
       ${mailGruss(name)}
       <p class="mv-copy">${satz}</p>
@@ -5533,6 +5555,7 @@ galerieBauen();
 wechselBauen();
 $$("[data-finder]").forEach(finderBauen);
 teamBauen();
+kundenfotosBauen();
 waRabattBauen();
 handyBauen();
 clubBauen();
