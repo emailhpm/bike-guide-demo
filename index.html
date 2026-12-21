@@ -474,13 +474,6 @@ button.vl-link { border: 0; cursor: pointer; }
 .kundenfotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; list-style: none; }
 .kundenfotos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 10px; object-fit: cover; background: var(--flaeche); }
 
-/* Check vor der Abfahrt */
-.check { list-style: none; display: grid; gap: 2px; margin-top: 12px; }
-.check label { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px 12px; border-radius: 8px; cursor: pointer; }
-.check label:hover { background: var(--flaeche); }
-.check input { width: 22px; height: 22px; margin-top: 1px; accent-color: var(--gruen); }
-.check input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: #9fb0bd; }
-.check-stand { margin-top: 10px; font-size: 15.5px; color: var(--muted); }
 .tipp { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 20px; align-items: start; padding: 24px 28px; border-radius: 12px; background: var(--navy); color: #fff; }
 .tipp .grad { font-size: 34px; font-weight: 700; line-height: 1; padding-top: 2px; }
 .tipp h2 { color: #fff; font-size: 22px; }
@@ -785,11 +778,6 @@ button.vl-link { border: 0; cursor: pointer; }
 .reise-seite .rp-boxen .kaufbox.empfehlung { grid-template-columns: 150px minmax(0, 1fr); gap: 20px; }
 .reise-seite .rp-boxen .kb-bild { aspect-ratio: 1; }
 .reise-seite .rp-boxen .kaufbox.empfehlung h3 { font-size: 21px; }
-/* Anleitung zum Produkt (seit 04.12. statt des Fahrplans, der nur noch per Mail kommt): dieselben Hüllen, Schritte und derselbe
-   Check wie im Guide, der Check auf heller Fläche wie der Rucksack */
-.rp-check { margin-top: 28px; padding: 22px 24px 16px; border-radius: 14px; background: var(--flaeche); }
-.rp-check h3 { font-size: 22px; }
-.rp-check .check label:hover { background: #fff; }
 /* Rucksack für die Touren: passend zur Reise, mit Begründung und Wechsel zum anderen Modell */
 .rp-rucksack { margin-top: 28px; padding: 22px; border-radius: 14px; background: var(--flaeche); }
 .rp-rucksack:empty { display: none; }
@@ -1797,7 +1785,6 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
   .reise-seite .rp-boxen { grid-template-columns: minmax(0, 1fr); }
   .reise-seite .rp-boxen .kaufbox.empfehlung { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .reise-seite .rp-boxen .kb-bild { aspect-ratio: 4 / 3; }
-  .rp-check { margin-top: 22px; padding: 16px 14px 12px; }
   .rp-rucksack { margin-top: 22px; padding: 16px 14px; }
   .rp-rucksack-kopf h3 { font-size: 20px; }
   .rp-leer { padding-top: 48px; padding-bottom: 48px; }
@@ -2284,7 +2271,6 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
           </ol>
           <div class="knopf-reihe">
             <a class="knopf" href="#transport-anlegen">Anleitung mit Videos</a>
-            <a class="text-link" href="#transport-check">Check vor der Abfahrt<svg aria-hidden="true"><use href="#i-weiter"/></svg></a>
           </div>
         </section>
         <nav class="mehr-kacheln" aria-label="Mehr in deinem Guide">
@@ -2297,7 +2283,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
         <div class="weiter"><a href="#transport-setup">Alles, was zu deinem Set passt<svg aria-hidden="true"><use href="#i-weiter"/></svg></a></div>
       </section>
 
-      <!-- 1 Anleitung: Hüllen anlegen und Check vor der Abfahrt -->
+      <!-- 1 Anleitung: Hüllen anlegen (der Check vor der Abfahrt ist seit 21.12. raus, Niklas: „das bitte raus“) -->
       <section class="ansicht" id="transport-anlegen" data-saeule="transport-set">
         <nav class="saeule-nav" aria-label="Anleitung"><span class="saeule-name"><b>1</b>Anleitung</span><a href="#transport-anlegen" data-ansicht="transport-anlegen">Hüllen anlegen</a><a href="#transport-fragen" data-ansicht="transport-fragen">Fragen und Hilfe</a></nav>
         <header class="ansicht-kopf"><h1>Vor der ersten Fahrt anlegen</h1><p>Im Set sind drei Hüllen. Zu jeder gibt es ein kurzes Video von HiLo.</p></header>
@@ -2346,18 +2332,6 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
           <h2 id="kundenfotos-titel">So sieht das Set bei HiLo-Kunden aus</h2>
           <p class="block-text">Angelegt am Auto, am Wohnmobil und daheim.</p>
           <ul class="kundenfotos" data-kundenfotos></ul>
-        </section>
-        <section class="block" id="transport-check" aria-labelledby="check-titel">
-          <h2 id="check-titel">Check vor der Abfahrt</h2>
-          <p class="block-text">Hak ab, was erledigt ist. Gespeichert wird nichts.</p>
-          <ul class="check" data-check>
-            <li><label><input type="checkbox"><span>Akku aus dem Rahmen genommen, Akku-Hülle über den Schacht gelegt</span></label></li>
-            <li><label><input type="checkbox"><span>Pedalstellung gewählt, Motor-Hülle angelegt und geschlossen</span></label></li>
-            <li><label><input type="checkbox"><span>Lenker-Hülle übergezogen, alle Klettverschlüsse zu</span></label></li>
-            <li><label><input type="checkbox"><span>Rückleuchten, Blinker, Kamera und Kennzeichen nicht verdeckt</span></label></li>
-            <li><label><input type="checkbox"><span>Unterwegs bei Pausen Spanngurte und Hüllen prüfen und die Gurte nachziehen</span></label></li>
-          </ul>
-          <p class="check-stand" data-check-stand>0 von 5 erledigt</p>
         </section>
         <section class="tipp" aria-labelledby="tipp-titel">
           <span class="grad zahl" aria-hidden="true">16°</span>
@@ -3214,16 +3188,6 @@ function videosBauen() {
   });
 }
 
-/* ---------- Check vor der Abfahrt, im Guide und im Reise-Plan (dort eine Kopie, siehe anleitungMerken) ---------- */
-function checkBauen() {
-  document.addEventListener("change", e => {
-    const liste = e.target.closest("[data-check]");
-    if (!liste) return;
-    const alle = $$("input", liste), fertig = alle.filter(i => i.checked).length;
-    $("[data-check-stand]", liste.parentElement).textContent = fertig === alle.length ? "Alles erledigt. Gute Fahrt!" : `${fertig} von ${alle.length} erledigt`;
-  });
-}
-
 /* ---------- Reise-Plan: Ziel, Abfahrt, Fahrzeug und Räder. Daraus: was dort gilt (HiLos Ratgeber „Fahrrad sicher transportieren“),
    die 2 passenden Empfehlungen, HiLos Anleitung zum Produkt und die Termine der Reise-Mails. Die Mails kommen im Shop aus Klaviyo:
    Der Hub schreibt Ziel und Abfahrt ins Profil, ein Flow mit dem Abfahrtsdatum zählt die Tage herunter. Im Test-Hub geht nichts raus ---------- */
@@ -3403,15 +3367,12 @@ function planStartZeigen() {
     : `<span class="erinnern-ikon">${ikon("i-glocke")}</span><div><h2 id="plan-mail-titel">Lass dich erinnern</h2><p>HiLo erinnert dich vor der Abfahrt, am Ziel und nach der Reise an das, was gerade wichtig ist.</p></div>
       ${KONTO ? `<div class="mail-form"><button class="knopf" type="button" data-plan-go>Erinnerungen starten</button></div>` : `<form class="mail-form" data-plan-mail novalidate><input type="email" name="mail" placeholder="deine@email.de" autocomplete="email" aria-label="Deine E-Mail-Adresse"><button class="knopf" type="submit">Erinnern lassen</button></form><p class="mail-danke" data-mail-danke hidden role="alert"></p>`}`;
 }
-/* Abschnitt 4 im Plan: HiLos Anleitung zum Produkt, dieselbe wie im Guide. Beim Set die drei Hüllen mit Video und der Check vor der
-   Abfahrt, beim Sattel die 6 Schritte. Kopiert beim Start, bevor im Guide ein Video läuft oder ein Haken sitzt */
+/* Abschnitt 3 im Plan: HiLos Anleitung zum Produkt, dieselbe wie im Guide. Beim Set die drei Hüllen mit Video, beim Sattel die 6
+   Schritte. Kopiert beim Start, bevor im Guide ein Video läuft */
 const ANLEITUNG = {};
 function anleitungMerken() {
-  const kopie = s => $(s).cloneNode(true), check = document.createElement("div");
-  check.className = "rp-check";
-  check.innerHTML = `<h3>${esc($("#check-titel").textContent)}</h3>`;
-  check.append(kopie("#transport-check .block-text"), kopie("#transport-check .check"), kopie("#transport-check .check-stand"));
-  ANLEITUNG.transport = [kopie("#transport-anlegen .huellen"), check];
+  const kopie = s => $(s).cloneNode(true);
+  ANLEITUNG.transport = [kopie("#transport-anlegen .huellen")];
   ANLEITUNG.sattel = [kopie("#sattel-einstellen .schritte"), kopie("[data-sitz-tipp]")];
 }
 
@@ -3696,7 +3657,7 @@ function reiseMails(k, boxen, rucksackBox) {
       return { betreff: "Morgen geht's los: dein Check vor der Abfahrt", vorschau: `${alle.map(x => x[1].replace(".", "")).join(", ")}.`,
         titel: `Morgen geht's los ${nachZiel}`, bild: foto(k.fahrzeug === "auto" ? "kunde-auto" : "kunde-wohnmobil"),
         copy: "morgen geht's los! Hak vor der Abfahrt diese drei Punkte in Ruhe ab. Wir wünschen dir eine gute Fahrt.",
-        cta: set ? guide("Zum ganzen Check im HiLo Guide", "#transport-check") : guide(`Was ${imZiel} gilt`, "#rp-regeln"),
+        cta: guide(`Was ${imZiel} gilt`, "#rp-regeln"),
         blockTitel: "3 Dinge vor der Abfahrt", block: punkte(alle), stimme: null };
     },
     ankunft: () => ({ betreff: k.ort ? `Willkommen in ${k.ort}! Deine Touren warten` : "Gut angekommen? Deine Touren warten",
@@ -5545,7 +5506,6 @@ setupFuellen();
 wissenBauen();
 sitzCheckBauen();
 videosBauen();
-checkBauen();
 umfragenBauen();
 startLandUebernehmen();
 reiseSeiteBauen();
