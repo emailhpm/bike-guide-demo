@@ -657,6 +657,11 @@ button.vl-link { border: 0; cursor: pointer; }
 .ticket li span { font-size: 14px; color: rgba(255, 255, 255, .65); }
 .ticket li b { font-size: 17px; line-height: 1.3; }
 .ticket li.offen b { color: rgba(255, 255, 255, .45); font-weight: 500; }
+/* Bewegung (seit 22.12., Niklas: „das hub soll außerdem bisschen lebendiger wirken, baue daher gerne ein paar bewegliche elemente
+   gezielt ins tool ein, nicht zu viel“): eine neue Antwort klappt im Ticket herunter wie auf einer Abfahrtstafel (Klasse neu aus
+   ticketFuellen). Die anderen Bewegungen: Fotos im Teaser, Fahrzeug im Reise-Plan, Weg auf der Club-Karte, 10 % auf der Startseite */
+.ticket li.neu b { transform-origin: 50% 0; animation: klappen .5s cubic-bezier(.25, .8, .35, 1) both; }
+@keyframes klappen { from { opacity: 0; transform: perspective(240px) rotateX(-80deg); } to { transform: perspective(240px) rotateX(0); } }
 .punkte { display: grid; margin-top: 8px; }
 .punkt { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-top: 1px solid var(--linie-hell); }
 .punkt:first-child { border-top: 0; }
@@ -676,6 +681,12 @@ button.vl-link { border: 0; cursor: pointer; }
 .pt-bilder img:nth-child(1) { left: 0; top: 34px; transform: rotate(-5deg); }
 .pt-bilder img:nth-child(2) { left: 66px; top: 0; z-index: 1; }
 .pt-bilder img:nth-child(3) { right: 0; top: 40px; transform: rotate(5deg); }
+/* Bewegung (seit 22.12.): im Teaser der Guides liegen die Fotos erst übereinander (zu) und fächern sich auf (auf), sobald der Teaser zu
+   sehen ist, einmal pro Besuch (bewegungBauen). Der Übergang hängt an auf, damit das Zusammenlegen beim Laden nicht sichtbar läuft */
+.pt-bilder.zu img:nth-child(1) { transform: translate(66px, -34px); }
+.pt-bilder.zu img:nth-child(3) { transform: translate(-66px, -40px); }
+.pt-bilder.auf img { transition: transform .7s cubic-bezier(.2, .75, .25, 1) .15s; }
+.pt-bilder.auf img:nth-child(3) { transition-delay: .23s; }
 .pt-laender { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
 .pt-land { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 9px; border-radius: 999px; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); font-size: 15.5px; font-weight: 600; color: #fff; transition: background .15s; }
 .pt-land:hover { background: rgba(255, 255, 255, .18); }
@@ -734,9 +745,12 @@ button.vl-link { border: 0; cursor: pointer; }
 .rp-route small { display: block; font-size: 13.5px; font-weight: 600; color: var(--muted); }
 .rp-route b { display: block; font-size: 19px; line-height: 1.2; color: var(--navy); }
 .rp-route > span:last-child { text-align: right; }
-.rp-strecke { position: relative; display: flex; justify-content: center; }
-.rp-strecke::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed var(--feld-linie); }
-.rp-strecke svg { position: relative; width: 40px; height: 40px; padding: 8px; border-radius: 50%; background: var(--land); color: #fff; }
+.rp-strecke { position: relative; display: flex; justify-content: center; container-type: inline-size; }
+.rp-strecke::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed var(--feld-linie); animation: strecke-zeichnen .8s cubic-bezier(.2, .7, .3, 1) .2s both; }
+.rp-strecke svg { position: relative; width: 40px; height: 40px; padding: 8px; border-radius: 50%; background: var(--land); color: #fff; animation: losfahren 1s ease-in-out .2s both; }
+/* Bewegung (seit 22.12.): beim Öffnen fährt das Fahrzeug von Zuhause los, die Strecke zeichnet sich vor ihm her */
+@keyframes strecke-zeichnen { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes losfahren { from { transform: translateX(calc(50% - 50cqw)); } }
 .rp-daten { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px 18px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--linie-hell); }
 .rp-daten dt { font-size: 13.5px; font-weight: 600; color: var(--muted); }
 .rp-daten dd { font-size: 15.5px; font-weight: 700; line-height: 1.3; color: var(--navy); }
@@ -1197,10 +1211,15 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 .club-karte { --ck-farbe: var(--club-tal); --ck-leise: rgba(255, 255, 255, .72); position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; max-width: 400px; aspect-ratio: 1.586; padding: 20px 22px 18px; border-radius: 16px; background: radial-gradient(130% 100% at 100% 0%, rgba(255, 255, 255, .17), transparent 58%), var(--ck-farbe); color: #fff; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 24px 44px -28px rgba(22, 35, 46, .75); }
 .club-karte.pass { --ck-farbe: var(--club-pass); }
 .club-karte.gipfel { --ck-farbe: var(--club-gipfel); }
-/* Der eine bewegte Moment: ein Glanz läuft einmal über die eigene Karte, wenn die Club-Seite aufgeht */
+/* Bewegung, wenn die Club-Seite aufgeht: auf der eigenen Karte zeichnet sich der Weg im Höhenprofil bis zur Stufe, dann erscheint der
+   Punkt (seit 22.12., Niklas: „das hub soll außerdem bisschen lebendiger wirken“), danach läuft einmal ein Glanz über die Karte */
 .club-karte::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, .16) 49%, transparent 62%); transform: translateX(-115%); }
-.club-karte.glanz::after { animation: kartenglanz 1.5s ease-out .3s both; }
+.club-karte.glanz::after { animation: kartenglanz 1.5s ease-out 1.2s both; }
 @keyframes kartenglanz { to { transform: translateX(115%); } }
+.club-karte.glanz .ck-weg { animation: weg-zeichnen 1s ease-in-out .2s both; }
+.club-karte.glanz .ck-punkt { animation: punkt-da .4s cubic-bezier(.3, 1.5, .5, 1) 1.05s both; }
+@keyframes weg-zeichnen { from { clip-path: inset(-12px 100% -12px -12px); } to { clip-path: inset(-12px -12px -12px -12px); } }
+@keyframes punkt-da { from { transform: scale(0); } }
 .ck-marke { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 700; line-height: 1; }
 .ck-logo { width: auto; height: 27px; filter: brightness(0) invert(1); }
 .ck-club { padding-left: 9px; border-left: 1px solid rgba(255, 255, 255, .4); }
@@ -1549,7 +1568,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 @media (max-width: 420px) {
   .topleiste:has(.club-kopf) .team-knopf { justify-content: center; width: 40px; padding: 0; gap: 0; font-size: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .club-karte.glanz::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .club-karte.glanz::after, .club-karte.glanz .ck-weg, .club-karte.glanz .ck-punkt { animation: none; } }
 
 /* Breite Bildschirme: der Inhalt füllt den Rahmen, Empfehlungen stehen zu zweit nebeneinander */
 @media (min-width: 1560px) {
@@ -1841,7 +1860,7 @@ button.hilfe-zeile:last-child { border-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ansicht:target, .ansicht:has(:target), .seite:target .ansicht.erste { animation: none; }
-  .laden li.laeuft::before, .wa-blase { animation: none; }
+  .laden li.laeuft::before, .wa-blase, .ticket li.neu b, .rp-strecke::before, .rp-strecke svg { animation: none; }
   summary svg { transition: none; }
 }
 </style>
@@ -3758,8 +3777,16 @@ function umfrageBauen(feld) {
   let schritt = 0, wechselt = false, sperre = 0; /* wechselt: Kachel geklickt, die nächste Frage kommt gleich. Ein Doppelklick überspringt so keine Frage */
   form.abfahrt.min = isoTag(plusTage(heute(), 1));
   form.abfahrt.value = isoTag(plusTage(heute(), 28)); /* Vorschlag für die Vorführung: in 4 Wochen */
+  /* Eine neue Antwort klappt im Ticket herunter (Klasse neu, seit 22.12.), am Ende der Bewegung fällt die Klasse wieder weg */
+  $(".ticket", feld).addEventListener("animationend", e => e.target.closest("li")?.classList.remove("neu"));
   const ticketFuellen = () => {
-    const setzen = (key, text) => { const li = $(`[data-t="${key}"]`, feld); li.classList.toggle("offen", !text); $("b", li).textContent = text || "offen"; };
+    const setzen = (key, text) => {
+      const li = $(`[data-t="${key}"]`, feld), b = $("b", li), neu = text || "offen";
+      li.classList.toggle("offen", !text);
+      if (b.textContent === neu) return;
+      b.textContent = neu;
+      if (text) { li.classList.remove("neu"); void li.offsetWidth; li.classList.add("neu"); }
+    };
     setzen("land", antwort.land ? zielName(antwort) : "");
     setzen("wann", antwort.abfahrt ? `${datumKurz(antwort.abfahrt)}, ${antwort.tage / 7} ${antwort.tage === 7 ? "Woche" : "Wochen"}` : "");
     setzen("fahrzeug", antwort.fahrzeug ? FAHRZEUG_NAME[antwort.fahrzeug] : "");
@@ -5468,6 +5495,37 @@ function clubBauen() {
   });
 }
 
+/* ---------- Bewegung (seit 22.12., Niklas: „das hub soll außerdem bisschen lebendiger wirken, baue daher gerne ein paar bewegliche
+   elemente gezielt ins tool ein, nicht zu viel“): je Seite ein kurzer Moment, nur einmal und nichts in Schleife. Hier die zwei, die
+   warten, bis sie zu sehen sind: die 10 % auf der Startseite zählen hoch, die Fotos im Teaser der Guides fächern sich auf. Fahrzeug im
+   Reise-Plan, Weg auf der Club-Karte und das Ticket der Umfrage laufen über CSS. Bei reduzierter Bewegung bleibt alles stehen ---------- */
+function bewegungBauen() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const sobaldSichtbar = (el, fn) => {
+    const beobachter = new IntersectionObserver(([e]) => { if (e.isIntersecting) { beobachter.disconnect(); fn(); } }, { threshold: .5 });
+    beobachter.observe(el);
+  };
+  /* Die Zahl behält die Breite der fertigen 10 %, sonst rückt der Text daneben beim Zählen hin und her. Ist die Startseite beim Laden
+     schon offen, steht die 0 gleich da; sonst bleibt bis zum ersten Zeigen die fertige Zahl stehen */
+  const zahl = $(".sh-prozent"), ziel = parseInt(zahl.textContent, 10);
+  const nullSetzen = () => { zahl.style.minWidth = `${zahl.getBoundingClientRect().width}px`; zahl.textContent = "0\u00a0%"; };
+  if (zahl.getClientRects().length) nullSetzen();
+  sobaldSichtbar(zahl, () => {
+    if (!zahl.style.minWidth) nullSetzen();
+    const t0 = performance.now();
+    const schritt = t => {
+      const p = Math.max(0, Math.min(1, (t - t0) / 700));
+      zahl.textContent = `${Math.round(ziel * (1 - (1 - p) ** 3))}\u00a0%`;
+      if (p < 1) requestAnimationFrame(schritt); else zahl.style.minWidth = "";
+    };
+    requestAnimationFrame(schritt);
+  });
+  $$("[data-plan-teaser] .pt-bilder").forEach(b => {
+    b.classList.add("zu");
+    sobaldSichtbar(b, () => b.classList.replace("zu", "auf"));
+  });
+}
+
 /* ---------- Demo-Leiste: setzt nur die Werte im Link und lädt neu ---------- */
 function demoBauen() {
   const druecken = (attr, wert) => $$(`[${attr}]`).forEach(b => b.setAttribute("aria-pressed", String(b.getAttribute(attr) === wert)));
@@ -5521,6 +5579,7 @@ waRabattBauen();
 handyBauen();
 clubBauen();
 demoBauen();
+bewegungBauen();
 $("#auswahl-anzahl").addEventListener("click", e => {
   const liste = $("#auswahl-liste");
   liste.hidden = !liste.hidden;
