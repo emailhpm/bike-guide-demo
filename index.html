@@ -4547,8 +4547,9 @@ function finderBauen(feld) {
   const id = feld.dataset.finder, anlass = feld.dataset.anlass;
   const f = { id, anlass, feld, karte: null, ebene: null, marker: [], linien: [], laeuft: null };
   feld.classList.add("finder");
-  /* Im Kapitel mit HiLos Bild daneben, im Reise-Plan ohne (dort steht der Ort schon fest) */
-  const bild = id === "plan" ? "" : `<div class="finder-bild" style="background-image:url('${BILD(anlass === "zuhause" ? "stimmung-komfort.webp" : "stimmung-touren.webp")}')" aria-hidden="true"></div>`;
+  /* Im Kapitel mit einem Foto daneben (seit 21.12. abends, Niklas: „hier auch ändern“): beim Sattel der Park für Touren in deiner
+     Nähe, beim Set die Bergstraße. Im Reise-Plan ohne Foto, dort steht der Ort schon fest */
+  const bild = id === "plan" ? "" : `<div class="finder-bild" style="background-image:url('${foto(anlass === "zuhause" ? "park" : "bergstrasse").src}')" aria-hidden="true"></div>`;
   const text = FINDER_TEXT[anlass];
   feld.innerHTML = `
     <form class="finder-form${bild ? " mit-bild" : ""}" novalidate>
